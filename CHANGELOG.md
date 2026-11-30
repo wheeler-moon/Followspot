@@ -14,7 +14,8 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Prints: an iris size that's the same as before prints grey, like color. Act breaks print as a bigger, centered title on a grey bar
 - Prints: the spot sheet header is tidier: the spot, iris pictures and colors share one line under the logo
 - Prints: scene titles are centered. The Color Load header lines up like the other sheets
-- Caller sheet: each spot's colors stay on one line, and the permanent frame prints dark so it stands out
+- Caller sheet: each spot's colors stay on one line, and the permanent frame prints dark so it stands out. Long LQs like "In *15" fit in the LQ column
+- Caller sheet cover page: the label, date and "Caller Sheet" stack with the show title and logo, and the team list sits under them, so nothing overlaps
 - Scene List: an act's own cues line up in the Cues, LQ, T· and Pages columns. The Action Key no longer says "Custom" under custom actions
 ## 0.5.1 (2026-11-10)
 

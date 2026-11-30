@@ -740,6 +740,10 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
   // Tighter sheet when each spot gets under ~2.8in across (4+ spots on Letter; 5+ on Legal):
   // short iris names, smaller action words, a one-row color load
   const pageWidthIn = paper === 'legal' ? 14 : 11;
+  // The LQ column is as wide as the longest LQ ("In *15"), so no LQ spills out of it. Past about seven
+  // characters it stops growing and the LQ wraps instead
+  const longestLQ = Math.max(1, ...cues.map(c => String(c.lq_number || '').length));
+  const lqW = Math.max(48, Math.min(84, Math.ceil(longestLQ * 10.5 + 10)));
   const compact = (pageWidthIn - 0.7 - 0.5) / Math.max(1, spots.length) < 2.8;
   const irisShort = {};
   for (const size of irisSizeList(show && show.iris_sizes)) irisShort[size.value] = size.label || size.value;
@@ -872,7 +876,7 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
   for (const act of actBreaksBefore(null)) rowsHTML += `<tbody class="scene">${sceneRowHTML(act, colSpan + 1)}</tbody>`;
 
   const spotColHeaders = spots.map(spot => `
-    <th class="spot-col-header" style="width:calc((100% - 48px) / ${spots.length})">SPOT ${spot.spot_number} · ${spot.operator_name || 'TBD'}</th>
+    <th class="spot-col-header" style="width:calc((100% - ${lqW}px) / ${spots.length})">SPOT ${spot.spot_number} · ${spot.operator_name || 'TBD'}</th>
   `).join('');
 
   return `<!DOCTYPE html>
@@ -969,12 +973,12 @@ ${IRIS_KEY_CSS}
   }
 
   thead th:first-child {
-    width: 48px;
+    width: ${lqW}px;
     text-align: center;
   }
 
   thead th.spot-col-header {
-    width: calc((100% - 48px) / ${spots.length});
+    width: calc((100% - ${lqW}px) / ${spots.length});
     border-left: 2px solid #444;
   }
 
@@ -997,15 +1001,14 @@ ${IRIS_KEY_CSS}
     font-size: 13pt;
     font-weight: 900;
     color: #1a1a1a;
-    width: 56px;
-    min-width: 56px;
-    max-width: 56px;
+    width: ${lqW}px;
+    min-width: ${lqW}px;
+    max-width: ${lqW}px;
     padding: 5px 4px;
     vertical-align: middle;
     text-align: center;
     border-right: 2px solid #1a1a1a;
-    white-space: nowrap;
-    overflow: hidden;
+    overflow-wrap: anywhere;
   }
 
   .track-num { font-size: 7pt; font-weight: 600; color: #9a9a9a; line-height: 1.2; margin-top: 1px; }
@@ -1177,7 +1180,7 @@ ${IRIS_KEY_CSS}
   /* Each spot's color load sits centered over its own column (first column = LQ) */
   .spots-header-row {
     display: grid;
-    grid-template-columns: 48px repeat(${spots.length}, 1fr);
+    grid-template-columns: ${lqW}px repeat(${spots.length}, 1fr);
     column-gap: 0;
     margin-top: 6px;
     padding-bottom: 8px;
@@ -1265,7 +1268,7 @@ ${IRIS_KEY_CSS}
   <table>
     <thead>
       <tr>
-        <th style="width:48px">LQ</th>
+        <th style="width:${lqW}px">LQ</th>
         ${spotColHeaders}
       </tr>
     </thead>
@@ -1883,6 +1886,13 @@ function coverPageHTML({ show, label, sheetName, spots, colorSlotsBySpot, spotCu
     ${show.theatre ? `<div class="cv-theatre">${escapeText(show.theatre)}</div>` : ''}
     ${show.producer ? `<div class="cv-producer">${escapeText(show.producer)}</div>` : ''}`;
   const sheetLine = single ? '' : `<div class="cv-sheet-name">${escapeText(sheetName)}</div>`;
+  const meta = `<div class="cv-meta">${label ? `<span class="cv-label">${escapeText(label)}</span>` : ''}<span class="cv-date">${printDate()}</span></div>`;
+  const teamHTML = team.length ? `<div class="cv-team-band">
+    <hr class="cv-team-rule" />
+    ${team.map(([role, name]) => `<div class="cv-team-line"><span class="cv-role">${role}:</span> ${escapeText(name)}</div>`).join('')}
+  </div>` : '';
+  // Landscape (the caller sheet): the label, date and sheet name stack with the show title and logo in the
+  // left column, and the team goes under them, so the spots and action key have the right side to themselves
   const key = keyActions.length ? `<div class="cv-key">
       <div class="cv-section">Action key</div>
       <div class="cv-key-grid">${keyActions.map(a => `<div class="cv-key-item">${getActionIconHTML(a, 22, customActions)}<span>${escapeText(displayAction(a, actionNameMap(show.action_names)))}</span></div>`).join('')}</div>
@@ -1906,7 +1916,7 @@ function coverPageHTML({ show, label, sheetName, spots, colorSlotsBySpot, spotCu
   .cv-logo { height: 100%; max-width: 100%; object-fit: contain; }
   .cv-theatre { font-size: 13pt; font-weight: 600; color: #333; }
   .cv-producer { font-size: 11pt; color: #666; margin-top: 3px; }
-  .cv-sheet-name { font-size: 16pt; font-weight: 800; text-align: ${landscape ? 'left' : 'center'}; margin: ${landscape ? '0 0 8px' : '16px 0 4px'}; }
+  .cv-sheet-name { font-size: 16pt; font-weight: 800; text-align: center; margin: ${landscape ? '0 0 10px' : '16px 0 4px'}; }
   .cv-spots { display: flex; flex-direction: column; gap: ${single ? '0' : '10px'}; margin-top: ${single && !landscape ? '18px' : '6px'}; }
   .cv-spot { text-align: ${landscape ? 'left' : 'center'}; }
   .cv-spot-title { font-size: ${single ? '19pt' : '13pt'}; font-weight: 800; color: #1a1a1a; line-height: 1.15; }
@@ -1928,6 +1938,10 @@ function coverPageHTML({ show, label, sheetName, spots, colorSlotsBySpot, spotCu
   .cv-team-rule { width: 2.2in; border: none; border-top: 1px solid #c8c8c8; margin: 0 auto 10px; }
   .cv-team-line { font-size: 11pt; line-height: 1.6; color: #1a1a1a; font-weight: 400; }
   .cv-team-line .cv-role { color: #8a8a8a; font-weight: 300; }
+  ${landscape ? `.cv-identity .cv-meta { margin-bottom: 4px; }
+  .cv-identity .cv-team-band { margin-top: 0; padding-top: 12px; }
+  .cv-identity .cv-team-line { font-size: 9.5pt; line-height: 1.5; }
+  .cv-identity .cv-team-rule { width: 1.6in; margin-bottom: 8px; }` : ''}
   /* No logo: no empty logo space. The title grows a little and the title and spots sit together,
      centered on the page (portrait), instead of the title alone at the top */
   .cv-nologo .cv-top { justify-content: center; ${landscape ? '' : 'gap: 0.45in;'} }
@@ -1938,19 +1952,16 @@ function coverPageHTML({ show, label, sheetName, spots, colorSlotsBySpot, spotCu
   .cv-nologo .cv-main { ${landscape ? '' : 'flex: 0 0 auto;'} }
 </style>
 <div class="cv-page${logo ? '' : ' cv-nologo'}">
-  <div class="cv-meta">${label ? `<span class="cv-label">${escapeText(label)}</span>` : ''}<span class="cv-date">${printDate()}</span></div>
+  ${landscape ? '' : meta}
   <div class="cv-top">
-    <div class="cv-identity">${identity}</div>
+    <div class="cv-identity">${landscape ? meta + sheetLine : ''}${identity}${landscape ? teamHTML : ''}</div>
     <div class="cv-main">
-      ${sheetLine}
+      ${landscape ? '' : sheetLine}
       <div class="cv-spots">${spotBlocks}</div>
       ${key}
     </div>
   </div>
-  ${team.length ? `<div class="cv-team-band">
-    <hr class="cv-team-rule" />
-    ${team.map(([role, name]) => `<div class="cv-team-line"><span class="cv-role">${role}:</span> ${escapeText(name)}</div>`).join('')}
-  </div>` : ''}
+  ${landscape ? '' : teamHTML}
 </div>`;
 }
 
