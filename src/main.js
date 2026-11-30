@@ -362,7 +362,7 @@ function buildSheet(kind, opts) {
     const colorSlotsBySpot = {};
     for (const spot of spots) colorSlotsBySpot[spot.id] = slotsFor(spot.id);
     return {
-      html: buildColorLoadHTML({ show, spots, colorSlotsBySpot, label }),
+      html: buildColorLoadHTML({ show, spots, colorSlotsBySpot, label, landscape, paper }),
       landscape, paper, margin: PAGE_MARGINS.color,
       fileName: `${show.title} - Color Load - ${labelPart}.pdf`,
     };

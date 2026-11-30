@@ -5,7 +5,7 @@ const { app } = require('electron');
 const { safeRich, escapeText } = require('./richText');
 const { cueFieldSettings } = require('./cueFields');
 const { actionNameMap, displayAction } = require('./actionNames');
-const { gelColor } = require('./gelColors');
+const { gelColor, gelName } = require('./gelColors');
 const { characterLabel } = require('./characterNames');
 const { irisSizeList, irisPic, irisFigureSVG } = require('./irisSizes');
 
@@ -1278,191 +1278,119 @@ ${IRIS_KEY_CSS}
 </html>`;
 }
 
-function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label }) {
-  let logoBase64 = '';
-  if (show.logo_path) {
-    try {
-      const fs = require('fs');
-      const data = fs.readFileSync(show.logo_path);
-      const ext = show.logo_path.split('.').pop().toLowerCase();
-      const mime = ext === 'png' ? 'image/png' : 'image/jpeg';
-      logoBase64 = `data:${mime};base64,${data.toString('base64')}`;
-    } catch(e) {}
-  }
-  const isLandscape = spots.length > 2;
-
-  // The maker's color for the gel; white for a gel typed by hand; light gray for an empty frame
-  const getGelColor = (gelNum) => {
-    if (!gelNum) return '#e0e0e0';
-    return gelColor(gelNum) || '#FFFFFF';
-  };
-
+// ---------- Color Load: a column per spot, the permanent frame on top, then its frames down ----------
+// Every column has the same rows, so Frame 1 lines up across spots. A frame with two or more gels splits
+// into stacked bands, each with its own color, number and name, joined by a "+". The permanent row only
+// prints when some spot has a permanent gel. Up to 6 spots fit on a landscape page (4 portrait); more
+// spots carry on to the next page. landscape / paper come from Print Setup, to fill the page's height.
+function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label, landscape = spots.length > 2, paper = 'letter' }) {
+  const logo = imageDataURL(show.logo_path);
+  const getGelColor = (gelNum) => (!gelNum ? '#ececec' : gelColor(gelNum) || '#FFFFFF');
   const isDark = (hex) => {
-    const r = parseInt(hex.slice(1,3),16);
-    const g = parseInt(hex.slice(3,5),16);
-    const b = parseInt(hex.slice(5,7),16);
+    const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
     return (r * 0.299 + g * 0.587 + b * 0.114) < 140;
   };
+  const permFor = (sp) => (colorSlotsBySpot[sp.id] || []).find(s => s.is_permanent && (s.gel_number || s.gel_name));
+  const anyPerm = spots.some(permFor);
+  const framesFor = (sp) => withGaps((colorSlotsBySpot[sp.id] || []).filter(s => !s.is_permanent));
+  const rows = Math.max(1, ...spots.map(sp => framesFor(sp).length));
 
-  const spotsHTML = spots.map(spot => {
-    const slots = colorSlotsBySpot[spot.id] || [];
-    const regularSlots = slots.filter(s => !s.is_permanent);
-    const permSlot = slots.find(s => s.is_permanent);
+  // One gel band: its color, the gel number (a "+" in front of every gel after the first) and its name
+  const band = (num, name, plus) => {
+    const bg = getGelColor(num);
+    const dark = isDark(bg);
+    return `<div class="cl-band" style="background:${bg};">
+      <div class="cl-gel" style="color:${dark ? '#fff' : '#1a1a1a'};">${plus ? '<span class="cl-plus">+</span>' : ''}${escapeText(num || '—')}</div>
+      <div class="cl-name" style="color:${dark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.55)'};">${escapeText(name || (num ? '' : 'Empty'))}</div>
+    </div>`;
+  };
+  // One frame row: the label on the left, the gel band(s) and a checkbox on the right
+  const frameRow = (rowLabel, slot, cls = '') => {
+    const nums = (slot.gel_number || '').split('+').map(x => x.trim()).filter(Boolean);
+    const names = (slot.gel_name || '').split(' + ');
+    const bands = nums.length > 1
+      ? nums.map((n, i) => band(n, (names.length === nums.length && names[i]) || gelName(n), i > 0)).join('')
+      : band(slot.gel_number, slot.gel_name, false);
+    return `<div class="cl-row ${cls}${nums.length > 1 ? ' multi' : ''}">
+      <div class="cl-label">${rowLabel}</div>
+      <div class="cl-bands">${bands}</div>
+      <div class="cl-side"><div class="cl-check"></div></div>
+    </div>`;
+  };
 
-    // One frame card. A frame with more than one gel (R02+R132) is split into stacked bands,
-    // each in its own gel's color: the first gel on top, the next below, filling the same card.
-    const frameCard = (slot, label, cls, emptyName) => {
-      const nums = (slot.gel_number || '').split('+').map(x => x.trim()).filter(Boolean);
-      const names = (slot.gel_name || '').split(' + ');
-      const gels = nums.length > 1
-        ? nums.map((n, i) => ({ num: n, name: names.length === nums.length ? names[i] : '' }))
-        : [{ num: slot.gel_number || '—', name: slot.gel_name || (slot.gel_number ? '' : emptyName) }]; // "Empty" only for a truly empty frame
-      const multi = gels.length > 1;
-      const band = (g, i) => {
-        const bg = getGelColor(multi ? g.num : slot.gel_number);
-        const dark = isDark(bg);
-        const sub = dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.5)';
-        const labelHTML = i === 0 ? `<div class="frame-label" style="color:${sub};">${label}</div>` : '';
-        const num = `<div class="frame-gel-num" style="color:${dark ? '#ffffff' : '#1a1a1a'};">${g.num}</div>`;
-        const name = `<div class="frame-gel-name" style="color:${sub};">${g.name || ''}</div>`;
-        const check = i === gels.length - 1 ? `<div class="frame-check" style="border-color:${dark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.3)'}"></div>` : '';
-        // Several gels share one card: each band is a single line (number, name, and the checkbox on the last)
-        return multi
-          ? `<div class="frame-band" style="background:${bg};">${labelHTML}<div class="band-row">${num}${name}${check}</div></div>`
-          : `<div class="frame-band" style="background:${bg};">${labelHTML}${num}${name}${check}</div>`;
-      };
-      return `<div class="${cls}${gels.length > 1 ? ' multi' : ''}">${gels.map(band).join('')}</div>`;
-    };
+  const column = (spot) => {
+    const perm = permFor(spot);
+    const frames = framesFor(spot);
+    const cells = [];
+    if (anyPerm) cells.push(perm ? frameRow('Perm', perm, 'perm') : '<div class="cl-row perm none"><div class="cl-label">Perm</div><div class="cl-none">None</div></div>');
+    for (let i = 0; i < rows; i++) {
+      const f = frames[i];
+      if (!f) cells.push('<div class="cl-row blank"></div>');   // this spot has fewer frames than others
+      else if (f.gap) cells.push(`<div class="cl-row removed"><div class="cl-label">F${f.slot_number}</div><div class="cl-none">Removed</div></div>`);
+      else cells.push(frameRow('F' + f.slot_number, f));
+    }
+    const meta = [spot.location, spot.fixture_type].filter(Boolean).map(escapeText).join(' · ');
+    return `<div class="cl-col">
+      <div class="cl-head"><div><span class="cl-num">SPOT ${spot.spot_number}</span> <span class="cl-op">${escapeText(spot.operator_name || 'TBD')}</span></div>
+        <div class="cl-meta">${meta || '&nbsp;'}</div></div>
+      ${cells.join('')}
+    </div>`;
+  };
 
-    // A removed frame keeps its place: an empty, dashed card that says so
-    const framesHTML = withGaps(slots).map(slot => slot.gap
-      ? `<div class="frame-card" style="border:1.5px dashed #c8c8c8;background:#fff;"><div class="frame-band" style="background:#fff;"><div class="frame-label" style="color:#aaa;">Frame ${slot.slot_number}</div><div class="frame-gel-name" style="color:#aaa;">Removed</div></div></div>`
-      : frameCard(slot, `Frame ${slot.slot_number}`, 'frame-card', 'Empty')).join('');
-    const permHTML = permSlot && permSlot.gel_number ? frameCard(permSlot, 'Permanent', 'perm-card', '') : '';
-
-    return `
-      <div class="spot-card">
-        <div class="spot-header">
-          <div class="spot-left">
-            <span class="spot-number">SPOT ${spot.spot_number}</span>
-            <span class="spot-operator">${spot.operator_name || 'TBD'}</span>
-          </div>
-          <div class="spot-right">
-            <div class="spot-detail">${spot.location || ''}</div>
-            <div class="spot-detail">${spot.fixture_type || ''}</div>
-          </div>
-        </div>
-        <div class="frames-grid">
-          ${framesHTML}
-          ${permHTML}
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  return `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  @page { size: ${isLandscape ? '11in 8.5in' : '8.5in 11in'}; margin: 0.45in 0.4in 0.4in 0.4in; }
-  body { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 11pt; color: #1a1a1a; background: white; }
-
-  .header {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 2.5px solid #1a1a1a;
-  }
-  .logo-placeholder {
-    width: 60px; height: 60px; background: #f0f0f0;
-    border-radius: 8px; display: flex; align-items: center;
-    justify-content: center; font-size: 8pt; color: #999; flex-shrink: 0;
-  }
-  .header-left { flex: 1; }
-  .show-title { font-size: 22pt; font-weight: 800; letter-spacing: -0.5px; line-height: 1; margin-bottom: 4px; }
-  .header-team { font-size: 8.5pt; color: #555; margin-bottom: 2px; }
-  .header-right { text-align: right; flex-shrink: 0; }
-  .print-label { font-size: 14pt; font-weight: 800; color: #1a1a1a; }
-  .print-sub { font-size: 8.5pt; color: #888; margin-top: 2px; }
-
-  .spots-grid {
-    display: grid;
-    grid-template-columns: ${spots.length === 1 ? '1fr' : spots.length === 2 ? 'minmax(0, 1fr) minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))'};
-    gap: 16px;
-  }
-
-  .spot-card { border: 1.5px solid #ddd; border-radius: 10px; overflow: hidden; }
-
-  .spot-header {
-    display: flex; align-items: center; justify-content: space-between;
-    background: #1a1a1a; color: white; padding: 10px 14px;
-  }
-  .spot-left { display: flex; align-items: baseline; gap: 8px; }
-  .spot-number { font-size: 14pt; font-weight: 800; color: white; }
-  .spot-operator { font-size: 11pt; font-weight: 600; color: #ccc; }
-  .spot-right { text-align: right; }
-  .spot-detail { font-size: 8pt; color: #aaa; line-height: 1.4; }
-
-  .frames-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)); /* equal widths, even with long multi-gel names */
-    gap: 0;
-  }
-
-  .frame-card, .perm-card {
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid rgba(0,0,0,0.08);
-    border-bottom: 1px solid rgba(0,0,0,0.08);
-    min-height: 90px;
-    justify-content: space-between;
-  }
-
-  .perm-card {
-    border: 2px solid rgba(0,0,0,0.15);
-    position: relative;
-  }
-
-  .frame-band { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 3px; }
-  .multi .frame-band { padding: 6px 10px; justify-content: center; }
-  .multi .frame-band + .frame-band { border-top: 1px solid rgba(0,0,0,0.12); }
-  .band-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .multi .frame-gel-num { font-size: 12pt; flex-shrink: 0; }
-  .multi .frame-gel-name { font-size: 7pt; line-height: 1.15; flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .multi .frame-check { margin-top: 0; flex-shrink: 0; width: 14px; height: 14px; }
-  .frame-label { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-  .frame-gel-num { font-size: 14pt; font-weight: 800; line-height: 1; }
-  .frame-gel-name { font-size: 8pt; line-height: 1.3; }
-  .frame-check {
-    width: 16px; height: 16px;
-    border: 1.5px solid;
-    border-radius: 3px;
-    margin-top: 4px;
-  }
-</style>
-</head>
-<body>
-<div class="header">
-    ${logoBase64 ? `<img style="height:56px;width:auto;max-width:112px;object-fit:contain;flex-shrink:0;" src="${logoBase64}" />` : ''}
+  const perPage = landscape ? 6 : 4;
+  const pages = [];
+  for (let i = 0; i < Math.max(1, spots.length); i += perPage) pages.push(spots.slice(i, i + perPage));
+  const pageH = landscape ? 8.5 : (paper === 'legal' ? 14 : 11);
+  const bodyH = pageH - parseFloat(PAGE_MARGINS.color.top) - parseFloat(PAGE_MARGINS.color.bottom) - 0.05;
+  const cols = Math.min(perPage, Math.max(1, spots.length));
+  const team = [show.designer ? 'LD: ' + show.designer : '', show.associate_ld ? 'Assoc: ' + show.associate_ld : '', show.assistant_ld ? 'Asst: ' + show.assistant_ld : ''].filter(Boolean).map(escapeText).join(' · ');
+  const header = `<div class="header">
+    ${logo ? `<img style="height:56px;width:auto;max-width:112px;object-fit:contain;flex-shrink:0;" src="${logo}" />` : ''}
     <div class="header-left">
-      <div class="show-title">${show.title}</div>
-      <div class="header-team">${[show.designer ? 'LD: ' + show.designer : '', show.associate_ld ? 'Assoc: ' + show.associate_ld : '', show.assistant_ld ? 'Asst: ' + show.assistant_ld : ''].filter(Boolean).join(' · ')}</div>
+      <div class="show-title">${escapeText(show.title)}</div>
+      ${team ? `<div class="header-team">${team}</div>` : ''}
     </div>
     <div class="header-right">
-      <div class="print-label">${label || 'Color Load'}</div>
+      <div class="print-label">${escapeText(label || 'Color Load')}</div>
       <div class="print-sub">All Spots Color Load</div>
-      <div class="print-sub">${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
+      <div class="print-sub">${printDate()}</div>
     </div>
-  </div>
-  <div class="spots-grid">
-    ${spotsHTML}
-  </div>
-</body>
-</html>`;
+  </div>`;
+
+  return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>${SIMPLE_SHEET_CSS}
+  .cl-page { height: ${bodyH}in; display: flex; flex-direction: column; break-after: page; page-break-after: always; }
+  .cl-page:last-child { break-after: auto; page-break-after: auto; }
+  .cl-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: 10px; }
+  .cl-col { display: grid; grid-template-rows: auto ${anyPerm ? '1.15fr ' : ''}repeat(${rows}, 1fr); border: 1.5px solid #ddd; border-radius: 10px; overflow: hidden; min-height: 0; }
+  .cl-head { background: #1a1a1a; color: #fff; padding: 8px 10px; min-width: 0; }
+  .cl-head > div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-num { font-size: 14pt; font-weight: 800; }
+  .cl-op { font-size: 11pt; font-weight: 600; }
+  .cl-meta { font-size: 8pt; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-row { position: relative; display: flex; min-height: 0; min-width: 0; border-top: 1px solid rgba(0,0,0,0.08); }
+  .cl-col > * { min-width: 0; }
+  /* The frame label and the checkbox sit in plain strips at each side, so a split frame's bands stay clear */
+  .cl-label { width: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f4f4f4; font-size: 7.5pt; font-weight: 800; color: #888; text-transform: uppercase; }
+  .cl-side { width: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f4f4f4; }
+  .cl-bands { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .cl-band { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 3px 8px 3px 10px; min-height: 0; min-width: 0; overflow: hidden; }
+  .cl-gel { font-size: ${cols > 3 && !landscape ? '13pt' : '15pt'}; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-name { font-size: 7.5pt; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .multi .cl-gel { font-size: 12pt; }
+  .multi .cl-band + .cl-band { border-top: 1px dashed rgba(0,0,0,0.25); }
+  .cl-plus { font-weight: 800; margin-right: 3px; }
+  .cl-check { width: 15px; height: 15px; border: 1.5px solid rgba(0,0,0,0.4); border-radius: 3px; background: #fff; }
+  .cl-row.perm { margin: 6px; border: 3px solid #1a1a1a; border-radius: 7px; overflow: hidden; }
+  .cl-row.perm.none, .cl-row.removed { border: 1.5px dashed #ccc; background: #fff; }
+  .cl-row.removed { margin: 4px 6px; border-radius: 6px; }
+  .cl-none { align-self: center; padding-left: 10px; font-size: 9pt; color: #aaa; }
+  .cl-row.perm.none .cl-label, .cl-row.removed .cl-label { background: none; }
+  .cl-row.blank { background: #fff; }
+</style></head>
+<body>
+${pages.map(group => `<div class="cl-page">${header}<div class="cl-grid">${group.map(column).join('')}</div></div>`).join('')}
+</body></html>`;
 }
 
 function buildSpotNotesHTML({ show, spots, cues, scenes, spotCues, characters, label }) {

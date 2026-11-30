@@ -3,8 +3,11 @@
 // (typed by hand) has no known color: gelColor returns null and callers draw it clear/white.
 const GELS = require('./gels.json');
 
-const COLORS = {};
-for (const [, number, , color] of GELS) if (color) COLORS[number.toUpperCase()] = color;
+const COLORS = {}, NAMES = {};
+for (const [, number, name, color] of GELS) {
+  if (color) COLORS[number.toUpperCase()] = color;
+  if (name) NAMES[number.toUpperCase()] = name;
+}
 
 function gelColor(gelNumber) {
   if (!gelNumber) return null;
@@ -12,4 +15,9 @@ function gelColor(gelNumber) {
   return COLORS[first] || null;
 }
 
-module.exports = { gelColor };
+// The catalog name for one gel number ("R132" → "Quarter Hamburg Frost"), or '' when it isn't in the catalog
+function gelName(gelNumber) {
+  return gelNumber ? NAMES[String(gelNumber).toUpperCase().replace(/\s/g, '')] || '' : '';
+}
+
+module.exports = { gelColor, gelName };
