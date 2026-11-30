@@ -26,7 +26,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W+B: Action icons refined from beta feedback (Mac, iPad copy, printed Action Key)
 - [x] W+B: "Track down" button: covered by automatic tracking (character, iris, color, custom actions) and the LQ fill-down arrow
 - [x] B: Tracking: what a cue picks up from the cue above when made Tracked
-- [ ] W+B: Print headers pass (needs Wheeler's notes; Color Load header misaligned)
+- [x] W+B: Print headers pass (done Nov 30; final look in Wheeler's app review)
 - [x] B: Narrow windows (half a Mac screen)
 - [x] B: ⌘C / ⌘V for a cue box (select a whole cue row)
 - [ ] W+B: Cue Defaults second pass
