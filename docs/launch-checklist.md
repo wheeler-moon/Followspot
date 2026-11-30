@@ -45,7 +45,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] B: Webhooks → license server: create the license on purchase, set end dates from the subscription, `payment_failed` (24-hour grace), cancellations, `stripe_customer_id`, history
 - [x] W+B: **The license email** (Postmark, approved Nov 21; sends from contact@spotplotapp.com; dashboard has Resend License Email): how a buyer gets their key. Stripe doesn't send it, so the server sends it (an email service such as Postmark or Resend, sent from spotplotapp.com with SPF/DKIM set up so it doesn't land in spam). Includes the key, the email to sign in with and the download link
 - [x] B: Student .edu verification and graduation date (Student launches Jan 1)
-- [ ] B: `STRIPE_PORTAL_URL` on Render so Settings → Manage… opens the customer portal
+- [x] B: `STRIPE_PORTAL_URL` on Render so Settings → Manage… opens the customer portal (Nov 21)
 - [ ] W+B: Full test purchase in test mode (Nov 21: checkout → license → email works; still to check: sign in, Settings, cancel, failed payment): buy → email arrives → download → sign in → welcome → Settings shows the plan and renewal date; then cancel in the portal, and a failed payment (Stripe test cards)
 - [ ] W: Confirm the Render plan doesn't sleep when idle (a sleeping server makes the first sign-in wait ~50s) and that the disk is persistent; download a copy of the license backups somewhere off Render
 - [ ] W+B: Make the app's code private: new public `spotplot-releases` repo, auto-update and the website's Download button pointed at it, then `Followspot` private (steps in TODO.md)
