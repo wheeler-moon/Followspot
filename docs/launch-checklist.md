@@ -13,13 +13,13 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W: The Wheeler Moon Group LLC filed and approved (Nov 3)
 - [x] W: EIN (done Nov 8)
 - [x] W: Business bank account: **Mercury** (opened)
-- [ ] W: Book the lawyer: Terms, Privacy Policy, license agreement, refunds (no refunds), auto-renewal rules; also ask about a **"SpotPlot" trademark search**
+- [x] W: Book the lawyer (done Nov 30): Terms, Privacy Policy, license agreement, refunds (no refunds), auto-renewal rules; also ask about a **"SpotPlot" trademark search**
 - [ ] W: Ask an accountant: sales tax, selling outside the US (Stripe Tax vs. Paddle/Lemon Squeezy)
 - [x] W: D-U-N-S number for the LLC (got it Nov 20)
 - [x] W: **Reserve the app name**: "SpotPlot" app record created in App Store Connect (Nov 4); first build (1.0, build 1) uploaded to TestFlight
-- [ ] W: Business mailing address for the Terms and Privacy Policy (a PO box or virtual address is fine)
+- [x] W: Business mailing address (done Nov 30) for the Terms and Privacy Policy (a PO box or virtual address is fine)
 - [x] W: Decide: **Standard and Student both launch Jan 1** (decided Nov 20); Production and Institution come later
-- [ ] W: Decide what beta testers get at launch (e.g. a discount code, or a free first month)
+- [x] W: Decide what beta testers get at launch (done Nov 30) (e.g. a discount code, or a free first month)
 
 ## Nov 9 – Nov 22: finish 1.0 features
 
