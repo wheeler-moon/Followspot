@@ -1364,14 +1364,18 @@ function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label, landscape = 
   .cl-page { height: ${bodyH}in; display: flex; flex-direction: column; break-after: page; page-break-after: always; }
   .cl-page:last-child { break-after: auto; page-break-after: auto; }
   .cl-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: 10px; }
-  .cl-col { display: grid; grid-template-rows: auto ${anyPerm ? '1.15fr ' : ''}repeat(${rows}, 1fr); row-gap: 3px; background: #555; border: 1.5px solid #555; border-radius: 10px; overflow: hidden; min-height: 0; }
+  .cl-col { display: grid; grid-template-rows: auto ${anyPerm ? '1.15fr ' : ''}repeat(${rows}, 1fr); row-gap: 4px; background: #fff; border: 1.5px solid #ddd; border-radius: 10px; overflow: hidden; min-height: 0; }
   .cl-head { background: #1a1a1a; color: #fff; padding: 8px 10px; min-width: 0; }
   .cl-head > div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cl-num { font-size: 14pt; font-weight: 800; }
   .cl-op { font-size: 11pt; font-weight: 600; }
   .cl-meta { font-size: 8pt; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* A dark line between frames, so each frame reads as its own block (white gels too); a split frame's gels are only a thin dashed line apart */
-  .cl-row { position: relative; display: flex; min-height: 0; min-width: 0; }
+  /* Each frame is its own small tile with a thin outline and a little space around it, so a color clearly
+     belongs to one frame (white gels too); a split frame's gels are only a thin dashed line apart */
+  .cl-row { position: relative; display: flex; min-height: 0; min-width: 0; margin: 0 4px; border: 1px solid #c9c9c9; border-radius: 5px; overflow: hidden; }
+  .cl-col > .cl-row:last-child { margin-bottom: 4px; }
+  .cl-head { margin-bottom: 0; }
+  .cl-col > .cl-head + .cl-row { margin-top: 4px; }
   .cl-col > * { min-width: 0; }
   /* The frame label and the checkbox sit in plain strips at each side, so a split frame's bands stay clear */
   .cl-label { width: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f4f4f4; font-size: 7.5pt; font-weight: 800; color: #888; text-transform: uppercase; }
@@ -1387,13 +1391,12 @@ function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label, landscape = 
   .cl-plus { position: absolute; right: 38px; transform: translateY(-50%); width: 14px; height: 14px; display: block; z-index: 1; }
   .cl-plus svg { display: block; }
   .cl-check { width: 15px; height: 15px; border: 1.5px solid rgba(0,0,0,0.4); border-radius: 3px; background: #fff; }
-  .cl-row.perm { border: 4px solid #1a1a1a; overflow: hidden; }
-  .cl-row.blank { background: #fff; }
-  .cl-row.perm.none, .cl-row.removed { border: 1.5px dashed #ccc; background: #fff; }
+  .cl-row.perm { border: 2.5px solid #1a1a1a; }
+  .cl-row.perm.none, .cl-row.removed { border: 1px dashed #c9c9c9; background: #fff; }
   .cl-row.removed { }
   .cl-none { align-self: center; padding-left: 10px; font-size: 9pt; color: #aaa; }
   .cl-row.perm.none .cl-label, .cl-row.removed .cl-label { background: none; }
-  .cl-row.blank { background: #fff; }
+  .cl-row.blank { border: none; }
 </style></head>
 <body>
 ${pages.map(group => `<div class="cl-page">${header}<div class="cl-grid">${group.map(column).join('')}</div></div>`).join('')}
