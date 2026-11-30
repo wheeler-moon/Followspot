@@ -351,12 +351,24 @@ const sceneOrderMap = {};
 
   .header {
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    flex-direction: column;
+    gap: 10px;
     margin-bottom: 14px;
     padding-bottom: 12px;
     border-bottom: 2.5px solid #1a1a1a;
   }
+  .header-top { display: flex; align-items: flex-start; gap: 14px; }
+  .header-top .header-main { min-width: 0; padding-top: 2px; }
+  .header-spot-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .header-spot-row .spot-card { flex-shrink: 1; min-width: 0; margin-top: 0; }
+  .header-spot-row .spot-operator, .header-spot-row .spot-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-spot-row .spot-details { min-width: 0; }
+  .header-spot-row .spot-number { white-space: nowrap; }
+  .header-spot-row .gel-frames { flex-shrink: 0; gap: 4px; }
+  .header-spot-row .gel-slot { min-width: 42px; padding: 3px 5px; }
+  .header-spot-row .spot-card { padding: 6px 10px; gap: 8px; }
+  .header-spot-row .spot-number { padding-right: 8px; }
+  .header-spot-row .iris-key { gap: 1px; }
 
   .header-logo-placeholder {
     width: 64px;
@@ -545,6 +557,7 @@ ${IRIS_KEY_CSS}
     letter-spacing: 0.08em;
     text-transform: uppercase;
     padding: 5px 10px;
+    text-align: center;
   }
 
   .off-row td {
@@ -634,35 +647,36 @@ ${IRIS_KEY_CSS}
 </head>
 <body>
 <div class="header">
-  ${logoHTML}
-  <div class="header-main">
-    <div style="display:flex;align-items:${irisPictures ? 'flex-start' : 'baseline'};justify-content:space-between;gap:12px;">
-      <div class="show-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">${show.title}</div>
-      ${irisPictures ? irisKeyHTML(show) : ''}
-      <div class="header-right" style="flex-shrink:0;">
-        <div class="print-label">${label || 'Spot Sheet'}</div>
-        <div class="print-date">${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
+  <div class="header-top">
+    ${logoHTML}
+    <div class="header-main">
+      <div class="show-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${show.title}</div>
+      <div class="header-team" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+        ${[
+          show.designer ? `LD: ${show.designer}` : '',
+          show.associate_ld ? `Assoc: ${show.associate_ld}` : '',
+          show.assistant_ld ? `Asst: ${show.assistant_ld}` : '',
+        ].filter(Boolean).join(' &nbsp;·&nbsp; ')}
       </div>
     </div>
-    <div class="header-team" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px;">
-      ${[
-        show.designer ? `LD: ${show.designer}` : '',
-        show.associate_ld ? `Assoc: ${show.associate_ld}` : '',
-        show.assistant_ld ? `Asst: ${show.assistant_ld}` : '',
-      ].filter(Boolean).join(' &nbsp;·&nbsp; ')}
+    <div class="header-right">
+      <div class="print-label">${label || 'Spot Sheet'}</div>
+      <div class="print-date">${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="spot-card" style="flex-shrink:0;">
-        <div class="spot-number">SPOT ${spot.spot_number}</div>
-        <div class="spot-details">
-          <div class="spot-operator">${spot.operator_name || 'Operator TBD'}</div>
-          <div class="spot-meta">${[spot.location, spot.fixture_type].filter(Boolean).join(' · ')}</div>
-        </div>
+  </div>
+  <!-- One row under the logo: the spot, the iris pictures (when on) and the color load -->
+  <div class="header-spot-row">
+    <div class="spot-card">
+      <div class="spot-number">SPOT ${spot.spot_number}</div>
+      <div class="spot-details">
+        <div class="spot-operator">${spot.operator_name || 'Operator TBD'}</div>
+        <div class="spot-meta">${[spot.location, spot.fixture_type].filter(Boolean).join(' · ')}</div>
       </div>
-      <div class="gel-frames" style="flex:1;flex-wrap:nowrap;overflow:hidden;padding:1px 2px 1px 1px;"><!-- padding keeps the last frame's border from being clipped -->
-        ${gelFramesHTML}
-        ${permHTML}
-      </div>
+    </div>
+    ${irisPictures ? irisKeyHTML(show) : ''}
+    <div class="gel-frames" style="flex-wrap:nowrap;padding:1px 2px 1px 1px;"><!-- padding keeps the last frame's border from being clipped -->
+      ${gelFramesHTML}
+      ${permHTML}
     </div>
   </div>
 </div>
@@ -735,15 +749,19 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
   const spotsHeaderHTML = spots.map(spot => {
     const slots = withGaps(colorSlotsBySpot[spot.id] || []);   // a removed frame keeps its place, empty
     const perm = (colorSlotsBySpot[spot.id] || []).find(s => s.is_permanent && (s.gel_number || s.gel_name));
+    // A frame with two gels (R3313+R132) stacks them so all six frames and the permanent stay on one line
+    const gelNum = (n) => String(n).includes('+')
+      ? `<span class="gel-num double">${String(n).split('+').map(escapeText).join('<br>+')}</span>`
+      : `<span class="gel-num">${escapeText(n)}</span>`;
     const gelHTML = slots.map(slot => `
       <div class="gel-slot"${slot.gap ? ' style="opacity:0.35;border-style:dashed;"' : ''}>
         <span class="gel-label">F${slot.slot_number}</span>
-        <span class="gel-num">${slot.gap ? '&nbsp;' : (slot.gel_number || '—')}</span>
+        ${slot.gap ? '<span class="gel-num">&nbsp;</span>' : gelNum(slot.gel_number || '—')}
       </div>
     `).join('') + (perm ? `
       <div class="gel-slot perm">
         <span class="gel-label">PERM</span>
-        <span class="gel-num">${perm.gel_number || perm.gel_name}</span>
+        ${gelNum(perm.gel_number || perm.gel_name)}
       </div>` : '');
     return `
       <div class="spot-header-card">
@@ -1153,6 +1171,7 @@ ${IRIS_KEY_CSS}
     letter-spacing: 0.08em;
     text-transform: uppercase;
     padding: 5px 10px;
+    text-align: center;
   }
 
   /* Each spot's color load sits centered over its own column (first column = LQ) */
@@ -1188,7 +1207,7 @@ ${IRIS_KEY_CSS}
   /* Every spot's color load sits on the same line, even when a spot has no location or fixture */
   .spot-header-card { align-self: start; }
 
-  .gel-frames { display: flex; gap: 3px; flex-wrap: wrap; }
+  .gel-frames { display: flex; gap: 3px; flex-wrap: nowrap; align-items: stretch; }
 
   .gel-slot {
     display: flex;
@@ -1201,9 +1220,14 @@ ${IRIS_KEY_CSS}
     min-width: 32px;
   }
 
-  .gel-slot.perm { border-color: #E3C04A; background: #FFF8DC; }
+  .gel-slot { flex: 0 1 auto; min-width: 0; justify-content: center; }
+  .gel-num { white-space: nowrap; line-height: 1.15; text-align: center; }
+  .gel-num.double { font-size: 6.5pt; line-height: 1.05; }
+  /* The permanent frame: dark, set a little apart from the six frames */
+  .gel-slot.perm { border-color: #1a1a1a; background: #1a1a1a; margin-left: 3px; }
   .gel-label { font-size: 6pt; color: #aaa; font-weight: 700; }
-  .gel-slot.perm .gel-label { color: #A8871E; }
+  .gel-slot.perm .gel-label { color: #bbb; }
+  .gel-slot.perm .gel-num { color: #fff; max-width: 1.1in; overflow: hidden; text-overflow: ellipsis; }
   .gel-num { font-size: 8pt; font-weight: 800; color: #1a1a1a; }
   .gel-name { font-size: 6pt; color: #777; text-align: center; white-space: nowrap; overflow: hidden; max-width: 44px; text-overflow: ellipsis; }
   ${hiddenFieldCSS(cueFields, {
@@ -1345,7 +1369,7 @@ function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label }) {
   .header {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 16px;
     padding-bottom: 12px;
     border-bottom: 2.5px solid #1a1a1a;
@@ -1355,7 +1379,7 @@ function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label }) {
     border-radius: 8px; display: flex; align-items: center;
     justify-content: center; font-size: 8pt; color: #999; flex-shrink: 0;
   }
-  .header-main { flex: 1; }
+  .header-left { flex: 1; }
   .show-title { font-size: 22pt; font-weight: 800; letter-spacing: -0.5px; line-height: 1; margin-bottom: 4px; }
   .header-team { font-size: 8.5pt; color: #555; margin-bottom: 2px; }
   .header-right { text-align: right; flex-shrink: 0; }
@@ -1735,7 +1759,7 @@ function buildActionKeyHTML({ show, label, customActions, usedOnly, spotCues, la
   const card = (name, custom) => `
     <div class="key-card">
       <div class="key-icon">${getActionIconHTML(name, 40, customActions)}</div>
-      <div class="key-name">${escapeText(displayAction(name, actionNameMap(show.action_names)))}${custom ? '<span class="key-custom">Custom</span>' : ''}</div>
+      <div class="key-name">${escapeText(displayAction(name, actionNameMap(show.action_names)))}</div>
     </div>`;
   const total = builtins.length + customs.length;
   return `<!DOCTYPE html>
@@ -1744,7 +1768,6 @@ function buildActionKeyHTML({ show, label, customActions, usedOnly, spotCues, la
   .key-card { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1.5px solid #e2e2e2; border-radius: 10px; break-inside: avoid; }
   .key-icon { width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .key-name { font-size: 11.5pt; font-weight: 700; line-height: 1.2; }
-  .key-custom { display: block; font-size: 7pt; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
 </style></head>
 <body>
   ${simpleHeaderHTML(show, label, 'Action Key', (usedOnly ? 'Actions in this show' : 'Action symbols') + ' · ' + total)}
@@ -1765,7 +1788,13 @@ function buildSceneListHTML({ show, label, scenes, cues }) {
   const rows = scenes.map(sc => {
     const sceneCues = cues.filter(c => c.scene_id === sc.id);
     if (sc.act_break) {
-      return `<tr class="act"><td></td><td colspan="6">${escapeText(sc.label)}${sc.song ? ` <span class="song">${escapeText(sc.song)}</span>` : ''}${sceneCues.length ? ` <span class="act-cues">${sceneCues.length} cue${sceneCues.length === 1 ? '' : 's'} · LQ ${range(sceneCues.map(c => c.lq_number))}</span>` : ''}</td></tr>`;
+      // An act's own cues (before its first scene, like Preshow) fill the same columns as a scene's
+      const has = sceneCues.length > 0;
+      return `<tr class="act"><td></td><td colspan="2">${escapeText(sc.label)}${sc.song ? ` <span class="song">${escapeText(sc.song)}</span>` : ''}</td>
+        <td class="c">${has ? sceneCues.length : ''}</td>
+        <td class="c">${has ? range(sceneCues.map(c => c.lq_number)) : ''}</td>
+        <td class="c">${has ? range(sceneCues.map(c => c.track_number)) : ''}</td>
+        <td class="c">${has ? range(sceneCues.map(c => c.page)) : ''}</td></tr>`;
     }
     n++;
     return `<tr>
@@ -1791,7 +1820,7 @@ function buildSceneListHTML({ show, label, scenes, cues }) {
   td.c { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
   tr.act td { background: #f6efe2; color: #8a5a00; font-weight: 800; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 8px; border-bottom: none; }
   tr.act .song { text-transform: none; letter-spacing: 0; font-weight: 600; color: #a87a2a; margin-left: 6px; }
-  tr.act .act-cues { text-transform: none; letter-spacing: 0; font-weight: 500; color: #a87a2a; float: right; }
+  tr.act td.c { text-transform: none; letter-spacing: 0; font-size: 10.5pt; }
 </style></head>
 <body>
   ${simpleHeaderHTML(show, label, 'Scene List', `${n} scene${n === 1 ? '' : 's'} · ${cues.length} cue${cues.length === 1 ? '' : 's'}`)}
