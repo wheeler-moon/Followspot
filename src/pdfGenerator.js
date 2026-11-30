@@ -1300,7 +1300,7 @@ function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label, landscape = 
     const bg = getGelColor(num);
     const dark = isDark(bg);
     return `<div class="cl-band" style="background:${bg};">
-      <div class="cl-gel" style="color:${dark ? '#fff' : '#1a1a1a'};">${plus ? '<span class="cl-plus">+</span>' : ''}${escapeText(num || '—')}</div>
+      <div class="cl-gel" style="color:${dark ? '#fff' : '#1a1a1a'};">${escapeText(num || '—')}</div>
       <div class="cl-name" style="color:${dark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.55)'};">${escapeText(name || (num ? '' : 'Empty'))}</div>
     </div>`;
   };
@@ -1311,9 +1311,11 @@ function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label, landscape = 
     const bands = nums.length > 1
       ? nums.map((n, i) => band(n, (names.length === nums.length && names[i]) || gelName(n), i > 0)).join('')
       : band(slot.gel_number, slot.gel_name, false);
+    // A "+" in a small circle sits on the line between two gels, near the right
+    const pluses = nums.length > 1 ? nums.slice(1).map((_, i) => `<div class="cl-plus" style="top:${((i + 1) / nums.length) * 100}%;">+</div>`).join('') : '';
     return `<div class="cl-row ${cls}${nums.length > 1 ? ' multi' : ''}">
       <div class="cl-label">${rowLabel}</div>
-      <div class="cl-bands">${bands}</div>
+      <div class="cl-bands">${bands}${pluses}</div>
       <div class="cl-side"><div class="cl-check"></div></div>
     </div>`;
   };
@@ -1372,14 +1374,16 @@ function buildColorLoadHTML({ show, spots, colorSlotsBySpot, label, landscape = 
   .cl-col > * { min-width: 0; }
   /* The frame label and the checkbox sit in plain strips at each side, so a split frame's bands stay clear */
   .cl-label { width: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f4f4f4; font-size: 7.5pt; font-weight: 800; color: #888; text-transform: uppercase; }
-  .cl-side { width: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f4f4f4; }
-  .cl-bands { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  .cl-band { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 3px 8px 3px 10px; min-height: 0; min-width: 0; overflow: hidden; }
+  /* The checkbox sits over the gel's color at the right edge */
+  .cl-side { position: absolute; right: 0; top: 0; bottom: 0; width: 32px; display: flex; align-items: center; justify-content: center; }
+  .cl-bands { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .cl-band { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 3px 36px 3px 10px; min-height: 0; min-width: 0; overflow: hidden; }
+  .multi .cl-band { padding-right: 62px; }
   .cl-gel { font-size: ${cols > 3 && !landscape ? '13pt' : '15pt'}; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cl-name { font-size: 7.5pt; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .multi .cl-gel { font-size: 12pt; }
   .multi .cl-band + .cl-band { border-top: 1px dashed rgba(0,0,0,0.25); }
-  .cl-plus { font-weight: 800; margin-right: 3px; }
+  .cl-plus { position: absolute; right: 38px; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1.5px solid #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 13pt; font-weight: 800; line-height: 1; color: #1a1a1a; z-index: 1; }
   .cl-check { width: 15px; height: 15px; border: 1.5px solid rgba(0,0,0,0.4); border-radius: 3px; background: #fff; }
   .cl-row.perm { margin: 6px; border: 3px solid #1a1a1a; border-radius: 7px; overflow: hidden; }
   .cl-row.perm.none, .cl-row.removed { border: 1.5px dashed #ccc; background: #fff; }
