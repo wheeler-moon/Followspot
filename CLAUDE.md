@@ -70,6 +70,8 @@ The SQLite file lives at `app.getPath('userData')/followspot.db`, with the schem
 - `shows.iris_sizes` and `shows.custom_actions` are **JSON strings**. Parse them before use.
 - `spot_cues.extra_characters`: a cue's second and third characters as a JSON list (number = character id, text = typed name); the first stays in `character_id` / `custom_character`. Helpers in `src/characterNames.js`. Its ids are remapped on import in `showFile.js`, like `character_id`.
 
+- `uid` on spots, scenes, characters and cues: a hidden permanent id, set by database triggers (`src/permanentIds.js`), kept through export, import, Duplicate and undo, so copies of a show can be matched (for version history). Never write it or copy it to a new row in the same show. Test: `scripts/test-permanent-ids.js`, run like the round-trip test.
+
 **Migrations**: new columns are added as `try { db.exec('ALTER TABLE … ADD COLUMN …') } catch(e) {}` lines at the end of `initSchema()`, which fail silently if the column already exists. Follow this pattern and never edit the `CREATE TABLE` statements alone, because existing users' databases won't pick those up. `db-update-show` only writes columns in its `allowed` whitelist, so add new show fields there too.
 
 **Show files** (`.spotplot`): handled in `src/showFile.js`. Export writes every row of the show (`SELECT *`) plus every image it uses (logo, character photos, custom action icons) as base64. Import inserts every column the local table has, so new plain columns need no changes; it remaps ids and links, and restores images into `userData/images`. If you add a **table**, a **foreign-key column** or a new **image path**, update `showFile.js`. Images the user adds are always copied into `userData/images` (`storeImageCopy` in `main.js`).

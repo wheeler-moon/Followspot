@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('node:path');
 const Database = require('better-sqlite3');
 const { exportShow, importShow } = require('./showFile');
+const { ensurePermanentIds } = require('./permanentIds');
 const ipadSync = require('./ipadSync');
 const { initUpdates } = require('./updates');
 const fileMaker = require('./fileMakerImport');
@@ -206,6 +207,7 @@ function initSchema() {
   // Checked-off spot notes live in given_notes (src/givenNotes.js); older checked notes move there
   givenNotes.ensureTable(db);
   givenNotes.moveCheckedNotes(db);
+  ensurePermanentIds(db); // before touchShowTriggers (see src/permanentIds.js)
   touchShowTriggers(db);
 }
 
