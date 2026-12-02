@@ -92,6 +92,9 @@ function showVersion(db, showId) {
     q(`SELECT ${c.cues} FROM cues WHERE show_id = ? ORDER BY id`),
     q(`SELECT ${c.spot_cues} FROM spot_cues sc JOIN cues c ON sc.cue_id = c.id WHERE c.show_id = ? ORDER BY sc.id`),
   ];
+  // Act header colors change the sheets. Counted only when set, so other shows' fingerprints stay the same.
+  const colors = db.prepare('SELECT print_colors FROM shows WHERE id = ?').get(showId)?.print_colors;
+  if (colors) rows.push(colors);
   return crypto.createHash('sha1').update(JSON.stringify(rows)).digest('hex').slice(0, 16);
 }
 

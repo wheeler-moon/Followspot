@@ -182,11 +182,17 @@ A feature that works but isn't settled yet says so at the top of its panel: "In 
 ### Setup dialog (Page Setup)
 A large dialog like Pages' print window: the page preview on the left on its own grey (`#38383A`), every page in a scrolling column with a "Page 3 of 12" capsule floating at the bottom; settings on the right in a 340px column. Extra settings fold away under a disclosure row (chevron + semibold 13). Title (15 semibold) and what it's for (12, secondary) at the top; rows with right-aligned labels; Cancel and a blue Save (28px capsules) at the bottom right. Escape cancels, Return saves. Panel `#2A2A2A`, radius 16.
 
+### Color well
+For picking a color (`src/components/ColorWell.jsx`), like Pages: a 44×24 well showing the color; click it for a pop-up grid of swatches, with **Show Colors…** for the Mac's own Colors window. Offer Restore Default when it isn't the default.
+
+### Print screen
+Preview on the left, what to print and its options in a 260px column on the right (same sides as Page Setup).
+
 ### Top bar in a narrow window
 Everything in the top bar stays on one line. Words that are nice-to-have drop first (below ~1150px: "iPad", "Send to iPads" → "Send"; below ~900px: "Renumber T·" → "Renumber"), menus shrink before the show name does, and a long back label ends with … . Related add buttons sit together as icons in a small group (`rgba(255,255,255,0.06)`, radius 8), each with a tooltip.
 
 ### Act breaks in lists
-An act break is shown the way the cue list shows it: its name in orange (`#FF9F0A`), with "Act break" as quiet orange text (75%) beside it. No tinted pill or capital-letter badge. On prints, an act break is a bigger centered title (13pt, heavy, black) on a medium grey bar (`#B0B0B0`) with a 3px black line above and below it, where scene bars are solid black. It uses no color, so it looks the same on any printer or copier. The cue list hides an act break with no cues; prints always show it.
+An act break is shown the way the cue list shows it: its name in orange (`#FF9F0A`), with "Act break" as quiet orange text (75%) beside it. No tinted pill or capital-letter badge. On prints, an act break is a bigger centered title (13pt, heavy, black) on a medium grey bar (`#B0B0B0`) with a 3px black line above and below it, where scene bars are solid black. By default it uses no color, so it looks the same on any printer or copier; a show can pick its own in Page Setup. The cue list hides an act break with no cues; prints always show it.
 
 ### Color load chips (dashboard)
 A frame as a small rectangle (36–50px × 22, radius 5) in its gel's color with the gel number on it (dark text on light gels, white on dark; several gels side by side). Every spot's frames sit in the same columns with F1, F2… labels over them, PERM last with a gold border; an empty frame is a dashed outline, a frame the spot doesn't have is blank space so the columns still line up.

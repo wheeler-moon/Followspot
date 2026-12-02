@@ -3,6 +3,8 @@ import Tips from '../components/Tips';
 import { TIPS } from '../tips';
 import AppHeader from '../components/AppHeader';
 import useEscape from '../useEscape';
+import ColorWell from '../components/ColorWell';
+import { DEFAULT_PRINT_COLORS, printColors, isDefaultPrintColors, printColorsJSON } from '../printColors';
 import { CUE_FIELDS, cueFieldSettings } from '../cueFields';
 const { ipcRenderer } = window.require('electron');
 
@@ -29,11 +31,12 @@ function orientationFor(kind, o, spotCount) {
   return fixedOrientation(kind) || pageOf(o, kind).orientation || (kind === 'color' && spotCount > 2 ? 'landscape' : 'portrait');
 }
 
-function buildRequest(selected, o, label, showId, cueFields) {
+function buildRequest(selected, o, label, showId, cueFields, colors) {
   if (!selected) return null;
   const pg = pageOf(o, selected.kind);
   const req = { kind: selected.kind, showId, label, paper: pg.paper };
   if (cueFields) req.cueFields = cueFields;   // Page Setup's unsaved Cue Details
+  if (colors) req.printColors = colors;        // and its unsaved act header colors
   if (!fixedOrientation(selected.kind) && pg.orientation) req.orientation = pg.orientation;
   if (pg.rangeMode === 'pages') Object.assign(req, { pageFrom: pg.pageFrom || null, pageTo: pg.pageTo || null });
   if (pg.rangeMode === 'cues' && hasCueRange(selected.kind)) {
@@ -49,7 +52,7 @@ function buildRequest(selected, o, label, showId, cueFields) {
 
 // Re-renders the preview PDF whenever the request changes (short pause so typing stays smooth).
 // Only the newest request's result is shown.
-function usePreview(req) {
+function usePreview(req, redraw = 0) {
   const [preview, setPreview] = useState(null); // { pdf, pages, totalPages }
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState('');
@@ -67,7 +70,7 @@ function usePreview(req) {
       else setError(result?.error || 'Could not build the preview.');
     }, 250);
     return () => clearTimeout(t);
-  }, [key]);
+  }, [key, redraw]);
   return { preview, updating, error };
 }
 
@@ -226,8 +229,13 @@ function PageSetup({ selected, options, label, show, spots, onSave, onCancel }) 
   const [cueFieldsChanged, setCueFieldsChanged] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const toggleField = (key) => { setCueFields(f => ({ ...f, [key]: { ...f[key], print: !f[key].print } })); setCueFieldsChanged(true); };
+  // Act header colors, kept with the show
+  const [colors, setColors] = useState(() => printColors(ipcRenderer.sendSync('db-get-show', show.id)?.print_colors));
+  const [colorsChanged, setColorsChanged] = useState(false);
+  const changeColors = (patch) => { setColors(c => ({ ...c, ...patch })); setColorsChanged(true); };
+  const hasActs = ['spot', 'caller', 'scenes'].includes(selected.kind);
   const showsCues = selected.kind === 'spot' || selected.kind === 'caller';
-  const draftRequest = buildRequest(selected, draft, label, show.id, showsCues && cueFieldsChanged ? cueFields : null);
+  const draftRequest = buildRequest(selected, draft, label, show.id, showsCues && cueFieldsChanged ? cueFields : null, hasActs && colorsChanged ? colors : null);
   const { preview, updating, error } = usePreview(draftRequest);
   const save = () => {
     if (cueFieldsChanged) {
@@ -236,6 +244,7 @@ function PageSetup({ selected, options, label, show, spots, onSave, onCancel }) 
       const next = Object.fromEntries(Object.keys(current).map(k => [k, { ...current[k], print: cueFields[k].print }]));
       ipcRenderer.sendSync('db-update-show', { showId: show.id, cue_fields: JSON.stringify(next) });
     }
+    if (colorsChanged) ipcRenderer.sendSync('db-update-show', { showId: show.id, print_colors: printColorsJSON(colors) });
     onSave(draft);
   };
   useEscape(onCancel);
@@ -323,6 +332,26 @@ function PageSetup({ selected, options, label, show, spots, onSave, onCancel }) 
                 <SheetOptions kind={kind} o={draft} set={set} spots={spots} />
               </>
             )}
+            {hasActs && (
+              <>
+                <div style={{ height: '1px', background: 'rgba(255,255,255,0.10)', margin: '4px 0 16px' }} />
+                <div style={sectionLabel}>Act Headers</div>
+                <div style={row}>
+                  <span style={rowLabel}>Row Color</span>
+                  <ColorWell title="Row Color" value={colors.actBar} onChange={c => changeColors({ actBar: c })} />
+                </div>
+                <div style={row}>
+                  <span style={rowLabel}>Text Color</span>
+                  <ColorWell title="Text Color" value={colors.actText} onChange={c => changeColors({ actText: c })} />
+                </div>
+                {!isDefaultPrintColors(colors) && (
+                  <div style={row}>
+                    <span />
+                    <button onClick={() => changeColors(DEFAULT_PRINT_COLORS)} onKeyDown={e => { if (e.key === 'Enter') e.stopPropagation(); }} style={{ ...borderedButton, justifySelf: 'start' }}>Restore Default</button>
+                  </div>
+                )}
+              </>
+            )}
             {showsCues && (
               <>
                 <div style={{ height: '1px', background: 'rgba(255,255,255,0.10)', margin: '4px 0 12px' }} />
@@ -372,9 +401,10 @@ export default function PrintScreen({ show, navigate }) {
   const [options, setOptions] = useState({ ...DEFAULT_OPTIONS, ...(saved.options || {}) });
   const setOpt = (patch) => setOptions(o => ({ ...o, ...patch }));
   const [setupOpen, setSetupOpen] = useState(false);
+  const [setupSaves, setSetupSaves] = useState(0);   // redraws the preview after Page Setup saves what's kept with the show
   const [exporting, setExporting] = useState(false);
   const [message, setMessage] = useState(null); // { ok, text, path }
-  const { preview, updating, error: previewError } = usePreview(buildRequest(selected, options, label, show.id));
+  const { preview, updating, error: previewError } = usePreview(buildRequest(selected, options, label, show.id, null, null), setupSaves);
 
   useEffect(() => {
     const result = ipcRenderer.sendSync('db-get-spots', show.id);
@@ -450,8 +480,11 @@ export default function PrintScreen({ show, navigate }) {
       </AppHeader>
 
       <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
+        {/* Live preview */}
+        <PreviewArea selected={selected} preview={preview} updating={updating} error={previewError} empty="Select what you want to print" />
+
         {/* What to print + its options */}
-        <div style={{ width: '260px', flexShrink: 0, borderRight: '1px solid rgba(255,255,255,0.10)', overflowY: 'auto', padding: '20px 16px' }}>
+        <div style={{ width: '260px', flexShrink: 0, borderLeft: '1px solid rgba(255,255,255,0.10)', overflowY: 'auto', padding: '20px 16px' }}>
           <div style={sectionLabel}>What do you want to print?</div>
           <div data-tour="print-items" style={{ display: 'flex', flexDirection: 'column', gap: '2px', marginBottom: '24px' }}>
             {items.map(item => {
@@ -485,13 +518,10 @@ export default function PrintScreen({ show, navigate }) {
             </>
           )}
         </div>
-
-        {/* Live preview */}
-        <PreviewArea selected={selected} preview={preview} updating={updating} error={previewError} empty="Select what you want to print" />
       </div>
       {setupOpen && selected && (
         <PageSetup selected={selected} options={options} label={label} show={show} spots={spots}
-          onSave={(draft) => { setOptions(draft); setSetupOpen(false); }} onCancel={() => setSetupOpen(false)} />
+          onSave={(draft) => { setOptions(draft); setSetupSaves(n => n + 1); setSetupOpen(false); }} onCancel={() => setSetupOpen(false)} />
       )}
       {!setupOpen && <Tips steps={TIPS.print} watch={selected ? (preview ? 2 : 1) : 0} />}
     </div>

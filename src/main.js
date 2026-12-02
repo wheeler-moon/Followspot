@@ -7,6 +7,7 @@ const ipadSync = require('./ipadSync');
 const { initUpdates } = require('./updates');
 const fileMaker = require('./fileMakerImport');
 const givenNotes = require('./givenNotes');
+const { openColorPanel, closeColorPanel } = require('./macColorPanel');
 const { extraCharacters, extraCharactersJSON } = require('./characterNames');
 const { buildSpotSheetHTML, buildCallerSheetHTML, buildColorLoadHTML, buildSpotNotesHTML, buildCharactersHTML, buildActionKeyHTML, buildSceneListHTML, coverPageHTML, withCoverPage, renderPDF, renderPDFBuffer, countPages, closeBrowser, PAGE_MARGINS } = require('./pdfGenerator');
 
@@ -155,6 +156,7 @@ function initSchema() {
   try { db.exec('ALTER TABLE cues ADD COLUMN all_spots_note TEXT DEFAULT NULL'); } catch(e) {} // a note for every spot (Spot Notes → All Spots)
   try { db.exec('ALTER TABLE cues ADD COLUMN all_spots_note_checked INTEGER DEFAULT 0'); } catch(e) {}
   try { db.exec('ALTER TABLE shows ADD COLUMN action_names TEXT DEFAULT NULL'); } catch(e) {} // built-in actions renamed for this show, see src/actionNames.js
+  try { db.exec('ALTER TABLE shows ADD COLUMN print_colors TEXT DEFAULT NULL'); } catch(e) {} // act header colors on prints, see src/printColors.js
   try { db.exec('ALTER TABLE shows ADD COLUMN cue_defaults TEXT DEFAULT NULL'); } catch(e) {} // Show Settings → Cue Defaults, see src/cueDefaults.js
   try { db.exec('ALTER TABLE shows ADD COLUMN new_character_choice TEXT DEFAULT NULL'); } catch(e) {} // remembered answer to "Add to Characters?": 'custom', 'add' or NULL (ask)
   try {
@@ -308,6 +310,7 @@ function buildSheet(kind, opts) {
   const characters = database.prepare('SELECT * FROM characters WHERE show_id = ?').all(opts.showId);
   const scenes = database.prepare('SELECT * FROM scenes WHERE show_id = ? ORDER BY sort_order').all(opts.showId);
   const customActions = show.custom_actions ? JSON.parse(show.custom_actions) : [];
+  if (opts.printColors) show.print_colors = JSON.stringify(opts.printColors); // Page Setup's unsaved colors
   // Which cue details print: the show's Cue Visibility, or Page Setup's unsaved choices while it's open
   const cueFields = opts.cueFields ? JSON.stringify(opts.cueFields) : show.cue_fields;
   const slotsFor = id => database.prepare('SELECT * FROM color_slots WHERE spot_id = ? ORDER BY is_permanent, slot_number').all(id);
@@ -449,7 +452,17 @@ function setupIPC() {
     }
   });
   // Leaving the print screen: shut down the preview's background Chrome
-  ipcMain.on('print-closed', () => { closeBrowser(); });
+  ipcMain.on('print-closed', () => { closeBrowser(); closeColorPanel(); });
+  // The Mac's Colors window (src/macColorPanel.js), opened from a color well
+  let colorPanelTitle = null;
+  ipcMain.on('color-panel-open', (event, { color, title }) => {
+    const tell = (channel, data) => { if (!event.sender.isDestroyed()) event.sender.send(channel, { title, ...data }); };
+    // Opening one closes another well's; let that well know
+    if (colorPanelTitle && colorPanelTitle !== title && !event.sender.isDestroyed()) event.sender.send('color-panel-closed', { title: colorPanelTitle });
+    colorPanelTitle = title;
+    openColorPanel({ color, title, onColor: (c) => tell('color-panel-color', { color: c }), onClose: () => { colorPanelTitle = null; tell('color-panel-closed'); } });
+  });
+  ipcMain.on('color-panel-close', (event, title) => { if (title === colorPanelTitle) { colorPanelTitle = null; closeColorPanel(); } });
   ipcMain.on('print-export', async (event, { kind, ...opts }) => {
     try {
       const { dialog } = require('electron');
@@ -824,7 +837,7 @@ ipcMain.on('get-app-icon', (event) => {
           form.programmer || '', form.logo_path || '', showId);
       } else {
         // Field-by-field update
-        const allowed = ['title','theatre','producer','designer','associate_ld','assistant_ld','production_electrician','programmer','logo_path','iris_sizes','custom_actions','cue_fields','action_names','new_character_choice','cue_defaults'];
+        const allowed = ['title','theatre','producer','designer','associate_ld','assistant_ld','production_electrician','programmer','logo_path','iris_sizes','custom_actions','cue_fields','action_names','new_character_choice','cue_defaults','print_colors'];
         for (const [key, value] of Object.entries(fields)) {
           if (allowed.includes(key)) {
             database.prepare(`UPDATE shows SET ${key} = ? WHERE id = ?`).run(value, showId);

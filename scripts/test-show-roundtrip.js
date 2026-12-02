@@ -28,6 +28,8 @@ db.exec("UPDATE spot_cues SET action = 'Decrease' WHERE action = 'Fade Down'");
 givenNotes.ensureTable(db);
 givenNotes.moveCheckedNotes(db);
 ensurePermanentIds(db);
+try { db.exec('ALTER TABLE shows ADD COLUMN print_colors TEXT DEFAULT NULL'); } catch (e) {}
+db.exec(`UPDATE shows SET print_colors = '{"actBar":"#0a3d62","actText":"#ffffff"}' WHERE id = (SELECT max(id) FROM shows)`);
 try { db.exec('ALTER TABLE spot_cues ADD COLUMN extra_characters TEXT DEFAULT NULL'); } catch (e) {}
 // So more-than-one-character cues are always tested: in each show, give the first cell that has a
 // character a second one (another of the show's characters) and a typed third name. Copy only.

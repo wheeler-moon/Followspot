@@ -6,6 +6,7 @@ const { safeRich, escapeText } = require('./richText');
 const { cueFieldSettings } = require('./cueFields');
 const { actionNameMap, displayAction } = require('./actionNames');
 const { gelColor, gelName } = require('./gelColors');
+const { printColors } = require('./printColors');
 const { characterLabel } = require('./characterNames');
 const { irisSizeList, irisPic, irisFigureSVG } = require('./irisSizes');
 
@@ -164,11 +165,14 @@ function emptyActBreaks(scenes, printedCues, { edges = true } = {}) {
     return before;
   };
 }
-// Act breaks print as a bigger, centered title on a medium grey bar with a heavy black line above and below; scenes print as black bars
-const ACT_BREAK_CSS = 'background:#B0B0B0;color:#000;border-top:3px solid #000;border-bottom:3px solid #000;font-size:13pt;font-weight:800;letter-spacing:0.14em;text-align:center;padding:7px 10px;';
-const sceneRowHTML = (scene, colspan) => `
+// Act breaks print as a bigger, centered title on a bar (grey and black, or the show's own colors from Page Setup) with a heavy black line above and below; scenes print as black bars
+const actBreakCSS = (show) => {
+  const { actBar, actText } = printColors(show && show.print_colors);
+  return `background:${actBar};color:${actText};border-top:3px solid #000;border-bottom:3px solid #000;font-size:13pt;font-weight:800;letter-spacing:0.14em;text-align:center;padding:7px 10px;`;
+};
+const sceneRowHTML = (show, scene, colspan) => `
           <tr class="scene-row">
-            <td colspan="${colspan}"${scene.act_break ? ` style="${ACT_BREAK_CSS}"` : ''}>${scene.label || scene.song || ''}${scene.label && scene.song ? ' · ' + scene.song : ''}</td>
+            <td colspan="${colspan}"${scene.act_break ? ` style="${actBreakCSS(show)}"` : ''}>${scene.label || scene.song || ''}${scene.label && scene.song ? ' · ' + scene.song : ''}</td>
           </tr>
         `;
 
@@ -256,9 +260,9 @@ const sceneOrderMap = {};
 
     if (cue.scene_id !== currentSceneId) {
       currentSceneId = cue.scene_id;
-      for (const act of actBreaksBefore(cue)) rowsHTML += sceneRowHTML(act, 9);
+      for (const act of actBreaksBefore(cue)) rowsHTML += sceneRowHTML(show, act, 9);
       const scene = sceneMap[cue.scene_id];
-      if (scene) rowsHTML += sceneRowHTML(scene, 9);
+      if (scene) rowsHTML += sceneRowHTML(show, scene, 9);
     }
 
     const charText = escapeText(characterLabel(sc, charMap));
@@ -325,7 +329,7 @@ const sceneOrderMap = {};
       </tr>
     `;
   }
-  for (const act of actBreaksBefore(null)) rowsHTML += sceneRowHTML(act, 9);
+  for (const act of actBreaksBefore(null)) rowsHTML += sceneRowHTML(show, act, 9);
 
   return `<!DOCTYPE html>
 <html>
@@ -788,9 +792,9 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
   for (const cue of sortedCues) {
     if (cue.scene_id !== currentSceneId) {
       currentSceneId = cue.scene_id;
-      for (const act of actBreaksBefore(cue)) rowsHTML += `<tbody class="scene">${sceneRowHTML(act, colSpan + 1)}</tbody>`;
+      for (const act of actBreaksBefore(cue)) rowsHTML += `<tbody class="scene">${sceneRowHTML(show, act, colSpan + 1)}</tbody>`;
       const scene = sceneMap[cue.scene_id];
-      if (scene) rowsHTML += `<tbody class="scene">${sceneRowHTML(scene, colSpan + 1)}</tbody>`;
+      if (scene) rowsHTML += `<tbody class="scene">${sceneRowHTML(show, scene, colSpan + 1)}</tbody>`;
     }
 
     // Each cue is three table rows (action / iris-color-time / When-Note), so those line up across every spot
@@ -873,7 +877,7 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
       </tbody>
     `;
   }
-  for (const act of actBreaksBefore(null)) rowsHTML += `<tbody class="scene">${sceneRowHTML(act, colSpan + 1)}</tbody>`;
+  for (const act of actBreaksBefore(null)) rowsHTML += `<tbody class="scene">${sceneRowHTML(show, act, colSpan + 1)}</tbody>`;
 
   const spotColHeaders = spots.map(spot => `
     <th class="spot-col-header" style="width:calc((100% - ${lqW}px) / ${spots.length})">SPOT ${spot.spot_number} · ${spot.operator_name || 'TBD'}</th>
@@ -1726,6 +1730,7 @@ function buildSceneListHTML({ show, label, scenes, cues }) {
     return v[0] === v[v.length - 1] ? escapeText(v[0]) : `${escapeText(v[0])}–${escapeText(v[v.length - 1])}`;
   };
   let n = 0;
+  const { actBar, actText } = printColors(show.print_colors);
   const rows = scenes.map(sc => {
     const sceneCues = cues.filter(c => c.scene_id === sc.id);
     if (sc.act_break) {
@@ -1759,8 +1764,8 @@ function buildSceneListHTML({ show, label, scenes, cues }) {
   td.scene { font-weight: 800; }
   td.song { color: #555; }
   td.c { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  tr.act td { background: #f6efe2; color: #8a5a00; font-weight: 800; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 8px; border-bottom: none; }
-  tr.act .song { text-transform: none; letter-spacing: 0; font-weight: 600; color: #a87a2a; margin-left: 6px; }
+  tr.act td { background: ${actBar}; color: ${actText}; font-weight: 800; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 8px; border-bottom: none; }
+  tr.act .song { text-transform: none; letter-spacing: 0; font-weight: 600; margin-left: 6px; }
   tr.act td.c { text-transform: none; letter-spacing: 0; font-size: 10.5pt; }
 </style></head>
 <body>
