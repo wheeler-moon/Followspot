@@ -6,6 +6,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 
 ## Unreleased
 
+- PDFs and print previews are faster, and nothing extra appears in the Dock while they're made
 - Print: the preview is on the left and the options are on the right
 - Page Setup: choose each show's **Act Headers** colors (row and text), or restore the usual grey and black
 - Show Settings → Console Connection has a note about what's coming

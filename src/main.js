@@ -9,7 +9,8 @@ const fileMaker = require('./fileMakerImport');
 const givenNotes = require('./givenNotes');
 const { openColorPanel, closeColorPanel } = require('./macColorPanel');
 const { extraCharacters, extraCharactersJSON } = require('./characterNames');
-const { buildSpotSheetHTML, buildCallerSheetHTML, buildColorLoadHTML, buildSpotNotesHTML, buildCharactersHTML, buildActionKeyHTML, buildSceneListHTML, coverPageHTML, withCoverPage, renderPDF, renderPDFBuffer, countPages, closeBrowser, PAGE_MARGINS } = require('./pdfGenerator');
+const { buildSpotSheetHTML, buildCallerSheetHTML, buildColorLoadHTML, buildSpotNotesHTML, buildCharactersHTML, buildActionKeyHTML, buildSceneListHTML, coverPageHTML, withCoverPage, countPages, PAGE_MARGINS } = require('./pdfGenerator');
+const { renderPDFBuffer, renderPDFOnce, renderPDFPage, closePDF, stopPDF, paperSize } = require('./pdfRender');
 
 if (require('electron-squirrel-startup')) app.quit();
 
@@ -263,7 +264,7 @@ function importShowFile(filePath) {
 }
 
 // Double-clicking a .spotplot file in Finder: import it and tell the user
-app.on('will-quit', () => { closeBrowser(); });
+app.on('will-quit', () => { closePDF(); closeColorPanel(); });
 
 let pendingOpenFile = null;
 let windowReady = false;
@@ -291,7 +292,7 @@ app.on('open-file', (event, filePath) => {
 // Renders a sheet, keeping only the pages in opts.pageFrom–pageTo (Print Setup → Page Range) when given.
 // The range is fitted to the pages the sheet really has, so a too-big number just means "to the end".
 async function renderSheetPDF(sheet, opts) {
-  const full = await renderPDFBuffer(sheet.html, sheet);
+  const full = await renderPDFOnce(sheet.html, sheet).pdf;
   const totalPages = countPages(full);
   const from = Math.max(1, parseInt(opts.pageFrom) || 1);
   const to = Math.min(totalPages, parseInt(opts.pageTo) || totalPages);
@@ -437,10 +438,9 @@ function setupIPC() {
     const file = path.join(os.tmpdir(), `spotplot-page-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.pdf`);
     try {
       const sheet = buildSheet(kind, opts);
-      fs.writeFileSync(file, await renderPDFBuffer(sheet.html, { ...sheet, pageRanges: String(page) }));
+      fs.writeFileSync(file, await renderPDFPage(sheet.html, sheet, page));
       // Ask for the page's own shape, or the picture comes back squeezed into a square
-      const wIn = sheet.landscape ? (sheet.paper === 'legal' ? 14 : 11) : 8.5;
-      const hIn = sheet.landscape ? 8.5 : (sheet.paper === 'legal' ? 14 : 11);
+      const { width: wIn, height: hIn } = paperSize(sheet);
       const scale = 1600 / Math.max(wIn, hIn);
       const image = await require('electron').nativeImage.createThumbnailFromPath(file, { width: Math.round(wIn * scale), height: Math.round(hIn * scale) });
       return { success: true, image: image.toDataURL(), aspect: wIn / hIn };
@@ -451,8 +451,8 @@ function setupIPC() {
       try { fs.unlinkSync(file); } catch (e) {}
     }
   });
-  // Leaving the print screen: shut down the preview's background Chrome
-  ipcMain.on('print-closed', () => { closeBrowser(); closeColorPanel(); });
+  // Leaving the print screen: let go of the preview's hidden window
+  ipcMain.on('print-closed', () => { closePDF(); closeColorPanel(); });
   // The Mac's Colors window (src/macColorPanel.js), opened from a color well
   let colorPanelTitle = null;
   ipcMain.on('color-panel-open', (event, { color, title }) => {
@@ -463,7 +463,7 @@ function setupIPC() {
     openColorPanel({ color, title, onColor: (c) => tell('color-panel-color', { color: c }), onClose: () => { colorPanelTitle = null; tell('color-panel-closed'); } });
   });
   ipcMain.on('color-panel-close', (event, title) => { if (title === colorPanelTitle) { colorPanelTitle = null; closeColorPanel(); } });
-  ipcMain.on('print-export', async (event, { kind, ...opts }) => {
+  ipcMain.handle('print-export', async (event, { kind, ...opts }) => {
     try {
       const { dialog } = require('electron');
       const sheet = buildSheet(kind, opts);
@@ -471,13 +471,13 @@ function setupIPC() {
         defaultPath: sheet.fileName,
         filters: [{ name: 'PDF', extensions: ['pdf'] }],
       });
-      if (!filePath) { event.returnValue = { success: false, cancelled: true }; return; }
+      if (!filePath) { return { success: false, cancelled: true }; }
       const { pdf } = await renderSheetPDF(sheet, opts);
       require('fs').writeFileSync(filePath, pdf);
-      event.returnValue = { success: true, path: filePath };
+      return { success: true, path: filePath };
     } catch(e) {
       console.error('PDF export error:', e);
-      event.returnValue = { success: false, error: e.message };
+      return { success: false, error: e.message };
     }
   });
   // Right-click menus drawn by macOS. The renderer describes the items ({ id, label, enabled,
@@ -1429,6 +1429,9 @@ const createWindow = () => {
       plugins: true, // built-in PDF viewer for the print preview
     },
   });
+
+  // The hidden PDF window must not keep SpotPlot running after its own window is closed
+  mainWindow.on('closed', () => { stopPDF(); closeColorPanel(); });
 
 // Full screen hides the window buttons, so the top bar can use that space
   const sendFullScreen = () => mainWindow.webContents.send('window-fullscreen', mainWindow.isFullScreen());

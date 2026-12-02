@@ -50,25 +50,30 @@ function buildRequest(selected, o, label, showId, cueFields, colors) {
   return req;
 }
 
-// Re-renders the preview PDF whenever the request changes (short pause so typing stays smooth).
+// Re-renders the preview PDF whenever the request changes: at once for a click, with a short pause
+// while changes keep coming (typing).
 // Only the newest request's result is shown.
 function usePreview(req, redraw = 0) {
   const [preview, setPreview] = useState(null); // { pdf, pages, totalPages }
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState('');
   const latest = useRef(0);
+  const lastChange = useRef(0);
   const key = JSON.stringify(req);
   useEffect(() => {
     if (!req) { setPreview(null); setUpdating(false); return; }
     const id = ++latest.current;
     setUpdating(true);
+    const now = Date.now();
+    const wait = now - lastChange.current < 400 ? 250 : 0;
+    lastChange.current = now;
     const t = setTimeout(async () => {
       const result = await ipcRenderer.invoke('print-preview', req);
       if (id !== latest.current) return;
       setUpdating(false);
       if (result?.success) { setPreview(result); setError(''); }
       else setError(result?.error || 'Could not build the preview.');
-    }, 250);
+    }, wait);
     return () => clearTimeout(t);
   }, [key, redraw]);
   return { preview, updating, error };
@@ -179,7 +184,7 @@ function PreviewPage({ req, page, aspect, root, onVisible }) {
     const t = setTimeout(async () => {
       const result = await ipcRenderer.invoke('print-page-image', { ...req, page });
       if (!cancelled && result?.success) setImage(result.image);
-    }, 120);
+    }, 30);
     return () => { cancelled = true; clearTimeout(t); };
   }, [key, wanted]);
   return (
@@ -443,7 +448,7 @@ export default function PrintScreen({ show, navigate }) {
     return () => ipcRenderer.removeListener('menu-print', onPrint);
   }, []);
 
-  // Leaving the print screen: let the app shut down the preview's background Chrome
+  // Leaving the print screen: let the app close the preview's hidden window
   useEffect(() => () => ipcRenderer.send('print-closed'), []);
 
   const exportPDF = () => {
@@ -451,13 +456,11 @@ export default function PrintScreen({ show, navigate }) {
     if (!req) return;
     setExporting(true);
     setMessage(null);
-    // Let the "Saving…" state paint before the save dialog blocks
-    setTimeout(() => {
-      const result = ipcRenderer.sendSync('print-export', req);
+    ipcRenderer.invoke('print-export', req).then(result => {
       setExporting(false);
       if (result?.success) setMessage({ ok: true, text: 'PDF saved.', path: result.path });
       else if (!result?.cancelled) setMessage({ ok: false, text: 'Could not save the PDF: ' + (result?.error || 'unknown error') });
-    }, 30);
+    });
   };
 
   return (

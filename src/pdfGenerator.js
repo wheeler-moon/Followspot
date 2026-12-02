@@ -1,4 +1,3 @@
-const puppeteer = require('puppeteer');
 const fs = require('fs');
 const path = require('path');
 const { app } = require('electron');
@@ -1880,7 +1879,7 @@ function coverPageHTML({ show, label, sheetName, spots, colorSlotsBySpot, spotCu
   .cv-team-band { flex-shrink: 0; margin-top: auto; padding-top: 14px; text-align: center; }
   .cv-team-rule { width: 2.2in; border: none; border-top: 1px solid #c8c8c8; margin: 0 auto 10px; }
   .cv-team-line { font-size: 11pt; line-height: 1.6; color: #1a1a1a; font-weight: 400; }
-  .cv-team-line .cv-role { color: #8a8a8a; font-weight: 300; }
+  .cv-team-line .cv-role { color: #8a8a8a; }
   ${landscape ? `.cv-identity .cv-meta { margin-bottom: 4px; }
   .cv-identity .cv-team-band { margin-top: 0; padding-top: 12px; }
   .cv-identity .cv-team-line { font-size: 9.5pt; line-height: 1.5; }
@@ -1924,64 +1923,8 @@ const PAGE_MARGINS = {
   scenes: { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' },
 };
 
-// One headless Chrome is kept running between renders so live print previews stay fast
-// (starting Chrome takes ~3s; a render with it already running takes ~0.25s)
-let browserPromise = null;
-async function getBrowser() {
-  if (browserPromise) {
-    const running = await browserPromise.catch(() => null);
-    if (running && running.connected) return running;
-  }
-  browserPromise = puppeteer.launch({ headless: true, executablePath: global.chromiumPath || puppeteer.executablePath() });
-  return browserPromise;
-}
-async function closeBrowser() {
-  if (!browserPromise) return;
-  const running = await browserPromise.catch(() => null);
-  browserPromise = null;
-  if (running) await running.close().catch(() => {});
-}
-
-// "Page 1 of 31" at the bottom of every printed page (Chrome fills in the numbers)
-const PAGE_FOOTER = `<div style="width:100%;text-align:center;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:7.5pt;color:#888;">
-  Page <span class="pageNumber"></span> of <span class="totalPages"></span>
-</div>`;
-
-// Renders a sheet's HTML as a Letter-size PDF and returns the bytes
-// paper: 'letter' (8.5 × 11 in) or 'legal' (8.5 × 14 in). pageRanges: e.g. '2-5' to keep only those pages.
-async function renderPDFBuffer(html, { landscape, margin, paper, pageRanges }) {
-  const browser = await getBrowser();
-  const page = await browser.newPage();
-  try {
-    const width = landscape ? (paper === 'legal' ? '14in' : '11in') : '8.5in';
-    const height = landscape ? '8.5in' : (paper === 'legal' ? '14in' : '11in');
-    await page.setContent(html, { waitUntil: 'load' });
-    // The paper chosen in Page Setup wins over a sheet's own @page size (otherwise Chrome lays the
-    // sheet out at that size and just scales it onto the paper)
-    await page.addStyleTag({ content: `@page { size: ${width} ${height}; }` });
-    return Buffer.from(await page.pdf({
-      width,
-      height,
-      ...(pageRanges ? { pageRanges } : {}),
-      printBackground: true,
-      margin,
-      displayHeaderFooter: true,
-      headerTemplate: '<span></span>',
-      footerTemplate: PAGE_FOOTER,
-    }));
-  } finally {
-    await page.close().catch(() => {});
-  }
-}
-
-// Saves a sheet's HTML as a Letter-size PDF
-async function renderPDF(html, options, outputPath) {
-  fs.writeFileSync(outputPath, await renderPDFBuffer(html, options));
-  return outputPath;
-}
-
 function countPages(pdf) {
   return (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
 }
 
-module.exports = { buildSpotSheetHTML, buildCallerSheetHTML, buildColorLoadHTML, buildSpotNotesHTML, buildCharactersHTML, buildActionKeyHTML, buildSceneListHTML, coverPageHTML, withCoverPage, renderPDF, renderPDFBuffer, countPages, closeBrowser, PAGE_MARGINS };
+module.exports = { buildSpotSheetHTML, buildCallerSheetHTML, buildColorLoadHTML, buildSpotNotesHTML, buildCharactersHTML, buildActionKeyHTML, buildSceneListHTML, coverPageHTML, withCoverPage, countPages, PAGE_MARGINS };
