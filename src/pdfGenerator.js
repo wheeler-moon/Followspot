@@ -277,12 +277,13 @@ const sceneOrderMap = {};
     if (isIgnored) rowStyle = 'background: rgba(180,40,40,0.08);';
     if (highlight === 'yellow') rowStyle = 'background: rgba(200,160,0,0.15);';
     if (highlight === 'red') rowStyle = 'background: rgba(200,60,60,0.15);';
+    if (isIgnored) rowStyle += 'position:relative;'; // IGNORE is centered on the whole row, like scene titles
 
         rowsHTML += `
       <tr class="${isOff ? 'off-row' : quiet ? 'quiet-row' : ''}" style="${rowStyle}">
         <td class="lq-cell">${cue.lq_number || '—'}${trackHTML(cue, showTracks, pagePrint)}</td>
         ${isIgnored ? `
-          <td colspan="7" style="position:relative;padding:0;">
+          <td colspan="7" style="padding:0;">
             <table style="width:100%;opacity:0.2;">
               <tr>
                 <td class="action-cell">
@@ -299,7 +300,7 @@ const sceneOrderMap = {};
                 <td class="notes-cell" style="${lineHighlightCSS(sc.notes_highlight)}">${safeRich(sc.notes)}</td>
               </tr>
             </table>
-            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20pt;font-weight:900;color:#1a1a1a;letter-spacing:0.3em;">— IGNORE —</div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20pt;font-weight:900;color:#1a1a1a;letter-spacing:0.3em;padding-left:0.3em;">— IGNORE —</div>
           </td>
         ` : isOff ? (pageFields.action.print ? `
           <td class="action-cell off-word">Off</td>
@@ -854,7 +855,7 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
         showNote ? `<div class="say-row notes-text" style="${note ? lineHighlightCSS(sc.notes_highlight) : ''}"><span class="lbl">Note</span><span>${note || '&nbsp;'}</span></div>` : '',
       ].filter(Boolean);
       const sayHTML = sayRows.length ? `<div class="say-box">${sayRows.join('')}</div>` : '';
-      const ignoreHTML = isIgnored ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14pt;font-weight:900;color:#1a1a1a;letter-spacing:0.2em;z-index:2;">— IGNORE —</div>` : '';
+      const ignoreHTML = isIgnored ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14pt;font-weight:900;color:#1a1a1a;letter-spacing:0.2em;padding-left:0.2em;z-index:2;">— IGNORE —</div>` : '';
 
       if (quiet || isIgnored) {   // Tracked: its own short layout. Ignored: IGNORE laid over the whole box, centered
         cells[0].push(`
