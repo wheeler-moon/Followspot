@@ -89,6 +89,7 @@ Other
 
 Saved for the iPad app's first release (kept out of the Mac's What's New).
 
+- A show that's no longer paired has an **Enter Code** button to reconnect it, keeping your role, notes and flags
 - Custom actions with no icon show nothing in the icon's place, instead of a gray dot
 - Name this iPad (when adding a show, or the iPad button on the Shows list) so the Mac's list of iPads says who's who
 - Spot view: put the columns in any order. Drag a column's title sideways (a blue line shows where it will land), or open Details (⋯), where each column has its switch and a ≡ handle to drag. Kept on this iPad for that show; **Reset Column Order** puts it back
