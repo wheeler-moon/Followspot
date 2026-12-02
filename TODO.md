@@ -42,8 +42,7 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 
 ### Before launch (not features)
 - [ ] **Policy for after release:** when an update changes something in people's existing shows (an action icon, how something prints), decide whether they can keep the old way in shows they already wrote, or choose when they update. Think it through before the first post-launch change
-- [ ] **Take Chrome out of the app** (before Dec 7, or leave it in as the backup for 1.0). PDFs now use Electron's own PDF maker (`src/pdfRender.js`), with Chrome as a hidden backup; all 2,008 pages compared identical (Dec 2). First: a signed test copy on another Mac prints every sheet with nothing in the Dock and no `pdf-backup.log`. Then remove puppeteer, `chromeVersion.js`, the `extraResource` and the Chromium setup in `main.js` (~290 → ~100 MB). After the Electron update, compare prints again
-- [ ] **Update Electron** (now 41.0.2) to the newest 41.x before the release candidate (Dec 7): picks up Node.js and Chromium security fixes (the Oct 2026 eMudhra certificate and Node TLS issues). Run the app, print every sheet and check auto-update after
+- [ ] **Take Chrome out of the app** (before Dec 7, or leave it in as the backup for 1.0). PDFs now use Electron's own PDF maker (`src/pdfRender.js`), with Chrome as a hidden backup; all 2,008 pages compared identical (Dec 2). First: a signed test copy on another Mac prints every sheet with nothing in the Dock and no `pdf-backup.log`. Then remove puppeteer, `chromeVersion.js`, the `extraResource` and the Chromium setup in `main.js` (~290 → ~100 MB).
 - [ ] **Apple signing certificate expires Feb 1, 2027** (Developer ID Application, team 299TQ9H5QB). Make a new one in December so 1.0 and its first updates are signed with it. If the developer account moves to the LLC, convert the existing account rather than opening a new one: auto-update needs the same Team ID
 - [ ] Make the app's code private (steps below, under Later) before launch, with a release
 
@@ -67,7 +66,7 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md`.
 
 - [ ] **Reminder, after the paperwork pass:** how the changes are shown when an iPad is asked to update its cue list (Wheeler has a thought)
-- [ ] Phase 1 finish: check landscape (When and Notes get separate columns) and text size in a dark booth on the real iPad
+- [ ] **Bug: zooming to a larger text size gets wonky quickly** (Dec 2). Plus any other cleanup bugs Wheeler finds (this week, before the Dec 7 TestFlight build)
 - [ ] Keep the iPad's copies in step: `Resources/gels.json` (from `src/gels.json`) and `Resources/action-icons.json` (from the ActionIcon SVGs in `src/screens/CueListScreen.jsx`) whenever those change
 - [ ] After launch (Phase 2): suggestions sent to the Mac (When/Notes editing), offline queue, desktop review list, approval switch
 - [ ] After launch (Phase 2): send cue flags (Missed / Clarify / Idea) to the Mac so the LD sees them in the cue list; today they stay on the iPad and can be shared as text
@@ -127,6 +126,7 @@ Plan: `docs/admin-dashboard-plan.md`.
   - Lines Wheeler loves: "Thoughtfully designed, down to the last detail." · "Familiar from the first click." Others to draw from: "Friendly. Inviting. Easy to use." · "Every feature thought through. Every detail considered."
   - Show it as well as say it: real screenshots and short clips of one easy action
   - Don't compare it to Apple or use Apple's name as a claim, and no "most intuitive" claims we can't back up
+- [ ] Press blurbs (short and long): first draft given to Wheeler Dec 2, being edited offline. Needs Wheeler's quote and one line about their work
 - [ ] Promo video (`~/Dropbox (Personal)/1. Professional Projects/1. Active/SpotPlot/spotplot-video`): **parked until about mid-November**, while the product gets finished. A rough first cut exists (silent, 16:9); expect to rework it once the app and iPad app are closer to launch (see its README)
 
 ## Future

@@ -30,7 +30,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] B: Narrow windows (half a Mac screen)
 - [x] B: ⌘C / ⌘V for a cue box (select a whole cue row)
 - [ ] W+B: Cue Defaults second pass
-- [ ] W+B: iPad: dark-booth check on the real iPad (landscape, text size)
+- [x] W+B: iPad: dark-booth check on the real iPad (looks good, Dec 2; text zoom bug in TODO.md)
 - [ ] W: Pick what's in 1.0; everything else moves to a "1.1" list on Nov 22
 - [ ] B: Decide app security for launch (signed licenses so forged ones fail offline?); end dates already apply offline
 
@@ -53,6 +53,8 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 ## Dec 7: release candidate
 
+- [x] B: Electron updated (44.11.6, Dec 2); every sheet compared, identical
+- [ ] W+B: iPad cleanup bugs (text zoom), by Dec 6
 - [ ] B: Mac 1.0.0 release candidate built, signed, notarized, sent to beta testers
 - [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time)
 - [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Dec 31

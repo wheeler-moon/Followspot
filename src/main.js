@@ -7,6 +7,7 @@ const ipadSync = require('./ipadSync');
 const { initUpdates } = require('./updates');
 const fileMaker = require('./fileMakerImport');
 const givenNotes = require('./givenNotes');
+const { lastFolder, rememberFolder } = require('./lastFolder');
 const { openColorPanel, closeColorPanel } = require('./macColorPanel');
 const { extraCharacters, extraCharactersJSON } = require('./characterNames');
 const { buildSpotSheetHTML, buildCallerSheetHTML, buildColorLoadHTML, buildSpotNotesHTML, buildCharactersHTML, buildActionKeyHTML, buildSceneListHTML, coverPageHTML, withCoverPage, countPages, PAGE_MARGINS } = require('./pdfGenerator');
@@ -574,10 +575,12 @@ function setupIPC() {
     try {
       const { dialog } = require('electron');
       const { filePaths } = await dialog.showOpenDialog({
+        ...lastFolder('show'),
         filters: [{ name: 'SpotPlot Show', extensions: ['spotplot'] }],
         properties: ['openFile'],
       });
       if (!filePaths || !filePaths[0]) { event.returnValue = { success: false, cancelled: true }; return; }
+      rememberFolder('show', filePaths[0]);
       const { showId } = importShowFile(filePaths[0]);
       event.returnValue = { success: true, showId };
     } catch(e) {
@@ -592,12 +595,14 @@ function setupIPC() {
     try {
       const { dialog } = require('electron');
       const { filePaths } = await dialog.showOpenDialog({
+        ...lastFolder('filemaker'),
         title: 'Import from FileMaker',
         message: 'Choose the show’s FS_Track.fmp12 file. SceneList.fmp12 is read too if it’s in the same folder.',
         filters: [{ name: 'FileMaker', extensions: ['fmp12'] }],
         properties: ['openFile'],
       });
       if (!filePaths || !filePaths[0]) { event.returnValue = { success: false, cancelled: true }; return; }
+      rememberFolder('filemaker', filePaths[0]);
       pendingFileMaker = fileMaker.loadFileMakerShow(app, filePaths[0]);
       event.returnValue = { success: true, summary: pendingFileMaker.summary };
     } catch(e) {
@@ -963,10 +968,12 @@ ipcMain.on('get-app-icon', (event) => {
   ipcMain.on('dialog-open-image', (event) => {
     const { dialog } = require('electron');
     const result = dialog.showOpenDialogSync({
+      ...lastFolder('image'),
       properties: ['openFile'],
       filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'svg', 'gif'] }],
     });
     if (!result) { event.returnValue = null; return; }
+    rememberFolder('image', result[0]);
     try { event.returnValue = storeImageCopy(result[0]); }
     catch(e) { console.error('Image copy error:', e); event.returnValue = result[0]; }
   });

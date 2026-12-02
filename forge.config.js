@@ -70,7 +70,8 @@ module.exports = {
       ],
     },
   },
-  rebuildConfig: {},
+  // The database library ships ready-made for every Mac and Electron version (N-API): nothing to rebuild
+  rebuildConfig: { ignoreModules: ['better-sqlite3'] },
   hooks: {
     // Before `npm start` and `npm run make`: build the FileMaker reader (native/filemaker-reader)
     generateAssets: async () => {
