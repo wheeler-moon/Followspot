@@ -124,6 +124,10 @@ Plan: `docs/admin-dashboard-plan.md`.
 - [ ] Keep the 2-Mac limit unadvertised: the website and marketing never mention how many Macs a license covers (Wheeler, 2026-10-16). The app still enforces it; the "License in use on 2 Macs" screen is the only place it shows
 
 ## Marketing
+- [ ] **The message, in everything public** (website, video, App Store, press release, social, emails): SpotPlot is friendly, inviting and easy to use. It feels familiar and is easy to find your way around, and it's a beautifully visual app. The function is thought through, and so is every design element, for the person using it.
+  - Lines to draw from: "Thoughtfully designed, down to the last detail." · "Familiar from the first click." · "Friendly. Inviting. Easy to use." · "Every feature thought through. Every detail considered."
+  - Show it as well as say it: real screenshots and short clips of one easy action
+  - Don't compare it to Apple or use Apple's name as a claim, and no "most intuitive" claims we can't back up
 - [ ] Promo video (`~/Dropbox (Personal)/1. Professional Projects/1. Active/SpotPlot/spotplot-video`): **parked until about mid-November**, while the product gets finished. A rough first cut exists (silent, 16:9); expect to rework it once the app and iPad app are closer to launch (see its README)
 
 ## Future

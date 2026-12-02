@@ -6,6 +6,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 
 ## Unreleased
 
+- Show Settings → Console Connection has a note about what's coming
 - A new show's first cue starts with every spot Off
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut
 - Cue list: after Pick Up, Bump Up, Swap To or Slide To, the character box is ready to type in

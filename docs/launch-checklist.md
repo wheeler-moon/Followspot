@@ -97,7 +97,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] W: Before going live: cancel the Stripe **test** subscriptions and turn off their test licenses in the dashboard (first one made Nov 21)
 - [ ] W: Dec 29: Stripe to **live mode** (live keys and webhook secret on Render); buy one real license yourself and check it end to end
 - [ ] W: Your own licenses set to **No End Date** in the dashboard (done Nov 3; check again)
-- [ ] W+B: Launch announcement written: beta testers' email, social posts, forums and groups, press list
+- [ ] W+B: Launch announcement written (with the design message in TODO → Marketing): beta testers' email, social posts, forums and groups, press list
 - [ ] W: Everything for launch day written down (below) and ready to copy and paste
 
 ## 🚀 Jan 1: launch day
