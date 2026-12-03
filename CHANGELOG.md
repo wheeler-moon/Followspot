@@ -15,7 +15,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Saving a new show opens its dashboard
 - A new show's first cue starts with every spot Off
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut
-- iPad: larger text sizes fit the screen, and pinching keeps your place
+- iPad: larger text sizes fit the screen with When and Notes still in the row, and pinching keeps your place
 - iPad: the show's title fits in portrait
 - iPad: a new iris size stands out, and an unchanged one is grey, like the sheets
 - iPad: Cue List / Paperwork no longer flashes when a show opens

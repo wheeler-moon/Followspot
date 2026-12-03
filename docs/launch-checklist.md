@@ -56,7 +56,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 ## Dec 7: release candidate
 
 - [x] B: Electron updated (44.11.6, Dec 2); every sheet compared, identical
-- [ ] W+B: iPad cleanup bugs (text zoom), by Dec 6
+- [x] W+B: iPad cleanup bugs (text zoom, Dec 3)
 - [ ] B: Mac 1.0.0 release candidate built, signed, notarized, sent to beta testers
 - [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time)
 - [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Dec 31
