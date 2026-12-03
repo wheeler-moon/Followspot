@@ -6,6 +6,7 @@ import { actionNameMap, displayAction } from '../actionNames';
 import Tips from '../components/Tips';
 import { TIPS } from '../tips';
 import AppHeader from '../components/AppHeader';
+import { modifiedText } from './HomeScreen';
 import RichLine from '../components/RichLine';
 import { safeRich } from '../richText';
 import { cueFieldSettings } from '../cueFields';
@@ -1111,6 +1112,35 @@ function useNarrowWindow(limit = 1150) {
   return narrow;
 }
 
+// "Saved just now", then "Saved today at 3:42 PM": so people can see SpotPlot saves by itself. The time is
+// read back from the database, so it only moves when a change really was saved. It fills the space
+// between the title and the buttons; when there isn't room for all of it, it wraps out of sight.
+function SavedNote({ showId, data }) {
+  const read = () => {
+    const show = ipcRenderer.sendSync('db-get-show', showId);
+    const text = modifiedText(show?.updated_at || show?.created_at);
+    if (!text) return '';
+    const age = Date.now() - new Date(String(show.updated_at || show.created_at).replace(' ', 'T') + 'Z').getTime();
+    return age < 60000 ? 'Saved just now' : text.replace(/^Modified/, 'Saved');
+  };
+  const [text, setText] = useState(read);
+  useEffect(() => {
+    const check = () => setText(read());
+    check();
+    const timer = setInterval(check, 2000);
+    return () => clearInterval(timer);
+  }, [showId, data]);
+  return (
+    <div style={{ flex: '1 1 0', minWidth: 0, height: '16px', overflow: 'hidden', display: 'flex', flexWrap: 'wrap' }}>
+      <span style={{ width: 0, height: '16px' }} />
+      <span title="SpotPlot saves every change as you make it."
+        style={{ WebkitAppRegion: 'no-drag', height: '16px', lineHeight: '16px', whiteSpace: 'nowrap', fontSize: '12px', color: 'rgba(255,255,255,0.45)', cursor: 'default' }}>
+        {text}
+      </span>
+    </div>
+  );
+}
+
 function IpadDots({ showId }) {
   const [state, setState] = useState({ enabled: false, online: 0, unsent: false });
   const [sending, setSending] = useState(false);
@@ -2183,7 +2213,7 @@ const groupedCues = () => {
       return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#1E1E1E' }}>
     <AppHeader title="Cue List" onBack={() => navigate('show', show)} backLabel={show.title}>
-        <div style={{ flex: 1 }} />
+        <SavedNote showId={show.id} data={data} />
         <select value={jumpSceneId} onChange={e => {
           const sceneId = e.target.value ? parseInt(e.target.value) : null;
           setSelectedSceneId(sceneId);
