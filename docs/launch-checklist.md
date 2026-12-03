@@ -33,8 +33,8 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W+B: iPad: dark-booth check on the real iPad (looks good, Dec 2; text zoom bug in TODO.md)
 - [ ] W: Pick what's in 1.0; everything else moves to a "1.1" list on Nov 22
 - [x] W+B: App security decided (Dec 3): licenses signed by the server and tied to one Mac, 2 days of grace at renewal
-- [ ] W: Before the Dec 7 build: make the signing key, keep it in your password manager, add it to Render as `LICENSE_SIGNING_KEY`
-- [ ] B: Server deployed and `/health` shows the app's key
+- [x] W: Before the Dec 7 build: make the signing key, keep it in your password manager, add it to Render as `LICENSE_SIGNING_KEY`
+- [x] B: Server deployed (Dec 3) and `/health` shows the app's key
 
 ## 🛑 Nov 23: feature freeze
 

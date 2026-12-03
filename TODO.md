@@ -58,7 +58,6 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 
   Beta testers on very old versions may need one manual download. Making it private doesn't erase what was public before; no secrets were ever in it
 
-- [ ] **Signed licenses** (built Dec 3): run `make-signing-key.js`, put the private key on Render, deploy the server, check `/health` shows the key in `src/licenseKey.js`; all before the Dec 7 build
 - [ ] Signed licenses, after Jan 1: remove `UNSIGNED_UNTIL` from `src/license.js`
 
 ## iPad app (`spotplot-ipad`)
