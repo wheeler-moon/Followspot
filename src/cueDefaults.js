@@ -9,6 +9,7 @@
 //     at Out still wins (Fade Out → Out).
 //   - Actions that bring the spot up (Pick Up, Bump Up, Up & Out) always set the intensity: the show's
 //     default if it has one, otherwise Full.
+//   - Turned Off and back on: the time and intensity left from before Off don't come back.
 
 const INTENSITIES = ['Full', '90%', '80%', '75%', '70%', '60%', '50%', '40%', '30%', '25%', '20%', '10%', 'Glow', 'Out'];
 const TIMES = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Custom'];
@@ -32,6 +33,11 @@ function cueDefaults(json) {
 function fieldsForPick(a, sc, { defaults, fromOff, frames = [] }) {
   const out = {};
   if (!a || a.name === 'Off' || a.name === 'Tracked') return out;
+  if (sc.action === 'Off') {
+    if (sc.fade_time) out.fade_time = '';
+    if (sc.intensity) out.intensity = '';
+    sc = { ...sc, fade_time: '', intensity: '' };
+  }
   const d = defaults || cueDefaults(null);
   if (a.timeDefault !== null && a.timeDefault !== undefined) out.fade_time = a.timeDefault;
   else if (!sc.fade_time && d.fade_time) out.fade_time = d.fade_time;

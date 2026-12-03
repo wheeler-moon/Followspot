@@ -45,11 +45,6 @@ export default function CueDefaultsPanel({ show }) {
 
   return (
     <div>
-      {/* Still being worked out: say so, so nobody counts on it working this way for good */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-        <span style={{ fontSize: '12px', fontWeight: '600', color: '#FF9F0A' }}>In progress</span>
-        <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)' }}>Cue Defaults is still being worked on and may change in an update.</span>
-      </div>
       <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.55)', marginBottom: '16px', lineHeight: '18px' }}>
         Fills in empty boxes when you pick an action. Time always; intensity, iris and color only when the spot comes out of Off. Pick Up, Bump Up and Up & Out use your intensity instead of Full.
       </div>

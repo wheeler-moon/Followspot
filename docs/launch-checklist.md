@@ -29,7 +29,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W+B: Print headers pass (done Nov 30; final look in Wheeler's app review)
 - [x] B: Narrow windows (half a Mac screen)
 - [x] B: ⌘C / ⌘V for a cue box (select a whole cue row)
-- [ ] W+B: Cue Defaults second pass
+- [x] W+B: Cue Defaults second pass
 - [x] W+B: iPad: dark-booth check on the real iPad (looks good, Dec 2; text zoom bug in TODO.md)
 - [ ] W: Pick what's in 1.0; everything else moves to a "1.1" list on Nov 22
 - [ ] B: Decide app security for launch (signed licenses so forged ones fail offline?); end dates already apply offline

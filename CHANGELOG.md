@@ -14,6 +14,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - A new show's first cue starts with every spot Off
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut
 - Cue list: the top bar says when your show was last saved
+- Cue list: turning a spot Off and back on no longer brings back its old time and intensity
 - Cue Defaults: Pick Up, Bump Up and Up & Out use your default intensity instead of Full
 - Cue list: after Pick Up, Bump Up, Swap To or Slide To, the character box is ready to type in
 - Cue list: character names are bigger and bolder, so you can see who each spot is on at a glance

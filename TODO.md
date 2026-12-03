@@ -37,7 +37,6 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 
 ### Next (0.5.2)
 - [ ] Beta feedback: add items here as testers report them
-- [ ] Cue Defaults, second pass: first version is in (Show Settings → Cue Defaults, `src/cueDefaults.js`). Wheeler wants to think it through more and make sure it fully works and is structured right: when defaults should apply (on picking an action vs. when a cue is made), how they interact with tracking, inserted cues, copy/paste and actions' own settings, whether defaults should be per spot, and whether more details (character, When) belong there. Remove the "In progress" label in the panel once it is settled.
 
 
 ### Before launch (not features)
@@ -47,6 +46,7 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 - [ ] Make the app's code private (steps below, under Later) before launch, with a release
 
 ### Later
+- [ ] Cue Defaults 1.1 ideas: per-spot defaults, more details (character, When)
 - [ ] **Version history (after 1.0):** go back further than Undo. Save versions of a show (automatically and by hand, with a name), compare any two (or the show with another `.spotplot` file), see what changed cue by cue (added, deleted, changed, per spot), and restore only the cues you tick. A restore is itself one ⌘Z and saves a version first. Match rows by `uid` (`src/permanentIds.js`, added before 1.0); older files don't have it. Decide: where versions are kept and for how long, what happens when a restored cue uses a deleted character or frame, and iPad sync
 - [ ] Faster cue list for very big shows, only if one ever feels slow: redraw just the cue that changed, then draw only the cues on screen (measure first on a copy of the show)
 - [ ] Gel catalog upkeep: refresh `src/gels.json` from the makers' sites now and then (and bump `GEL_CATALOG_VERSION` in `main.js`). Discontinued gels people still use can be added back on request
