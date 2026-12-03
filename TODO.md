@@ -49,7 +49,7 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 - [ ] **Version history (after 1.0):** go back further than Undo. Save versions of a show (automatically and by hand, with a name), compare any two (or the show with another `.spotplot` file), see what changed cue by cue (added, deleted, changed, per spot), and restore only the cues you tick. A restore is itself one ⌘Z and saves a version first. Match rows by `uid` (`src/permanentIds.js`, added before 1.0); older files don't have it. Decide: where versions are kept and for how long, what happens when a restored cue uses a deleted character or frame, and iPad sync
 - [ ] Faster cue list for very big shows, only if one ever feels slow: redraw just the cue that changed, then draw only the cues on screen (measure first on a copy of the show)
 - [ ] Gel catalog upkeep: refresh `src/gels.json` from the makers' sites now and then (and bump `GEL_CATALOG_VERSION` in `main.js`). Discontinued gels people still use can be added back on request
-- [ ] Windows version
+- [ ] Windows version: decide from the Windows waitlist (website FAQ → license dashboard → Windows Waitlist)
 - [ ] **Make the app's code private** (do it alongside a release). Two repos: `Followspot` goes private (source code); a new public `spotplot-releases` holds only the DMG and zip for each release, with no code. Steps:
   1. Create `spotplot-releases` (public).
   2. Point auto-update at it (`update.electronjs.org/wheeler-moon/spotplot-releases/...` in `main.js`) and the website's Download button at its `releases/latest/download/SpotPlot.dmg`.
@@ -120,7 +120,7 @@ Plan: `docs/admin-dashboard-plan.md`.
 - [ ] Extend beta licenses to Jan 8, 2027 in the dashboard (Wheeler; nothing extra for testers), and decide whether the Student plan launches Jan 1
 - [ ] Stripe integration. Plans: Standard $17/month or $170/year; Student $8/month or $72/year (.edu). Launch with Standard and Student in January; Production tier Q1 after launch; Institution tier Q2
 - [ ] Production plan: revisit the device count (spots × 2 + 2), since iPads are free and don't need licenses
-- [ ] Windows distribution
+- [ ] Windows distribution (only if the waitlist says yes)
 - [ ] **Student license term:** a Student license lasts 4 years or until the student's graduation date, whichever comes sooner (the website's Support page already says so). Needs: an end date on student licenses in the license server, collecting the graduation date at signup (with .edu verification), and a reminder email before it ends with an offer to move to Standard
 - [ ] Keep the 2-Mac limit unadvertised: the website and marketing never mention how many Macs a license covers (Wheeler, 2026-10-16). The app still enforces it; the "License in use on 2 Macs" screen is the only place it shows
 

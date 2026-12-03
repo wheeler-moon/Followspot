@@ -2,6 +2,8 @@
 
 Every task between now and launch, in date order, for all of SpotPlot (Mac app, iPad app, website, license server, business). Tick items off here as they're done. `TODO.md` holds the details of each item; this is the one place to see that nothing is forgotten.
 
+**See the unpublished website:** [open it on this Mac](../../spotplot-website/index.html) (always the newest version, even before it's public)
+
 **Who:** **W** = Wheeler (accounts, money, legal, decisions, things only the owner can do) · **B** = build work (code, docs, testing) · **W+B** = together.
 
 **Rules until launch:** feature freeze Nov 23 (fixes and polish only), code freeze Dec 21 (showstoppers only). Test on demo copies, never real shows.
