@@ -28,7 +28,7 @@ function planText(lic) {
 function statusText(lic) {
   if (!lic) return { text: '—' };
   if (lic.payment_failed) return { text: 'Payment failed: update your card', color: C.red };
-  if (lic.ends_at) return { text: `Canceled: works until ${formatDate(lic.ends_at)}`, color: C.orange };
+  if (lic.ends_at) return { text: `Ends ${formatDate(lic.ends_at)}`, color: C.orange };
   if (lic.status === 'grace_period') return { text: `Grace period: ${lic.grace_days_remaining ?? 'a few'} days left`, color: C.orange };
   if (lic.renews_at) return { text: `Renews ${formatDate(lic.renews_at)}` };
   // A set end date (beta, complimentary): orange in its last week
@@ -184,7 +184,7 @@ export default function SettingsPanel({ onClose }) {
     const ok = await deactivateLicense(lic?.license_key);
     setDeactivating(false);
     if (!ok) {
-      setDeactivateError('Couldn’t reach the license server. Check the internet connection and try again.');
+      setDeactivateError('Couldn’t sign out. Check your internet connection and try again.');
       return;
     }
     localStorage.removeItem('spotplot_license');

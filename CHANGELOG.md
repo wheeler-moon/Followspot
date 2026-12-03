@@ -12,6 +12,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Print: the preview is on the left and the options are on the right
 - Page Setup: choose each show's **Act Headers** colors (row and text), or restore the usual grey and black
 - Show Settings → Console Connection has a note about what's coming
+- A notice when a payment fails, with a button to update your card
 - Saving a new show opens its dashboard
 - A new show's first cue starts with every spot Off
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut

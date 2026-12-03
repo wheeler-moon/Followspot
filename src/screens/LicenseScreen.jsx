@@ -41,7 +41,7 @@ export default function LicenseScreen({ onActivated }) {
         return;
       }
     }
-    setError(result ? (result.reason || 'Invalid license key. Please check and try again.') : 'Could not connect to license server. Please check your internet connection.');
+    setError(result ? (result.reason || 'Invalid license key. Please check and try again.') : "Couldn't verify license. Check your internet connection.");
     setLoading(false);
   };
 

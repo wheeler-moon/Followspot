@@ -151,7 +151,7 @@ export default function App() {
   if (licenseStatus === 'device_limit') {
     return <>{dragStrip}<ExpiredScreen
       title="License in use on 2 Macs"
-      message="This SpotPlot license is already active on 2 other Macs, which is the limit. A Mac that hasn't opened SpotPlot for 30 days frees its spot automatically. Otherwise, contact support to free a slot, or use a different license."
+      message="This license is already in use on 2 other Macs. Sign out on one, or contact support."
       onRetry={checkLicense}
       onNewLicense={() => {
         localStorage.removeItem('spotplot_license');
@@ -162,8 +162,9 @@ export default function App() {
 
   if (licenseStatus === 'offline') {
     return <>{dragStrip}<ExpiredScreen
-      title="Connect to the internet"
-      message="SpotPlot couldn't reach the license server. Connect to the internet, then try again. Your shows are safe on this Mac."
+      neutral
+      title="Couldn't verify license"
+      message="Connect to the internet, then try again. Your shows are safe on this Mac."
       onRetry={checkLicense}
       onNewLicense={() => {
         localStorage.removeItem('spotplot_license');
@@ -176,14 +177,15 @@ export default function App() {
     const lastDay = lastDayText(ended?.expires_at);
     const free = ['beta', 'comped'].includes(ended?.plan);
     const words = ended?.code === 'revoked'
-      ? { title: 'License turned off', message: 'This SpotPlot license has been turned off. Your shows are safe on this Mac. If you think this is a mistake, contact support at spotplotapp.com.' }
+      ? { title: 'License turned off', message: 'This SpotPlot license has been turned off. Your shows are safe on this Mac. If you think this is a mistake, contact support.' }
       : isBetaEnd(ended?.plan, lastDay)
         ? { title: 'The SpotPlot beta has ended', message: `Thank you for testing SpotPlot! Beta licenses ended on ${lastDay}. Your shows are safe on this Mac: get SpotPlot at spotplotapp.com to keep working on them.` }
         : { title: free ? 'Your SpotPlot license has ended' : 'Subscription ended',
             message: `${free ? 'Your free SpotPlot license' : 'Your SpotPlot subscription'} ended${lastDay ? ' on ' + lastDay : ''}. Your shows are safe on this Mac: get SpotPlot at spotplotapp.com to keep working on them.` };
     return <>{dragStrip}<ExpiredScreen
       {...words}
-      onGetSpotPlot={() => window.require('electron').shell.openExternal('https://spotplotapp.com')}
+      onGetSpotPlot={ended?.code === 'revoked' ? undefined : () => window.require('electron').shell.openExternal('https://spotplotapp.com')}
+      onContactSupport={() => window.require('electron').ipcRenderer.send('email-support', 'support')}
       onRetry={checkLicense} 
       onNewLicense={() => {
         localStorage.removeItem('spotplot_license');
