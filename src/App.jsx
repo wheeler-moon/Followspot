@@ -11,7 +11,7 @@ import CharactersScreen from './screens/CharactersScreen';
 import SpotNotesScreen from './screens/SpotNotesScreen';
 import LicenseScreen from './screens/LicenseScreen';
 import ExpiredScreen from './screens/ExpiredScreen';
-import { getCachedLicense, licenseWorks, pastLastDay, validateLicense, setCachedLicense, lastDayText } from './license';
+import { getCachedLicense, licenseWorks, pastLastDay, validateLicense, setCachedLicense, lastDayText, isBetaEnd } from './license';
 import { resetTips } from './components/Tips';
 import { getUndoTarget, isTextBox } from './undoTarget';
 
@@ -177,8 +177,8 @@ export default function App() {
     const free = ['beta', 'comped'].includes(ended?.plan);
     const words = ended?.code === 'revoked'
       ? { title: 'License turned off', message: 'This SpotPlot license has been turned off. Your shows are safe on this Mac. If you think this is a mistake, contact support at spotplotapp.com.' }
-      : lastDay === 'Dec 31, 2026' && free
-        ? { title: 'The SpotPlot beta has ended', message: 'Thank you for testing SpotPlot! Beta licenses ended on Dec 31, 2026. Your shows are safe on this Mac: get SpotPlot at spotplotapp.com to keep working on them.' }
+      : isBetaEnd(ended?.plan, lastDay)
+        ? { title: 'The SpotPlot beta has ended', message: `Thank you for testing SpotPlot! Beta licenses ended on ${lastDay}. Your shows are safe on this Mac: get SpotPlot at spotplotapp.com to keep working on them.` }
         : { title: free ? 'Your SpotPlot license has ended' : 'Subscription ended',
             message: `${free ? 'Your free SpotPlot license' : 'Your SpotPlot subscription'} ended${lastDay ? ' on ' + lastDay : ''}. Your shows are safe on this Mac: get SpotPlot at spotplotapp.com to keep working on them.` };
     return <>{dragStrip}<ExpiredScreen

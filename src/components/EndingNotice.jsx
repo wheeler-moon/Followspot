@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getCachedLicense, lastDayText } from '../license';
+import { getCachedLicense, lastDayText, isBetaEnd } from '../license';
 const { shell } = window.require('electron');
 
 // A small notice in the bottom-left corner during a license's last week, when it has an end date that
@@ -16,7 +16,7 @@ export default function EndingNotice() {
   const msLeft = new Date(end) - Date.now();
   if (msLeft <= 0 || msLeft > 7 * 86400000) return null;
   const day = lastDayText(lic.expires_at || end);
-  const beta = day === 'Dec 31, 2026' && ['beta', 'comped'].includes(lic.plan);
+  const beta = isBetaEnd(lic.plan, day);
   const hide = () => { try { localStorage.setItem(HIDDEN_KEY, today()); } catch (e) {} setHidden(true); };
 
   return (

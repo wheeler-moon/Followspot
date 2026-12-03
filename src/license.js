@@ -45,7 +45,7 @@ function signedLicense(cached) {
 
 // Licenses saved before signing (0.5.1 and earlier) have no signature until the server is next reached. All of
 // them end with the beta, so they're accepted unsigned until then and never after.
-const UNSIGNED_UNTIL = Date.parse('2027-01-01T05:00:00Z');
+const UNSIGNED_UNTIL = Date.parse('2027-01-09T05:00:00Z');
 
 // Can SpotPlot run on the license saved on this Mac (without asking the server)?
 export function licenseWorks(cached) {
@@ -65,6 +65,11 @@ export function pastLastDay(cached) {
 export function lastDayText(expiresAt) {
   if (!expiresAt) return '';
   return new Date(new Date(expiresAt).getTime() - 1).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+}
+
+// The beta's last day (moved from Dec 31 to Jan 8), for free licenses that end with it
+export function isBetaEnd(plan, lastDay) {
+  return ['beta', 'comped'].includes(plan) && ['Dec 31, 2026', 'Jan 8, 2027'].includes(lastDay);
 }
 
 // This Mac's anonymous ID and SpotPlot version, sent with every license check (2-Mac limit)

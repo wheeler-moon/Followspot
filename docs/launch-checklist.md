@@ -19,7 +19,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W: **Reserve the app name**: "SpotPlot" app record created in App Store Connect (Nov 4); first build (1.0, build 1) uploaded to TestFlight
 - [x] W: Business mailing address (done Nov 30) for the Terms and Privacy Policy (a PO box or virtual address is fine)
 - [x] W: Decide: **Standard and Student both launch Jan 1** (decided Nov 20); Production and Institution come later
-- [x] W: Decide what beta testers get at launch: **a free first month** (decided Nov 30; promo code in Stripe, $17 off once)
+- [x] W: Decide what beta testers get at launch: **nothing extra; beta licenses run to Jan 8, then end** (decided Dec 3)
 
 ## Nov 9 – Nov 22: finish 1.0 features
 
@@ -59,7 +59,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W+B: iPad cleanup bugs (text zoom, Dec 3)
 - [ ] B: Mac 1.0.0 release candidate built, signed, notarized, sent to beta testers
 - [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time)
-- [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Dec 31
+- [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Jan 8
 
 ## Dec 7 – Dec 20: triple-check
 
