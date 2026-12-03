@@ -46,7 +46,7 @@ export default function CueDefaultsPanel({ show }) {
   return (
     <div>
       <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.55)', marginBottom: '16px', lineHeight: '18px' }}>
-        Fills in empty boxes when you pick an action. Time always; intensity, iris and color only when the spot comes out of Off. Pick Up, Bump Up and Up & Out use your intensity instead of Full.
+        Starting values when you pick an action.
       </div>
 
       {/* A sample spot box, like one in the cue list */}
