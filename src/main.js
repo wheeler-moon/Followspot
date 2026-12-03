@@ -1575,37 +1575,5 @@ app.whenReady().then(async () => {
   Menu.setApplicationMenu(menu);
   const updates = initUpdates({ app, getWindow: () => mainWindow });
 
- try {
-    const puppeteer = require('puppeteer');
-    const fs = require('fs');
-    const path = require('path');
-    
-    if (app.isPackaged) {
-      // Use bundled Chromium
-      const bundledChrome = path.join(process.resourcesPath, 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing');
-      if (fs.existsSync(bundledChrome)) {
-        global.chromiumPath = bundledChrome;
-        console.log('Using bundled Chromium:', bundledChrome);
-      } else {
-        console.log('Bundled Chromium not found, falling back to download');
-        global.chromiumPath = puppeteer.executablePath();
-      }
-    } else {
-      // Dev mode: use the same pinned Chrome build the app bundles (src/chromeVersion.js),
-      // downloading it once if missing, instead of fetching the latest stable on every update
-      const { install, computeExecutablePath, detectBrowserPlatform } = require('@puppeteer/browsers');
-      const { CHROME_BUILD } = require('./chromeVersion');
-      const cacheDir = path.join(require('os').homedir(), '.cache', 'puppeteer');
-      const pinned = computeExecutablePath({ browser: 'chrome', buildId: CHROME_BUILD, cacheDir });
-      if (!fs.existsSync(pinned)) {
-        console.log('Downloading Chrome for Testing ' + CHROME_BUILD + '...');
-        await install({ browser: 'chrome', buildId: CHROME_BUILD, cacheDir, platform: detectBrowserPlatform() });
-      }
-      global.chromiumPath = pinned;
-    }
-  } catch(e) {
-    console.log('Chromium setup error:', e.message);
-  }
-
   createWindow();
 });

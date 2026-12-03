@@ -1,6 +1,5 @@
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
-const { CHROME_BUILD } = require('./src/chromeVersion');
 
 module.exports = {
   packagerConfig: {
@@ -10,7 +9,6 @@ module.exports = {
     extraResource: [
       './src/icon.png',
       './src/icons/icons/mac/icon.icns',
-      `${process.env.HOME}/.cache/puppeteer/chrome/mac_arm-${CHROME_BUILD}/chrome-mac-arm64/Google Chrome for Testing.app`,
       // Reads FileMaker files for File → Import from FileMaker… (built by the generateAssets hook)
       './native/filemaker-reader/build/fmp2spotplot',
     ],
@@ -88,7 +86,7 @@ module.exports = {
       execSync(`codesign --deep --force --options runtime --entitlements entitlements.plist --sign "Developer ID Application: WHEELER DAVID MOON (299TQ9H5QB)" "${appPath}"`, { stdio: 'inherit' });
       console.log('Zipping for notarization...');
       execSync(`ditto -c -k --keepParent "${appPath}" "${zipPath}"`, { stdio: 'inherit' });
-      // Uploading ~300 MB to Apple can hit a network blip; retry a few times before giving up
+      // Uploading ~100 MB to Apple can hit a network blip; retry a few times before giving up
       for (let attempt = 1; ; attempt++) {
         try {
           console.log(`Notarizing (attempt ${attempt} of 3)...`);

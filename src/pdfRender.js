@@ -1,11 +1,11 @@
 // Turns a sheet's HTML into a PDF with Electron's own PDF maker (webContents.printToPDF) in a hidden
-// window, so nothing else has to be installed, found or started. If that ever fails, the bundled Chrome
-// does it instead (backup until the built-in way is proven on other Macs; see TODO.md).
+// window, so nothing else has to be installed, found or started. If that ever fails, it's tried once more
+// in a fresh window.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const electron = require('electron');
-const { BrowserWindow } = electron; // undefined when a script runs this with plain Node
+const { BrowserWindow } = electron;
 
 const TIMEOUT_MS = 30000;
 const IDLE_MS = 60000;
@@ -20,11 +20,9 @@ function paperSize({ landscape, paper }) {
   return landscape ? { width: long, height: 8.5 } : { width: 8.5, height: long };
 }
 
-// ---- built in ----
-
 let win = null;
 let idleTimer = null;
-let stopping = false; // SpotPlot's window closed: don't start the backup for a PDF cut short
+let stopping = false; // SpotPlot's window closed: don't try again for a PDF cut short
 let queue = Promise.resolve(); // one PDF at a time: they share the hidden window
 
 function closeWindow() {
@@ -45,7 +43,7 @@ function getWindow() {
   return win;
 }
 
-async function builtIn(html, options) {
+async function makePDF(html, options) {
   const { margin, pageRanges } = options;
   const { width, height } = paperSize(options);
   // The paper chosen in Page Setup wins over a sheet's own @page size (otherwise the sheet is laid out
@@ -85,58 +83,26 @@ async function builtIn(html, options) {
   }
 }
 
-// ---- backup: the bundled Chrome ----
-
-let browserPromise = null;
-async function getBrowser() {
-  if (browserPromise) {
-    const running = await browserPromise.catch(() => null);
-    if (running && running.connected) return running;
-  }
-  const puppeteer = require('puppeteer');
-  browserPromise = puppeteer.launch({ headless: true, executablePath: global.chromiumPath || puppeteer.executablePath() });
-  return browserPromise;
-}
-
-async function withChrome(html, options) {
-  const { margin, pageRanges } = options;
-  const size = paperSize(options);
-  const width = size.width + 'in', height = size.height + 'in';
-  const browser = await getBrowser();
-  const page = await browser.newPage();
-  try {
-    await page.setContent(html, { waitUntil: 'load' });
-    await page.addStyleTag({ content: `@page { size: ${width} ${height}; }` });
-    return Buffer.from(await page.pdf({
-      width, height, margin,
-      ...(pageRanges ? { pageRanges } : {}),
-      printBackground: true,
-      displayHeaderFooter: true,
-      headerTemplate: '<span></span>',
-      footerTemplate: PAGE_FOOTER,
-    }));
-  } finally {
-    await page.close().catch(() => {});
-  }
-}
-
 // ---- used by the app ----
 
-// A note of each time the backup was needed (userData/pdf-backup.log), so it can be looked into
-function noteBackup(e) {
-  console.error('Built-in PDF failed, using Chrome:', e);
-  try { fs.appendFileSync(path.join(electron.app.getPath('userData'), 'pdf-backup.log'), `${new Date().toISOString()} ${process.versions.electron} ${e && e.message}\n`); } catch (err) {}
+// A note of each failed try (userData/pdf-problems.log), so it can be looked into
+function noteProblem(e) {
+  console.error('Making a PDF failed:', e);
+  try { fs.appendFileSync(path.join(electron.app.getPath('userData'), 'pdf-problems.log'), `${new Date().toISOString()} ${process.versions.electron} ${e && e.message}\n`); } catch (err) {}
 }
 
 function renderPDFBuffer(html, options) {
   stopping = false;
-  if (!BrowserWindow) return withChrome(html, options);
   const job = queue.then(async () => {
-    try { return await builtIn(html, options); }
+    try { return await makePDF(html, options); }
     catch (e) {
       if (stopping) throw e;
-      noteBackup(e);
-      return withChrome(html, options);
+      noteProblem(e);
+    }
+    try { return await makePDF(html, options); }
+    catch (e) {
+      if (!stopping) noteProblem(e);
+      throw e;
     }
   });
   queue = job.catch(() => {});
@@ -175,13 +141,9 @@ async function renderPDFPage(html, options, pageNumber) {
 }
 
 // Leaving the Print screen, closing SpotPlot's window, or quitting
-async function closePDF() {
+function closePDF() {
   last = null;
   queue.then(closeWindow); // lets a PDF that's being made finish
-  if (!browserPromise) return;
-  const running = await browserPromise.catch(() => null);
-  browserPromise = null;
-  if (running) await running.close().catch(() => {});
 }
 
 function stopPDF() {
@@ -189,4 +151,4 @@ function stopPDF() {
   closeWindow();
 }
 
-module.exports = { renderPDFBuffer, renderPDFOnce, renderPDFPage, closePDF, stopPDF, paperSize, withChrome, builtIn };
+module.exports = { renderPDFBuffer, renderPDFOnce, renderPDFPage, closePDF, stopPDF, paperSize };

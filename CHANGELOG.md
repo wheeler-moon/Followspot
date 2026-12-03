@@ -7,6 +7,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 ## Unreleased
 
 - PDFs and print previews are faster, and nothing extra appears in the Dock while they're made
+- SpotPlot is a much smaller download
 - SpotPlot's engine is up to date, with the latest security fixes. SpotPlot now needs macOS 13 or later
 - Print: the preview is on the left and the options are on the right
 - Page Setup: choose each show's **Act Headers** colors (row and text), or restore the usual grey and black

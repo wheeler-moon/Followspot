@@ -41,7 +41,6 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 
 ### Before launch (not features)
 - [ ] **Policy for after release:** when an update changes something in people's existing shows (an action icon, how something prints), decide whether they can keep the old way in shows they already wrote, or choose when they update. Think it through before the first post-launch change
-- [ ] **Take Chrome out of the app** (before Dec 7, or leave it in as the backup for 1.0). PDFs now use Electron's own PDF maker (`src/pdfRender.js`), with Chrome as a hidden backup; all 2,008 pages compared identical (Dec 2). First: a signed test copy on another Mac prints every sheet with nothing in the Dock and no `pdf-backup.log`. Then remove puppeteer, `chromeVersion.js`, the `extraResource` and the Chromium setup in `main.js` (~290 → ~100 MB).
 - [ ] **Apple signing certificate expires Feb 1, 2027** (Developer ID Application, team 299TQ9H5QB). Make a new one in December so 1.0 and its first updates are signed with it. If the developer account moves to the LLC, convert the existing account rather than opening a new one: auto-update needs the same Team ID
 - [ ] Make the app's code private (steps below, under Later) before launch, with a release
 
