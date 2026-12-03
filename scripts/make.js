@@ -5,6 +5,12 @@ const { spawn } = require('child_process');
 const TIMESTAMP_ERROR = 'A timestamp was expected but was not found';
 const MAX_TRIES = 3;
 
+// Never build a copy that can't check signed licenses
+if (/LICENSE_PUBLIC_KEY = ''/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'licenseKey.js'), 'utf8'))) {
+  console.error('src/licenseKey.js has no key: run spotplot-server/scripts/make-signing-key.js first.');
+  process.exit(1);
+}
+
 function run() {
   return new Promise((resolve) => {
     let output = '';

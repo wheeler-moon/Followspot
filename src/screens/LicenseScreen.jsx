@@ -31,7 +31,7 @@ export default function LicenseScreen({ onActivated }) {
       const validation = await validateLicense(licenseKey.trim().toUpperCase());
       if (validation && validation.valid) {
         // The name comes from the license (given when it was bought); change it later in Settings
-        setCachedLicense({ valid: true, license_key: licenseKey.trim().toUpperCase(), ...(validation.name ? { name: validation.name } : {}), email: email.trim(), plan: result.plan, status: result.status });
+        setCachedLicense({ ...validation, valid: true, license_key: licenseKey.trim().toUpperCase(), email: email.trim() });
         if (shouldWelcome() && logoRef.current) {
           const r = logoRef.current.getBoundingClientRect();
           setWelcomeFrom({ left: r.left, top: r.top, width: r.width, height: r.height });

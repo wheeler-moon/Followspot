@@ -11,7 +11,7 @@ import CharactersScreen from './screens/CharactersScreen';
 import SpotNotesScreen from './screens/SpotNotesScreen';
 import LicenseScreen from './screens/LicenseScreen';
 import ExpiredScreen from './screens/ExpiredScreen';
-import { getCachedLicense, isCacheValid, validateLicense, setCachedLicense, isPastEnd, lastDayText } from './license';
+import { getCachedLicense, licenseWorks, pastLastDay, validateLicense, setCachedLicense, lastDayText } from './license';
 import { resetTips } from './components/Tips';
 import { getUndoTarget, isTextBox } from './undoTarget';
 
@@ -28,59 +28,50 @@ export default function App() {
   const checkLicense = async () => {
     const cached = getCachedLicense();
     
-    if (isCacheValid(cached)) {
+    if (licenseWorks(cached)) {
       setLicenseStatus('valid');
-      validateInBackground(cached.license_key);
+      checkWithServer(cached.license_key);
       return;
     }
-
-    if (cached && cached.license_key) {
-      const result = await validateLicense(cached.license_key);
-      if (result && result.valid) {
-        setCachedLicense({ ...cached, ...result, valid: true, cached_at: new Date().toISOString() });
-        setLicenseStatus('valid');
-        return;
-      } else if (result && !result.valid) {
-        markInvalid(cached, result);
-        return;
-      } else {
-        if (cached.valid && !isPastEnd(cached)) {
-          setLicenseStatus('valid');
-          return;
-        }
-        if (cached.valid) { markInvalid(cached, { code: 'expired', plan: cached.plan, expires_at: cached.expires_at }); return; }
-      }
-    }
-
-    setLicenseStatus('unlicensed');
+    if (!cached?.license_key) { setLicenseStatus('unlicensed'); return; }
+    await checkWithServer(cached.license_key);
+    if (licenseWorks(getCachedLicense())) setLicenseStatus('valid');
+    else if (getCachedLicense()?.valid) stopOffline(getCachedLicense());
+    else if (!cached.valid) setLicenseStatus(s => (s === 'checking' ? 'unlicensed' : s));
   };
 
   // The server said no: expired, revoked, or this Mac would be a 3rd device on the license
   const markInvalid = (cached, result) => {
-    setCachedLicense({ ...cached, valid: false });
+    setCachedLicense({ ...cached, valid: false, token: null });
     setEnded(result);
     setLicenseStatus(result.code === 'device_limit' ? 'device_limit' : 'expired');
   };
 
-  const validateInBackground = async (licenseKey) => {
-    const result = await validateLicense(licenseKey);
-    if (result && !result.valid) {
-      markInvalid(getCachedLicense(), result);
-    } else if (result && result.valid) {
-      // Keep the account details (plan, renewal date…) current for Settings
-      const cached = getCachedLicense();
-      setCachedLicense({ ...cached, ...result, valid: true, cached_at: new Date().toISOString() });
-    }
+  // The saved license has run out and the server can't be reached: either it ended, or it needs to hear it renewed
+  const stopOffline = (cached) => {
+    if (pastLastDay(cached)) markInvalid(cached, { code: 'expired', plan: cached.plan, expires_at: cached.expires_at });
+    else setLicenseStatus('offline');
   };
 
-  // While SpotPlot is open, check in every 15 minutes so the license admin can see this Mac is in use
+  // Asks the server and saves its answer (plan, renewal date, signature…). false: it couldn't be reached.
+  const checkWithServer = async (licenseKey) => {
+    const result = await validateLicense(licenseKey);
+    const cached = getCachedLicense();
+    if (!result || cached?.license_key !== licenseKey) return false;   // signed out while waiting
+    if (result.valid) setCachedLicense({ ...cached, ...result, valid: true });
+    else markInvalid(cached, result);
+    return true;
+  };
+
+  // While SpotPlot is open, check in every 15 minutes so the license admin can see this Mac is in use.
+  // The server is always asked before a license is ended here (it may have just renewed).
   useEffect(() => {
     if (licenseStatus !== 'valid') return;
-    const timer = setInterval(() => {
+    const timer = setInterval(async () => {
+      const key = getCachedLicense()?.license_key;
+      if (!key || await checkWithServer(key)) return;
       const cached = getCachedLicense();
-      if (cached && cached.license_key) validateInBackground(cached.license_key);
-      // Past its end date with no answer from the server (offline): it ends here too
-      if (cached && isPastEnd(cached)) markInvalid(cached, { code: 'expired', plan: cached.plan, expires_at: cached.expires_at });
+      if (cached && !licenseWorks(cached)) stopOffline(cached);
     }, 15 * 60 * 1000);
     return () => clearInterval(timer);
   }, [licenseStatus]);
@@ -161,6 +152,18 @@ export default function App() {
     return <>{dragStrip}<ExpiredScreen
       title="License in use on 2 Macs"
       message="This SpotPlot license is already active on 2 other Macs, which is the limit. A Mac that hasn't opened SpotPlot for 30 days frees its spot automatically. Otherwise, contact support to free a slot, or use a different license."
+      onRetry={checkLicense}
+      onNewLicense={() => {
+        localStorage.removeItem('spotplot_license');
+        setLicenseStatus('unlicensed');
+      }}
+    /></>;
+  }
+
+  if (licenseStatus === 'offline') {
+    return <>{dragStrip}<ExpiredScreen
+      title="Connect to the internet"
+      message="SpotPlot couldn't reach the license server. Connect to the internet, then try again. Your shows are safe on this Mac."
       onRetry={checkLicense}
       onNewLicense={() => {
         localStorage.removeItem('spotplot_license');

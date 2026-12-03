@@ -58,7 +58,8 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 
   Beta testers on very old versions may need one manual download. Making it private doesn't erase what was public before; no secrets were ever in it
 
-- [ ] **Think about app security and license verification** (talked through 2026-10-31). Ways SpotPlot can be used without a license, biggest first: the source code is public (anyone technical can build a copy without the license check; see "Make the app's code private" above); blocking the license server keeps a copy running offline forever, and the app can't tell a real saved license from a forged one; a key can be shared across 2 Macs (or passed around via the 30-day free-up). Already protected: changing the installed app's files stops it launching. Ideas to weigh: licenses signed by the server so forged ones are rejected even offline, and an expiry (e.g. must reach the server once every 30 days) so a canceled subscription stops after a month offline. Decide what's worth doing before launch
+- [ ] **Signed licenses** (built Dec 3): run `make-signing-key.js`, put the private key on Render, deploy the server, check `/health` shows the key in `src/licenseKey.js`; all before the Dec 7 build
+- [ ] Signed licenses, after Jan 1: remove `UNSIGNED_UNTIL` from `src/license.js`
 
 ## iPad app (`spotplot-ipad`)
 
@@ -100,6 +101,7 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 
 Plan: `docs/admin-dashboard-plan.md`.
 
+- [ ] In Stripe test mode: a renewal, a failed payment and the retry that pays (the new end dates are tested only with made-up subscriptions)
 - [ ] **Stripe selling is built** (`spotplot-server/billing.js`, Nov 21; tested with a fake Stripe, not yet with Stripe's test mode): `/buy?plan=&interval=` opens checkout (name, terms box, renewal wording, promo codes), `/student/start` emails a signed 24-hour link to .edu addresses, `/stripe/webhook` creates the license, emails it, and follows renewals, failed payments and cancellations; student subscriptions end at graduation or 4 years. Website: `thanks.html`, `student.html`. Render settings, webhook, Postmark (approved) and the dashboard's Resend button are done, and a test purchase made a license and sent its email (Nov 21). **Left:** sign in with a bought key, cancel through the portal, a failed payment (Stripe test card 4000 0000 0000 0341), Buy buttons at launch
 - [ ] Stripe: create and renew licenses automatically from webhooks (Standard and Student, monthly and yearly). Checkout must collect the buyer's **name** and the webhook saves it on the license (`name`), so the app knows it at sign-in
 - [ ] Student plan: .edu email verification

@@ -1,4 +1,8 @@
+import { LICENSE_PUBLIC_KEY } from './licenseKey';
+
 const { ipcRenderer } = window.require('electron');
+const crypto = window.require('crypto');
+const { Buffer } = window.require('buffer');
 
 const LICENSE_CACHE_KEY = 'spotplot_license';
 const SERVER_URL = 'https://spotplot-server.onrender.com';
@@ -24,28 +28,43 @@ export function setCachedLicense(data) {
   window.dispatchEvent(new Event(ACCOUNT_CHANGED_EVENT));
 }
 
-// A license with an end date (beta, complimentary, a canceled plan) stops at that moment, even when this Mac
-// can't reach the server. After a failed renewal payment it keeps working PAYMENT_GRACE_HOURS longer.
-const PAYMENT_GRACE_HOURS = 24;
-export function isPastEnd(cached) {
-  if (!cached?.expires_at) return false;
-  return Date.now() >= new Date(cached.expires_at).getTime() + (cached.payment_failed ? PAYMENT_GRACE_HOURS * 3600000 : 0);
+// What the server signed about this license: { key, device, until } (until = the moment it stops working, ms,
+// any grace included; null = no end date). null when there isn't one, or it wasn't signed by the server for this
+// license on this Mac.
+let publicKey;
+function signedLicense(cached) {
+  try {
+    if (!cached?.token || !LICENSE_PUBLIC_KEY) return null;
+    if (!publicKey) publicKey = crypto.createPublicKey({ key: Buffer.from(LICENSE_PUBLIC_KEY, 'base64'), format: 'der', type: 'spki' });
+    const [body, signature] = cached.token.split('.');
+    if (!crypto.verify(null, Buffer.from(body), publicKey, Buffer.from(signature, 'base64url'))) return null;
+    const signed = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+    return signed.v === 1 && signed.key === cached.license_key && signed.device === device().device_id ? signed : null;
+  } catch (e) { return null; }
+}
+
+// Licenses saved before signing (0.5.1 and earlier) have no signature until the server is next reached. All of
+// them end with the beta, so they're accepted unsigned until then and never after.
+const UNSIGNED_UNTIL = Date.parse('2027-01-01T05:00:00Z');
+
+// Can SpotPlot run on the license saved on this Mac (without asking the server)?
+export function licenseWorks(cached) {
+  if (cached?.valid !== true) return false;
+  const signed = signedLicense(cached);
+  if (signed) return signed.until === null || Date.now() < signed.until;
+  if (cached.token && LICENSE_PUBLIC_KEY) return false;
+  return Date.now() < UNSIGNED_UNTIL && !pastLastDay(cached);
+}
+
+// Past its end date, for a license that won't renew (beta, complimentary, canceled)
+export function pastLastDay(cached) {
+  return !!cached?.expires_at && !cached.renews_at && !cached.payment_failed && Date.now() >= new Date(cached.expires_at).getTime();
 }
 
 // The last day a license works, e.g. "Dec 31, 2026" (end dates are whole days, New York time)
 export function lastDayText(expiresAt) {
   if (!expiresAt) return '';
   return new Date(new Date(expiresAt).getTime() - 1).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
-}
-
-export function isCacheValid(cached) {
-  if (!cached) return false;
-  if (isPastEnd(cached)) return false;
-  const cachedAt = new Date(cached.cached_at);
-  const now = new Date();
-  const daysSinceCached = (now - cachedAt) / (1000 * 60 * 60 * 24);
-  if (daysSinceCached > 7) return false;
-  return cached.valid === true;
 }
 
 // This Mac's anonymous ID and SpotPlot version, sent with every license check (2-Mac limit)
@@ -84,8 +103,10 @@ export async function validateLicense(licenseKey) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ license_key: licenseKey, ...device(), ...(pending ? { name: pending } : {}) }),
+      signal: AbortSignal.timeout(15000),   // a stuck connection (hotel Wi-Fi) counts as not reached
     });
     const result = await response.json();
+    if (typeof result?.valid !== 'boolean') return null;   // an error page, not an answer about the license
     // The server has the new name now (an older server ignores it: keep showing ours)
     if (pending && result?.valid) { try { if (result.name === pending) localStorage.removeItem(NAME_PENDING_KEY); } catch (e) {} }
     if (result?.valid && !result.name && pending) result.name = pending;
