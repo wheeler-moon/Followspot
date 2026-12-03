@@ -18,6 +18,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - iPad: the show's title fits in portrait
 - iPad: a welcome the first time you open it, with help finding your show's code
 - iPad: the SpotPlot logo on the Shows screen
+- iPad: try an Example Show, no Mac needed
 - iPad: help, support and the privacy policy in the ⋯ menu
 - iPad: says when Local Network is off, with a button to Settings
 - iPad: shows, flags and notes are safer through updates

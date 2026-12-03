@@ -78,7 +78,8 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 ## Dec 11 – Dec 12: iPad to Apple
 
 - [ ] W+B: App Store listing ready (Dec 11): name, subtitle, category, free, age rating, description, keywords, support and marketing URLs, 13-inch iPad screenshots from a demo show, privacy policy URL, "Data Not Collected", encryption answer, review notes and a demo `.spotplot` file for Apple
-- [ ] W+B: **Support and Privacy Policy pages live on spotplotapp.com before this** (both give "not found" on the public `teaser` site today; Apple checks them, and the iPad's ⋯ menu opens them). Ideally before the Dec 7 TestFlight review
+- [x] W+B: Support and Privacy Policy pages live on spotplotapp.com (Dec 3, on `teaser`: no pricing or licenses, hidden from search; the full site replaces them)
+- [ ] W+B: Example Show in the iPad app swapped for the final one
 - [ ] W: App Store Connect: EU trader question (a trader's address, phone and email show on the listing; or leave the EU out on day one). Ask the lawyer
 - [ ] W: 🛑 **Submit the iPad app for review (Dec 12)**, set to **release manually**
 - [ ] W: If Apple rejects it: fix and resubmit the same week
