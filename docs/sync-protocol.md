@@ -4,6 +4,8 @@ The contract between SpotPlot on the Mac (`src/ipadSync.js`) and SpotPlot for iP
 
 **Protocol version: 2** (desktop sends it in `/api/hello` and in its Bonjour record as `protocol=2`). Version 2 (2026-10-17) made pairing per show: version 1 iPads and Macs refuse each other with an "update" message.
 
+**Staying compatible:** iPads update themselves from the App Store and the LD's Mac may not, so a newer iPad must keep working with an older Mac. `minProtocol` (added 2026-12-03, no bump) is the oldest iPad protocol the Mac still serves; the iPad connects when the Mac's `protocol` is at least the iPad's `oldestProtocol` and `minProtocol` is at most the iPad's `supportedProtocol`. Raise `minProtocol` or `oldestProtocol` only when there's no way to keep the old one working.
+
 ## Rules for changing it
 
 - **Adding** a field or endpoint that older apps can ignore: no version bump; note it below.
@@ -22,7 +24,7 @@ The contract between SpotPlot on the Mac (`src/ipadSync.js`) and SpotPlot for iP
 
 | Request | Auth | Body / query | Response |
 |---|---|---|---|
-| `GET /api/hello` | none | | `{ app: "SpotPlot", protocol, version, name }` |
+| `GET /api/hello` | none | | `{ app: "SpotPlot", protocol, minProtocol, version, name }` |
 | `POST /api/pair` | none | `{ code, deviceId, deviceName }` (`deviceName`: the name the operator typed on the iPad; iPadOS only gives apps "iPad") | `200 { token, name, showId, title }` (the show the code belongs to); `403` no show with that code has iPad Sync on; `429` after 5 wrong codes in a minute |
 | `POST /api/presence` | token | `{ role, spots, deviceName }` (role `spot` or `caller`; `spots` = spot numbers; `deviceName` optional: the name the operator gave this iPad, which updates the Mac's list) | `{ ok: true }`. Send every ~5 s; the Mac shows an iPad as online (on that show) if seen in the last 15 s |
 | `GET /api/shows` | token | | `{ shows: [{ id, title, theatre, num_spots, version }] }`: only the token's show |

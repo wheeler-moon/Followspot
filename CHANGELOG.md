@@ -18,6 +18,9 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - iPad: the show's title fits in portrait
 - iPad: a welcome the first time you open it, with help finding your show's code
 - iPad: the SpotPlot logo on the Shows screen
+- iPad: help, support and the privacy policy in the ⋯ menu
+- iPad: says when Local Network is off, with a button to Settings
+- iPad: shows, flags and notes are safer through updates
 - iPad: on the caller view, big text drops the labels so each cue's details stay on one line
 - iPad: on the spot view, Missed, Clarify and Idea flags sit at the right
 - iPad: paperwork refreshes when an update arrives while it's open, and an update never arrives without its paperwork

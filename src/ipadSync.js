@@ -20,6 +20,7 @@ const { spawn, execFileSync } = require('child_process');
 const DEFAULT_PORT = 47800;
 const SERVICE_TYPE = '_spotplot._tcp';
 const PROTOCOL = 2;
+const MIN_PROTOCOL = 2;   // the oldest iPad protocol this Mac still serves
 const ONLINE_SECONDS = 15;
 
 let ctx = null;          // { app, getDb, exportShow, buildSheet, renderPDFBuffer }
@@ -182,7 +183,7 @@ async function handle(req, res) {
 
   // Anyone on the network can see that this is SpotPlot (that's all Bonjour says too)
   if (route === 'GET /hello') {
-    return send(res, 200, { app: 'SpotPlot', protocol: PROTOCOL, version: ctx.app.getVersion(), name: computerName() });
+    return send(res, 200, { app: 'SpotPlot', protocol: PROTOCOL, minProtocol: MIN_PROTOCOL, version: ctx.app.getVersion(), name: computerName() });
   }
 
   if (route === 'POST /pair') {
