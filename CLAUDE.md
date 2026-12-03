@@ -23,7 +23,7 @@ Before calling any change finished, go through this list and do what applies:
 5. **Website:** if the change affects how the app works or looks, update the manual or support page in `~/Developer/SpotPlot/spotplot-website` (and its screenshots if they're now wrong). Same for pricing or plan changes.
 6. **Tips:** if a screen's controls changed, check `src/tips.js` still points at real controls with accurate words.
 7. **Design:** new UI follows `DESIGN.md`; a new pattern or color gets added to it.
-8. **Release:** at release time, Unreleased in `CHANGELOG.md` becomes the release notes. That section is also built into the app as **What's New** (`src/components/WhatsNew.jsx`), shown once after each update, so write it for users.
+8. **Release:** at release time, Unreleased in `CHANGELOG.md` becomes the release notes. That section is also built into the app as **What's New** (`src/components/WhatsNew.jsx`), shown once after each update, so write it for users. The iPad has its own: `WhatsNew.notes` in `spotplot-ipad/SpotPlot/Views/WhatsNewView.swift`.
 
 ## Commands
 
