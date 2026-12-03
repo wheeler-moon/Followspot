@@ -16,6 +16,8 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut
 - iPad: larger text sizes fit the screen, and pinching keeps your place
 - iPad: the show's title fits in portrait
+- iPad: a new iris size stands out, and an unchanged one is grey, like the sheets
+- iPad: Cue List / Paperwork no longer flashes when a show opens
 - iPad: a welcome the first time you open it, with help finding your show's code
 - iPad: the SpotPlot logo on the Shows screen
 - iPad: try an Example Show, no Mac needed
