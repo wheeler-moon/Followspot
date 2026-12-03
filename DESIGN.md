@@ -243,6 +243,8 @@ Apple-style: calm, smooth and quick to settle. Things ease into place; they neve
 - **Durations:** hover and press 0.2–0.5s; entrances 1–1.4s; nothing loops.
 - **Hover and press:** buttons grow to 103% on hover and 97% while pressed; cards and plans lift 4px with a slightly lighter fill and brighter border; screenshots zoom 1.5%.
 - **Entrances (website):** content rises about 44px while fading in as it scrolls into view (screenshots also grow from 95%); items in a row are staggered 40–90ms apart. The hero eases in line by line on load, and its screenshot grows from 90% to full size as it scrolls up the screen. Gradient headlines sweep their color in.
+- **Website scenes:** the iPad section starts as a full blue gradient; "SpotPlot for iPad" pulls back from inside its letter l until black surrounds see-through words. Three iPads slide out from behind one another as they scroll in.
+- **Website swipe rows:** cards run off the right edge, with round ‹ › buttons below. Tall picture cards carry a caption underneath (white lead, grey rest); black cards on a `#161617` band have a line icon and a round + that shows their picture.
 - **Reduce motion:** when the system's Reduce motion setting is on, nothing moves; only colors change. The page must read fine with motion off or scripts blocked.
 - In the app, keep motion small and functional (menus, sheets, highlights). Big entrances belong on the website.
 

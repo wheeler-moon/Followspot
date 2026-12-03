@@ -49,7 +49,7 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 - [ ] **Version history (after 1.0):** go back further than Undo. Save versions of a show (automatically and by hand, with a name), compare any two (or the show with another `.spotplot` file), see what changed cue by cue (added, deleted, changed, per spot), and restore only the cues you tick. A restore is itself one ⌘Z and saves a version first. Match rows by `uid` (`src/permanentIds.js`, added before 1.0); older files don't have it. Decide: where versions are kept and for how long, what happens when a restored cue uses a deleted character or frame, and iPad sync
 - [ ] Faster cue list for very big shows, only if one ever feels slow: redraw just the cue that changed, then draw only the cues on screen (measure first on a copy of the show)
 - [ ] Gel catalog upkeep: refresh `src/gels.json` from the makers' sites now and then (and bump `GEL_CATALOG_VERSION` in `main.js`). Discontinued gels people still use can be added back on request
-- [ ] Windows version: decide from the Windows waitlist (website FAQ → license dashboard → Windows Waitlist)
+- [ ] Windows version: planned; size of the Windows waitlist decides how much time it gets (website FAQ → license dashboard → Windows Waitlist)
 - [ ] **Make the app's code private** (do it alongside a release). Two repos: `Followspot` goes private (source code); a new public `spotplot-releases` holds only the DMG and zip for each release, with no code. Steps:
   1. Create `spotplot-releases` (public).
   2. Point auto-update at it (`update.electronjs.org/wheeler-moon/spotplot-releases/...` in `main.js`) and the website's Download button at its `releases/latest/download/SpotPlot.dmg`.
@@ -89,7 +89,7 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 - [ ] Check the Support page's billing answers match how Stripe is set up
 - [ ] **Paperwork gallery (`#paperwork`):** first version is in (Spot sheets, Caller sheet, Face sheets, with the old Lighthouse pictures). Color load, Spot notes and Scene list are in as grey placeholders; all six need pictures from the real example shows
 - [ ] **Apple-style motion pass on the home page** (Wheeler's reference: apple.com MacBook Pro page): big statements whose words light up as you scroll, pictures that grow and settle into place, fewer words overall
-- [ ] **iPad section on the home page (`#ipad`), second pass:** the wording and the six cards are a first draft with too many words. Make it shorter and more visual: show the features (screenshots or short clips of updates arriving, flags, the caller view) instead of describing them. Add the real iPad screenshot from an example show, and the App Store badge at launch. The manual has no iPad chapter yet either
+- [ ] **Home page pictures:** the three iPads, the six tall iPad cards and the six + cards are placeholders. Needs real pictures or short clips from the example show, then the App Store badge at launch
 - [ ] **Example shows for the paperwork (before the examples below):** build or clean up 2–3 *real* shows, not made-up ones. Public-domain musicals, operettas and operas are safe for marketing (e.g. The Pirates of Penzance, H.M.S. Pinafore, The Gondoliers, No, No, Nanette, Show Boat (1927), Carmen, La Bohème); plays don't use followspots; a show Wheeler actually lit only with the producer's OK (ask the lawyer). Avoid big licensed musicals on the public site. These also serve as the App Store screenshots' demo show and Apple's review file
 - [ ] **Paperwork examples before launch:** remake the sample prints on the site (`img/spot1-p1.jpg`, `caller-p1.jpg`, `characters-p1.jpg`) from a demo show on the final 1.0 build, so they show the current look (act break bars, grey iris, Page Setup), and the app screenshots (`home.jpg`, `cuelist.jpg`, `dashboard.jpg`) too. After the print headers pass
 - [ ] Add the promo video when it's finished
@@ -120,7 +120,7 @@ Plan: `docs/admin-dashboard-plan.md`.
 - [ ] Extend beta licenses to Jan 8, 2027 in the dashboard (Wheeler; nothing extra for testers), and decide whether the Student plan launches Jan 1
 - [ ] Stripe integration. Plans: Standard $17/month or $170/year; Student $8/month or $72/year (.edu). Launch with Standard and Student in January; Production tier Q1 after launch; Institution tier Q2
 - [ ] Production plan: revisit the device count (spots × 2 + 2), since iPads are free and don't need licenses
-- [ ] Windows distribution (only if the waitlist says yes)
+- [ ] Windows distribution
 - [ ] **Student license term:** a Student license lasts 4 years or until the student's graduation date, whichever comes sooner (the website's Support page already says so). Needs: an end date on student licenses in the license server, collecting the graduation date at signup (with .edu verification), and a reminder email before it ends with an offer to move to Standard
 - [ ] Keep the 2-Mac limit unadvertised: the website and marketing never mention how many Macs a license covers (Wheeler, 2026-10-16). The app still enforces it; the "License in use on 2 Macs" screen is the only place it shows
 
