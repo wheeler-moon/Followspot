@@ -9,7 +9,10 @@
 //     at Out still wins (Fade Out → Out).
 //   - Actions that bring the spot up (Pick Up, Bump Up, Up & Out) always set the intensity: the show's
 //     default if it has one, otherwise Full.
-//   - Turned Off and back on: the time and intensity left from before Off don't come back.
+//   - Picking Off clears the box, and coming back from Off starts clean (only a note written while it was
+//     Off stays), so nothing from before Off comes back.
+//   - A time the last action filled in (Bump Up → 0) goes when the action changes, so the default time
+//     fills in again. A different time, typed by hand, stays.
 
 const INTENSITIES = ['Full', '90%', '80%', '75%', '70%', '60%', '50%', '40%', '30%', '25%', '20%', '10%', 'Glow', 'Out'];
 const TIMES = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Custom'];
@@ -30,13 +33,23 @@ function cueDefaults(json) {
 
 // The fields to set when action `a` ({ name, intensityDefault?, timeDefault? }) is picked for spot cue `sc`.
 // fromOff: the spot is coming out of Off. frames: the frames this spot has, e.g. ['F1', 'F2', ...].
-function fieldsForPick(a, sc, { defaults, fromOff, frames = [] }) {
+// prev: the action it had before, like `a`.
+const CLEARED = { character_id: null, custom_character: null, extra_characters: null, frame_size: '', intensity: '', fade_time: '',
+  active_frames: '', no_color: 0, description: '', with_lq: 0, when_highlight: null };
+const CLEARED_BY_OFF = { ...CLEARED, notes: '', notes_highlight: null, highlight: null };
+const blank = (v) => v === null || v === undefined || v === '' || v === 0;
+const changes = (sc, values) => Object.fromEntries(Object.entries(values).filter(([f, v]) => blank(v) && !blank(sc[f])));
+
+function fieldsForPick(a, sc, { defaults, fromOff, frames = [], prev = null }) {
   const out = {};
-  if (!a || a.name === 'Off' || a.name === 'Tracked') return out;
+  if (!a || a.name === 'Tracked') return out;
+  if (a.name === 'Off') return sc.action === 'Off' ? out : changes(sc, CLEARED_BY_OFF);
   if (sc.action === 'Off') {
-    if (sc.fade_time) out.fade_time = '';
-    if (sc.intensity) out.intensity = '';
-    sc = { ...sc, fade_time: '', intensity: '' };
+    Object.assign(out, changes(sc, CLEARED));
+    sc = { ...sc, ...CLEARED };
+  } else if (prev && prev.name !== a.name && !blank(prev.timeDefault) && String(sc.fade_time) === String(prev.timeDefault)) {
+    out.fade_time = '';
+    sc = { ...sc, fade_time: '' };
   }
   const d = defaults || cueDefaults(null);
   if (a.timeDefault !== null && a.timeDefault !== undefined) out.fade_time = a.timeDefault;

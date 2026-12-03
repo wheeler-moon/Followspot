@@ -485,14 +485,13 @@ const actionDef = ACTIONS.find(a => a.name === spotCue?.action) || (customAction
     }
     onUpdate(spotCue.id, 'action', a.name);
     if (NEW_TARGET.includes(a.name) && fieldsShown.character !== false) focusChar.current = true;
-    // Turning a spot Off starts its box clean: the active cue's note doesn't carry into the Off note
-    if (a.name === 'Off' && spotCue.action !== 'Off') {
-      if (spotCue.notes) onUpdate(spotCue.id, 'notes', '');
-      if (spotCue.notes_highlight) onUpdate(spotCue.id, 'notes_highlight', null);
-    }
     // The action's own intensity/time, then this show's Cue Defaults for anything still empty (src/cueDefaults.js)
     const frames = (colorSlots || []).map(sl => 'F' + sl.slot_number);
-    for (const [field, value] of Object.entries(fieldsForPick(a, spotCue, { defaults, fromOff, frames }))) onUpdate(spotCue.id, field, value);
+    const picked = fieldsForPick(a, spotCue, { defaults, fromOff, frames, prev: actionDef });
+    // Into or out of Off only changes this box: its cleared character, iris and color don't carry down
+    const offChange = a.name === 'Off' || spotCue.action === 'Off';
+    for (const [field, value] of Object.entries(picked)) onUpdate(spotCue.id, field, value, false, offChange);
+    if (offChange) { setShowCustomChar(false); setAddingChar(false); }
   };
 
   // Finished typing a custom character name (Enter or clicking away). A name that is already a
