@@ -5,8 +5,10 @@
 // They're filled in when an action is picked for a spot in a cue, and only into boxes that are empty:
 //   - Time: on any action. An action with its own time still wins (Bump Up → 0).
 //   - Intensity, iris and color: only when the spot is coming out of Off (no earlier cue, or the cue
-//     before left it off), so a spot that's already up keeps tracking its look. An action with its own
-//     intensity still wins (Pick Up → Full, Fade Out → Out).
+//     before left it off), so a spot that's already up keeps tracking its look. An action that ends
+//     at Out still wins (Fade Out → Out).
+//   - Actions that bring the spot up (Pick Up, Bump Up, Up & Out) always set the intensity: the show's
+//     default if it has one, otherwise Full.
 
 const INTENSITIES = ['Full', '90%', '80%', '75%', '70%', '60%', '50%', '40%', '30%', '25%', '20%', '10%', 'Glow', 'Out'];
 const TIMES = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Custom'];
@@ -33,7 +35,8 @@ function fieldsForPick(a, sc, { defaults, fromOff, frames = [] }) {
   const d = defaults || cueDefaults(null);
   if (a.timeDefault !== null && a.timeDefault !== undefined) out.fade_time = a.timeDefault;
   else if (!sc.fade_time && d.fade_time) out.fade_time = d.fade_time;
-  if (a.intensityDefault) out.intensity = a.intensityDefault;
+  if (a.intensityDefault === 'Full') out.intensity = d.intensity || 'Full';
+  else if (a.intensityDefault) out.intensity = a.intensityDefault;
   else if (fromOff && !sc.intensity && d.intensity) out.intensity = d.intensity;
   if (fromOff && !sc.frame_size && d.frame_size) out.frame_size = d.frame_size;
   if (fromOff && !sc.active_frames && !sc.no_color) {
