@@ -14,6 +14,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Saving a new show opens its dashboard
 - A new show's first cue starts with every spot Off
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut
+- iPad: larger text sizes fit the screen, and pinching keeps your place
 - Cue list: the top bar says when your show was last saved
 - Cue list: Off clears the box, so a spot coming back on starts fresh
 - Cue list: changing a Bump to another action replaces its 0s with your default time

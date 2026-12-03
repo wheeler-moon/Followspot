@@ -66,7 +66,7 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md`.
 
 - [ ] **Reminder, after the paperwork pass:** how the changes are shown when an iPad is asked to update its cue list (Wheeler has a thought)
-- [ ] **Bug: zooming to a larger text size gets wonky quickly** (Dec 2). Plus any other cleanup bugs Wheeler finds (this week, before the Dec 7 TestFlight build)
+- [ ] **Bug: in portrait, the show's title is cut off** behind the back button and the Cue List / Paperwork switch. Plus any other cleanup bugs Wheeler finds (this week, before the Dec 7 TestFlight build)
 - [ ] Keep the iPad's copies in step: `Resources/gels.json` (from `src/gels.json`) and `Resources/action-icons.json` (from the ActionIcon SVGs in `src/screens/CueListScreen.jsx`) whenever those change
 - [ ] After launch (Phase 2): suggestions sent to the Mac (When/Notes editing), offline queue, desktop review list, approval switch
 - [ ] After launch (Phase 2): send cue flags (Missed / Clarify / Idea) to the Mac so the LD sees them in the cue list; today they stay on the iPad and can be shared as text
