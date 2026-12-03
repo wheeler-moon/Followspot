@@ -17,6 +17,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Cue list: the top bar says when your show was last saved
 - Cue list: Off clears the box, so a spot coming back on starts fresh
 - Cue list: changing a Bump to another action replaces its 0s with your default time
+- Cue list: changing a Fade Out or Bump Out to an action that stays on no longer leaves the intensity at Out
 - Cue Defaults: Pick Up, Bump Up and Up & Out use your default intensity instead of Full
 - Cue list: after Pick Up, Bump Up, Swap To or Slide To, the character box is ready to type in
 - Cue list: character names are bigger and bolder, so you can see who each spot is on at a glance

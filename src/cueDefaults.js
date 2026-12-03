@@ -13,6 +13,8 @@
 //     Off stays), so nothing from before Off comes back.
 //   - A time the last action filled in (Bump Up → 0) goes when the action changes, so the default time
 //     fills in again. A different time, typed by hand, stays.
+//   - An Out left by an action that ends the spot goes when the action changes, unless the new one ends at
+//     Out too (Fade In Place…) or is Up & Out, which keeps it.
 
 const INTENSITIES = ['Full', '90%', '80%', '75%', '70%', '60%', '50%', '40%', '30%', '25%', '20%', '10%', 'Glow', 'Out'];
 const TIMES = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Custom'];
@@ -42,19 +44,30 @@ const changes = (sc, values) => Object.fromEntries(Object.entries(values).filter
 
 function fieldsForPick(a, sc, { defaults, fromOff, frames = [], prev = null }) {
   const out = {};
+  let keepOut = false;
   if (!a || a.name === 'Tracked') return out;
   if (a.name === 'Off') return sc.action === 'Off' ? out : changes(sc, CLEARED_BY_OFF);
   if (sc.action === 'Off') {
     Object.assign(out, changes(sc, CLEARED));
     sc = { ...sc, ...CLEARED };
-  } else if (prev && prev.name !== a.name && !blank(prev.timeDefault) && String(sc.fade_time) === String(prev.timeDefault)) {
-    out.fade_time = '';
-    sc = { ...sc, fade_time: '' };
+  } else if (prev && prev.name !== a.name) {
+    if (!blank(prev.timeDefault) && String(sc.fade_time) === String(prev.timeDefault)) {
+      out.fade_time = '';
+      sc = { ...sc, fade_time: '' };
+    }
+    if (ENDS_OFF.includes(prev.name) && sc.intensity === 'Out') {
+      if (a.name === 'Up & Out') keepOut = true;
+      else {
+        out.intensity = '';
+        sc = { ...sc, intensity: '' };
+      }
+    }
   }
   const d = defaults || cueDefaults(null);
   if (a.timeDefault !== null && a.timeDefault !== undefined) out.fade_time = a.timeDefault;
   else if (!sc.fade_time && d.fade_time) out.fade_time = d.fade_time;
-  if (a.intensityDefault === 'Full') out.intensity = d.intensity || 'Full';
+  if (keepOut) { /* stays Out */ }
+  else if (a.intensityDefault === 'Full') out.intensity = d.intensity || 'Full';
   else if (a.intensityDefault) out.intensity = a.intensityDefault;
   else if (fromOff && !sc.intensity && d.intensity) out.intensity = d.intensity;
   if (fromOff && !sc.frame_size && d.frame_size) out.frame_size = d.frame_size;
