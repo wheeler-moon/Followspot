@@ -130,7 +130,11 @@ export default function NewShowScreen({ navigate }) {
     if (!form.title.trim()) { setError('Show title is required.'); return; }
     setSaving(true);
     const result = ipcRenderer.sendSync('db-create-show', { form, spots });
-    if (result.success) { navigate('home'); }
+    if (result.success) {
+      // Straight to the new show's dashboard
+      const show = ipcRenderer.sendSync('db-get-show', result.showId);
+      if (show) navigate('show', show); else navigate('home');
+    }
     else { setError('Error saving. Please try again.'); setSaving(false); }
   };
 

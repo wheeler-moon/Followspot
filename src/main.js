@@ -1030,9 +1030,10 @@ ipcMain.on('get-app-icon', (event) => {
             });
           }
         }
+        return Number(showId);
       });
-      create();
-      event.returnValue = { success: true };
+      const showId = create();
+      event.returnValue = { success: true, showId };
     } catch(e) {
       console.error(e);
       console.error('PDF generation error:', e);
