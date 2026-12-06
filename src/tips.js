@@ -4,18 +4,12 @@
 
 export const TIPS = {
   home: [
-    { id: 'home-new', target: 'new-show', title: 'Start a new show',
-      body: 'Name the show, add your spots and load their colors. You can change it all later.' },
     { id: 'home-import', target: 'import-show', title: 'Open a shared show',
       body: 'Open a .spotplot file from your team, or bring in a FileMaker show.' },
   ],
   newShow: [
     { id: 'new-spot', target: 'spot-setup', title: 'Load each spot\'s colors',
       body: 'Type a gel number or name in each frame. × removes a frame the spot doesn\'t have.' },
-    { id: 'new-copy', target: 'copy-colors', title: 'Same colors on every spot?',
-      body: 'Copy all the frames from another spot.' },
-    { id: 'new-save', target: 'save-show', title: 'Save when you\'re ready',
-      body: 'Only the title is required.' },
   ],
   dashboard: [
     { id: 'dash-nav', target: 'show-nav', title: 'Everything for this show',
@@ -59,8 +53,6 @@ export const TIPS = {
       body: 'Pick a section. Show Info has a Save button; the rest save as you go.' },
     { id: 'settings-frames', target: 'spot-frames', title: 'Color frames',
       body: 'Type a gel number or name. Hover a frame and click + for two gels in one frame.' },
-    { id: 'settings-copy', target: 'spot-copy', title: 'Same colors as another spot?',
-      body: 'Fills in every frame, the permanent color and fixture from another spot.' },
     { id: 'settings-perm', target: 'spot-permanent', title: 'Permanent color',
       body: 'A gel that never leaves the fixture. Leave it empty for none. It prints as PERM.' },
     { id: 'settings-swap', target: 'swap-spots', title: 'Swap spots',
