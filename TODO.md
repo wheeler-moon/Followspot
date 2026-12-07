@@ -53,7 +53,7 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 - [ ] **Make the app's code private** (do it alongside a release). Two repos: `Followspot` goes private (source code); a new public `spotplot-releases` holds only the DMG and zip for each release, with no code. Steps:
   1. ~~Create `spotplot-releases` (public)~~ done Dec 7.
   2. ~~Point auto-update and the website's Download button at it~~ done Dec 7 (website change is on `main`, live Dec 14).
-  3. Publish that version's release in **both** repos, so installed copies (which still check `Followspot`) update to the version that checks the new repo.
+  3. ~~Publish that version's release in **both** repos~~ done Dec 7 with 0.6.0 (both repos checked: 0.5.x copies are offered 0.6.0), so installed copies (which still check `Followspot`) update to the version that checks the new repo.
   4. Once most users are on it, make `Followspot` private (`CLAUDE.md` release steps already say `spotplot-releases`).
 
   Beta testers on very old versions may need one manual download. Making it private doesn't erase what was public before; no secrets were ever in it
