@@ -1,6 +1,6 @@
 // The colors of act header rows on this show's prints (Print → Page Setup → Act Headers).
-// Stored on the show as JSON in shows.print_colors: { actBar, actText } as #rrggbb. Null = the usual grey and black.
-const DEFAULT_PRINT_COLORS = { actBar: '#b0b0b0', actText: '#000000' };
+// Stored on the show as JSON in shows.print_colors: { actBar, actText } as #rrggbb. Null = the usual light grey and black.
+const DEFAULT_PRINT_COLORS = { actBar: '#ebebeb', actText: '#000000' };
 const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 
 function printColors(json) {

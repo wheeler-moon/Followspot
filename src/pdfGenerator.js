@@ -164,10 +164,11 @@ function emptyActBreaks(scenes, printedCues, { edges = true } = {}) {
     return before;
   };
 }
-// Act breaks print as a bigger, centered title on a bar (grey and black, or the show's own colors from Page Setup) with a heavy black line above and below; scenes print as black bars
+// Act breaks print as a bigger, centered title on a light grey bar (or the show's own colors from Page Setup) with a thin black
+// box all the way round, drawn inside the cell so the page margin never cuts it; scenes print as black bars
 const actBreakCSS = (show) => {
   const { actBar, actText } = printColors(show && show.print_colors);
-  return `background:${actBar};color:${actText};border-top:3px solid #000;border-bottom:3px solid #000;font-size:13pt;font-weight:800;letter-spacing:0.14em;text-align:center;padding:7px 10px;`;
+  return `background:${actBar};color:${actText};border:none;box-shadow:inset 0 0 0 1.5px #000;font-size:12pt;font-weight:800;letter-spacing:0.14em;text-align:center;padding:6px 10px;`;
 };
 const sceneRowHTML = (show, scene, colspan) => `
           <tr class="scene-row">
@@ -840,7 +841,6 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
         cells[0].push(`
           <td rowspan="3" class="spot-cell off-cell">
             <div class="off-inner">
-              ${actionIconSVG('Off', 18)}
               <span class="off-label">Off</span>
             </div>
             ${offNote ? `<div class="off-note"><span style="${lineHighlightCSS(sc.notes_highlight)}">${offNote}</span></div>` : ''}
@@ -861,14 +861,14 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
                 <span class="char-name" style="margin-left:4px;${nameFit(quiet ? '—' : displayAction(sc.action, actionNames), charText, sc.intensity, quiet)}">${charText || '—'}</span>
                 <div class="intensity-badge" style="margin-left:auto;">${sc.intensity ? `<span style="font-size:11pt;font-weight:400;color:#666;margin-right:1.5pt;">@</span>${sc.intensity}` : ''}</div>
               </div>`;
-      // Iris / color / time in one labeled strip; fields hidden on print are left out entirely
+      // Iris / color / time in one strip (no labels: the values speak for themselves); fields hidden on print are left out entirely
       const colorText = sc.no_color ? 'NC' : activeFrames;
       // A change is highlighted yellow; the same color as before prints grey
       const colorHL = colorChangedBySpot[spot.id].has(cue.id) ? `background:${COLOR_CHANGE_BG};` : `color:${QUIET_GREY};`;
       const items = [
-        printFields.iris.print && sc.frame_size ? `<span class="detail-badge iris"${irisChangedBySpot[spot.id].has(cue.id) ? '' : ` style="color:${QUIET_GREY}"`}><span class="lbl">Iris</span>${escapeText(irisText(sc.frame_size))}</span>` : '',
-        printFields.color.print && colorText ? `<span class="detail-badge color" style="${colorHL}"><span class="lbl">Color</span>${colorText}</span>` : '',
-        printFields.time.print && sc.fade_time ? `<span class="detail-badge time"><span class="lbl">Time</span>${sc.fade_time}s</span>` : '',
+        printFields.iris.print && sc.frame_size ? `<span class="detail-badge iris"${irisChangedBySpot[spot.id].has(cue.id) ? '' : ` style="color:${QUIET_GREY}"`}>${escapeText(irisText(sc.frame_size))}</span>` : '',
+        printFields.color.print && colorText ? `<span class="detail-badge color" style="${colorHL}">${colorText}</span>` : '',
+        printFields.time.print && sc.fade_time ? `<span class="detail-badge time">${sc.fade_time}s</span>` : '',
       ].filter(Boolean);
       // Each value stays on one line, so a long strip (Head & Shoulders + color + time) shrinks to fit the column
       const detailsHTML = items.length ? `<div class="cue-details"${detailsZoom(items)}>${items.join('')}</div>` : '';
@@ -1058,8 +1058,9 @@ ${IRIS_KEY_CSS}
   .spot-cell.sec-d { padding-top: 0; padding-bottom: 0; }
   .spot-cell.sec-s { padding-top: 0; }
 
+  /* An Off spot: a darker cell and a big OFF, easy to spot on paper */
   .off-cell {
-    background: #f0f0f0;
+    background: #e4e4e4;
     vertical-align: middle;
     text-align: center;
   }
@@ -1069,13 +1070,14 @@ ${IRIS_KEY_CSS}
     align-items: center;
     justify-content: center;
     gap: 6px;
-    opacity: 0.4;
   }
 
   .off-label {
-    font-size: 13pt;
-    font-weight: 700;
-    color: #666;
+    font-size: 20pt;
+    font-weight: 900;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
 
   .off-note { margin-top: 4px; font-size: 10.5pt; font-weight: 600; color: #1a1a1a; text-align: center; }
@@ -1236,7 +1238,8 @@ ${IRIS_KEY_CSS}
     margin-bottom: 2px;
   }
 
-  .spot-number { font-size: 11pt; font-weight: 800; }
+  /* SPOT 1 underlined, close under the letters, so the number stands out next to the operator */
+  .spot-number { font-size: 13pt; font-weight: 900; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 1.5px; }
   .spot-operator { font-size: 10pt; font-weight: 600; color: #444; }
   .spot-meta { font-size: 7pt; color: #888; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Every spot's color load sits on the same line, even when a spot has no location or fixture */
