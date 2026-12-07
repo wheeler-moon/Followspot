@@ -1533,7 +1533,7 @@ function buildSpotNotesHTML({ show, spots, cues, scenes, spotCues, characters, l
     </div>
     </div>
     <div class="header-right">
-      <div class="print-label">${label} — Spot Notes</div>
+      <div class="print-label">${label ? escapeText(label) + ' — ' : ''}Spot Notes</div>
       <div class="print-date">${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
     </div>
   </div>
@@ -1625,7 +1625,7 @@ function buildCharactersHTML({ show, characters, label, showCostumeNotes, paper 
   .print-label { font-size: 14pt; font-weight: 800; color: #1a1a1a; }
   .print-sub { font-size: 8.5pt; color: #888; margin-top: 2px; }
 
-  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(${best.cols}, 1fr); grid-template-rows: repeat(${best.rows}, 1fr); gap: ${GAP}px; }
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(${best.cols}, 1fr); grid-template-rows: repeat(${best.rows}, 1fr); gap: ${GAP}px; padding: 1px 2px 2px 1px; }
   .card { min-height: 0; display: flex; flex-direction: column; border: 1.5px solid #ddd; border-radius: ${Math.round(10 * k)}px; overflow: hidden; background: #fff; }
   .photo { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; background: #f0f0f0; }
   .placeholder { display: flex; align-items: center; justify-content: center; font-size: ${(28 * k).toFixed(1)}pt; font-weight: 800; color: #c8c8c8; }
