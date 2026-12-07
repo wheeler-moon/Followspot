@@ -1,58 +1,38 @@
 # SpotPlot Changelog
 
-Every change a user would notice, written in plain words, added **when the change is made** (under Unreleased). At release time, Unreleased becomes the release notes and gets a version number. Older releases: https://github.com/wheeler-moon/Followspot/releases
+Every change a user would notice, written in plain words, added **when the change is made** (under Unreleased). At release time, Unreleased becomes the release notes and gets a version number. Older releases: https://github.com/wheeler-moon/spotplot-releases/releases
 
 Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Website and license-server changes are noted under Other when they affect users.
 
 ## Unreleased
 
-- PDFs and print previews are faster, and nothing extra appears in the Dock while they're made
-- SpotPlot is a much smaller download
-- SpotPlot's engine is up to date, with the latest security fixes. SpotPlot now needs macOS 13 or later
-- Print: the preview is on the left and the options are on the right
-- Page Setup: choose each show's **Act Headers** colors (row and text), or restore the usual grey and black
-- Show Settings → Console Connection has a note about what's coming
-- A notice when a payment fails, with a button to update your card
-- Saving a new show opens its dashboard
-- Scenes: double-click a scene to edit it, and selecting text while editing no longer drags the scene
-- Face sheets: every card is the same height; a long costume note gets smaller type instead of a taller card
-- Face sheets: the right edge of each card's border is no longer cut off
-- Spot Notes sheet: with no show label, the title is just "Spot Notes"
-- Caller sheet: an iris size like "Head & Shoulders" always stays on one line; a long iris / color / time strip shrinks slightly to fit
-- Caller sheet: character names stay on one line (a long name gets slightly smaller type; only a very long one wraps)
-- Caller sheet: cleaner boxes without the Iris, Color and Time words, a big OFF for spots that are off, and a slimmer header (SPOT 1, 2, 3 underlined, location and fixture beside the name) so more cues fit on the first page
-- Act headers print light grey with a thin black box around them (you can still change the color in Page Setup)
-- Fewer first-run tips: the obvious ones (new show, saving, copying colors) are gone
+## 0.6.0 (2026-12-07)
+
+Printing
+- **Caller sheet:** cleaner boxes without the Iris, Color and Time words, a big OFF for spots that are off, and a slimmer header, so more cues fit on the first page
+- **Color Load:** a column per spot, with the permanent frame on top and Frames 1–6 below. A frame with two gels shows both
+- **Act headers** print as a centered title, light grey in a thin box. Change their colors in Page Setup
+- An iris size that's the same as before prints grey, like color
+- Tidier spot sheet headers, centered scene titles, and face sheet cards all the same height
+- Iris sizes, character names, colors and LQs stay on one line
+- Print: the preview is on the left and the options on the right. PDFs are faster
+
+Cue list
+- **⌘N** adds a cue after the selected one
+- The top bar says when your show was last saved
+- Character names are bigger and bolder
+- Off clears the box, so a spot coming back on starts fresh
+- After Pick Up, Bump Up, Swap To or Slide To, the character box is ready to type in
+- Changing an action keeps sensible times and intensities
 - A new show's first cue starts with every spot Off
-- Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut
-- iPad: larger text sizes fit the screen with When and Notes still in the row, and pinching keeps your place
-- iPad: the show's title fits in portrait
-- iPad: a new iris size stands out, and an unchanged one is grey, like the sheets
-- iPad: Cue List / Paperwork no longer flashes when a show opens
-- iPad: a welcome the first time you open it, with help finding your show's code
-- iPad: the SpotPlot logo on the Shows screen
-- iPad: try an Example Show, no Mac needed
-- iPad: help, support and the privacy policy in the ⋯ menu
-- iPad: says when Local Network is off, with a button to Settings
-- iPad: shows, flags and notes are safer through updates
-- iPad: on the caller view, big text drops the labels so each cue's details stay on one line
-- iPad: on the spot view, Missed, Clarify and Idea flags sit at the right
-- iPad: paperwork refreshes when an update arrives while it's open, and an update never arrives without its paperwork
-- Cue list: the top bar says when your show was last saved
-- Cue list: Off clears the box, so a spot coming back on starts fresh
-- Cue list: changing a Bump to another action replaces its 0s with your default time
-- Cue list: changing a Fade Out or Bump Out to an action that stays on no longer leaves the intensity at Out
-- Cue Defaults: Pick Up, Bump Up and Up & Out use your default intensity instead of Full
-- Cue list: after Pick Up, Bump Up, Swap To or Slide To, the character box is ready to type in
-- Cue list: character names are bigger and bolder, so you can see who each spot is on at a glance
-- Cue list: an act break with no cues no longer shows
-- Prints: an iris size that's the same as before prints grey, like color. Act breaks print as a bigger, centered title on a grey bar
-- Prints: the spot sheet header is tidier: the spot, iris pictures and colors share one line under the logo
-- Prints: scene titles are centered, and so is IGNORE on spot sheets
-- **Color Load:** a column per spot, with the permanent frame on top (only when a spot has one) and Frames 1–6 below. A frame with two gels shows each gel, number and name, joined by a "+"
-- Caller sheet: each spot's colors stay on one line, and the permanent frame prints dark so it stands out. Long LQs like "In *15" fit in the LQ column
-- Caller sheet cover page: the label, date and "Caller Sheet" stack with the show title and logo, and the team list sits under them, so nothing overlaps
-- Scene List: an act's own cues line up in the Cues, LQ, T· and Pages columns. The Action Key no longer says "Custom" under custom actions
+
+Elsewhere
+- A much smaller download. SpotPlot now needs macOS 13 or later
+- Saving a new show opens it
+- Scenes: double-click a scene to edit it
+- A notice if a payment fails, with a button to update your card
+- Fewer first-run tips
+
 ## 0.5.1 (2026-11-10)
 
 Cue list
@@ -124,6 +104,19 @@ Other
 
 Saved for the iPad app's first release (kept out of the Mac's What's New).
 
+- Larger text sizes fit the screen with When and Notes still in the row, and pinching keeps your place
+- The show's title fits in portrait
+- A new iris size stands out, and an unchanged one is grey, like the sheets
+- Cue List / Paperwork no longer flashes when a show opens
+- A welcome the first time you open it, with help finding your show's code
+- The SpotPlot logo on the Shows screen
+- Try an Example Show, no Mac needed
+- Help, support and the privacy policy in the ⋯ menu
+- Says when Local Network is off, with a button to Settings
+- Shows, flags and notes are safer through updates
+- On the caller view, big text drops the labels so each cue's details stay on one line
+- On the spot view, Missed, Clarify and Idea flags sit at the right
+- Paperwork refreshes when an update arrives while it's open, and an update never arrives without its paperwork
 - A show that's no longer paired has an **Enter Code** button to reconnect it, keeping your role, notes and flags
 - Custom actions with no icon show nothing in the icon's place, instead of a gray dot
 - Name this iPad (when adding a show, or the iPad button on the Shows list) so the Mac's list of iPads says who's who
