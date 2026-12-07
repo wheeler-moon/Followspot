@@ -29,7 +29,7 @@ The one to-do list for every SpotPlot project (see `docs/README.md` for the fami
 | **Dec 29** | Stripe to live mode; buy one real license to prove it |
 | 🚀 **Jan 1** | Publish Mac 1.0.0, release the approved iPad app, turn on the Buy buttons |
 
-- [ ] **No visible AI traces at launch** (by Dec 20). Nothing public may show the project was built with AI: app repo private (above); website repo private or replaced by a fresh one with no history and no `CLAUDE.md` (the public one has it plus co-author lines on its commits); new `spotplot-releases` repo starts clean; check the shipped app's code is minified with no comments or notes; website wording reads like a person wrote it
+- [ ] **No visible AI traces at launch** (by Dec 20). Nothing public may show the project was built with AI: app repo private (above); website repo private or replaced by a fresh one with no history and no `CLAUDE.md` (the public one has it plus co-author lines on its commits). Wheeler to decide: GitHub Pages needs a public repo on the free plan, so private means GitHub Pro (~$4/mo, nothing else changes) or moving hosting to Cloudflare Pages / Netlify (free, DNS change); new `spotplot-releases` repo starts clean; check the shipped app's code is minified with no comments or notes; website wording reads like a person wrote it
 
 Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `CHANGELOG.md` → Unreleased.
 
