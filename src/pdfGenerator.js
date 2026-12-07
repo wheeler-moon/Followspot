@@ -760,6 +760,20 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
     }, 0);
     return est > spotColPx ? ` style="zoom:${Math.max(0.7, spotColPx / est).toFixed(3)}"` : '';
   };
+  // Character names stay on one line: a name too long for the row gets smaller type (down to 10pt,
+  // or 8pt on a tight sheet), and only a name too long even then wraps. Widths are rough estimates (px)
+  const nameFit = (actionText, charText, intensity, quiet) => {
+    const plain = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, 'x');
+    const base = compact ? 11 : 13, min = compact ? 8 : 10;
+    const fixed = (quiet ? 0 : (compact ? 28 : 36)) + plain(actionText).length * (compact ? 5.8 : 7.2) + 10
+      + (intensity ? (compact ? 12 : 16) + String(intensity).length * (compact ? 10.5 : 13) : 0);
+    const room = spotColPx - fixed;
+    const name = plain(charText || '—');
+    const width = (pt) => name.length * pt * 1.333 * 0.56;
+    if (width(base) <= room) return 'white-space:nowrap;';
+    const pt = base * room / width(base);
+    return pt >= min ? `white-space:nowrap;font-size:${pt.toFixed(1)}pt;` : `font-size:${min}pt;`;
+  };
   const irisShort = {};
   for (const size of irisSizeList(show && show.iris_sizes)) irisShort[size.value] = size.label || size.value;
   const irisText = (value) => compact ? (irisShort[value] || value) : value;
@@ -844,7 +858,7 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
       const actionHTML = `<div class="action-inner caller-action" style="margin-bottom:0;">
                 ${quiet ? '' : getActionIconHTML(sc.action, 30, customActions)}
                 <span class="action-name">${quiet ? '—' : (displayAction(sc.action, actionNames) || '—')}</span>
-                <span class="char-name" style="margin-left:4px;">${charText || '—'}</span>
+                <span class="char-name" style="margin-left:4px;${nameFit(quiet ? '—' : displayAction(sc.action, actionNames), charText, sc.intensity, quiet)}">${charText || '—'}</span>
                 <div class="intensity-badge" style="margin-left:auto;">${sc.intensity ? `<span style="font-size:11pt;font-weight:400;color:#666;margin-right:1.5pt;">@</span>${sc.intensity}` : ''}</div>
               </div>`;
       // Iris / color / time in one labeled strip; fields hidden on print are left out entirely
