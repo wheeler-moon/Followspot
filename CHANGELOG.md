@@ -18,6 +18,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Face sheets: every card is the same height; a long costume note gets smaller type instead of a taller card
 - Face sheets: the right edge of each card's border is no longer cut off
 - Spot Notes sheet: with no show label, the title is just "Spot Notes"
+- Caller sheet: an iris size like "Head & Shoulders" always stays on one line; a long iris / color / time strip shrinks slightly to fit
 - Fewer first-run tips: the obvious ones (new show, saving, copying colors) are gone
 - A new show's first cue starts with every spot Off
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut

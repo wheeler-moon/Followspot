@@ -749,6 +749,17 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
   const longestLQ = Math.max(1, ...cues.map(c => String(c.lq_number || '').length));
   const lqW = Math.max(48, Math.min(84, Math.ceil(longestLQ * 10.5 + 10)));
   const compact = (pageWidthIn - 0.7 - 0.5) / Math.max(1, spots.length) < 2.8;
+  // Rough width of the iris / color / time strip (px): padding and divider, gray label, bold value.
+  // If it's wider than the spot's column, the strip is scaled down to fit instead of being cut off
+  const spotColPx = ((pageWidthIn - 0.7) * 96 - (lqW + 11)) / Math.max(1, spots.length) - 18;
+  const detailsZoom = (items) => {
+    const est = 2 + items.reduce((w, html) => {
+      const lbl = (html.match(/<span class="lbl">([^<]*)<\/span>/) || [])[1] || '';
+      const val = html.replace(/<span class="lbl">[^<]*<\/span>/, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, 'x');
+      return w + 22 + lbl.length * 6.5 + val.length * 7.4;
+    }, 0);
+    return est > spotColPx ? ` style="zoom:${Math.max(0.7, spotColPx / est).toFixed(3)}"` : '';
+  };
   const irisShort = {};
   for (const size of irisSizeList(show && show.iris_sizes)) irisShort[size.value] = size.label || size.value;
   const irisText = (value) => compact ? (irisShort[value] || value) : value;
@@ -845,7 +856,8 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
         printFields.color.print && colorText ? `<span class="detail-badge color" style="${colorHL}"><span class="lbl">Color</span>${colorText}</span>` : '',
         printFields.time.print && sc.fade_time ? `<span class="detail-badge time"><span class="lbl">Time</span>${sc.fade_time}s</span>` : '',
       ].filter(Boolean);
-      const detailsHTML = items.length ? `<div class="cue-details">${items.join('')}</div>` : '';
+      // Each value stays on one line, so a long strip (Head & Shoulders + color + time) shrinks to fit the column
+      const detailsHTML = items.length ? `<div class="cue-details"${detailsZoom(items)}>${items.join('')}</div>` : '';
       // When and Notes share one box, one labeled row each
       const when = whenText(sc, cue), note = safeRich(sc.notes);
       const showWhen = printFields.when.print && (quiet ? !!when : rowHasSay);
@@ -1133,12 +1145,14 @@ ${IRIS_KEY_CSS}
     border: 1px solid #bdbdbd;
     border-radius: 6px;
     overflow: hidden;
+    max-width: 100%;
   }
 
   .detail-badge {
     display: flex;
     align-items: baseline;
     gap: 5px;
+    white-space: nowrap;   /* "Head & Shoulders" stays on one line */
     padding: 1px 8px;
     font-size: 10.5pt;
     font-weight: 800;
