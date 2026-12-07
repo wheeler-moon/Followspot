@@ -187,7 +187,9 @@ export default function ScenesScreen({ show, navigate }) {
                     <div style={{ background: '#2A2A2A', borderRadius: '10px', overflow: 'hidden' }}>
                     {col.map(({ scene, index }, rowIndex) => (
                       <div key={scene.id}
-                        draggable
+                        draggable={editingId !== scene.id}
+                        onDoubleClick={e => { if (editingId !== scene.id && !e.target.closest('label, button')) startEdit(scene); }}
+                        title={editingId === scene.id ? undefined : 'Double-click to edit'}
                         onDragStart={e => handleDragStart(e, index)}
                         onDragOver={e => handleDragOver(e, index)}
                         onDrop={e => handleDrop(e, index)}
@@ -197,7 +199,7 @@ export default function ScenesScreen({ show, navigate }) {
                           borderTop: rowIndex > 0 ? '1px solid rgba(255,255,255,0.07)' : 'none',
                           ...dropLineStyle(dragOverId, index, dragItem.current),
                           padding: '10px 12px 10px 10px',
-                          cursor: 'grab', transition: 'background 0.1s',
+                          cursor: editingId === scene.id ? 'default' : 'grab', transition: 'background 0.1s',
                           minWidth: 0,
                         }}>
                         {editingId === scene.id ? (

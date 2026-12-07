@@ -14,6 +14,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Show Settings → Console Connection has a note about what's coming
 - A notice when a payment fails, with a button to update your card
 - Saving a new show opens its dashboard
+- Scenes: double-click a scene to edit it, and selecting text while editing no longer drags the scene
 - Fewer first-run tips: the obvious ones (new show, saving, copying colors) are gone
 - A new show's first cue starts with every spot Off
 - Cue list: **⌘N** adds a cue (after the selected one) and scrolls to it. New Show no longer has a shortcut
