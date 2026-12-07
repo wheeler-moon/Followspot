@@ -61,8 +61,8 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 - [x] B: Electron updated (44.11.6, Dec 2); every sheet compared, identical
 - [x] W+B: iPad cleanup bugs (text zoom, Dec 3)
-- [ ] B: Mac 1.0.0 release candidate built, signed, notarized, sent to beta testers
-- [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time)
+- [x] B: Mac release candidate built, signed, notarized, sent to beta testers (Dec 7, as **0.6.0** through auto-update and spotplot-releases; 1.0.0 is the launch build below)
+- [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time). B done Dec 7: builds 3 and 4 uploaded. W: add build 4 to the external group, wait for Apple's review, share the public link
 - [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Jan 8
 
 ## Dec 7 – Dec 20: triple-check
@@ -79,7 +79,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] B: Website repo private or replaced with a fresh one without history or `CLAUDE.md`
 - [ ] W: Promo video done (Dec 14)
 - [ ] W+B: spotplotapp.com: HTTPS enforced, `www` works, domain set to auto-renew
-- [ ] W: **Apple signing certificate**: your Developer ID certificate expires **Feb 1, 2027**. Make a new one in December so 1.0 and January's updates are signed with it. If the developer account moves to the LLC, **convert the existing account** (Apple support) rather than opening a new one: auto-update only works if the **Team ID stays the same** (299TQ9H5QB)
+- [x] W: **Apple signing certificate** (done Dec 7: new one ends Jan 6, 2028; the build picks it by fingerprint): your Developer ID certificate expires **Feb 1, 2027**. Make a new one in December so 1.0 and January's updates are signed with it. If the developer account moves to the LLC, **convert the existing account** (Apple support) rather than opening a new one: auto-update only works if the **Team ID stays the same** (299TQ9H5QB)
 
 ## Dec 11 – Dec 12: iPad to Apple
 
