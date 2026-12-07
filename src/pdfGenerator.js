@@ -1554,7 +1554,7 @@ function buildCharactersHTML({ show, characters, label, showCostumeNotes, paper 
     } catch(e) { return ''; }
   };
   const logo = imageData(show.logo_path);
-  const initials = name => String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const initials = name => (String(name || '').match(/[\p{L}\p{N}]+/gu) || ['?']).slice(0, 2).map(w => w[0].toUpperCase()).join('');
 
   // Always one page: choose the column count whose cells come out closest to a portrait card,
   // then size text to the cell. The content area is the paper minus margins (0.8in across, ~0.95in down).
@@ -1571,17 +1571,38 @@ function buildCharactersHTML({ show, characters, label, showCostumeNotes, paper 
     if (!best || score < best.score) best = { cols, rows, cellW, cellH, score };
   }
   const k = Math.max(0.55, Math.min(1, best.cellW / 170));
-  const noteLines = best.cellH > 300 ? 5 : best.cellH > 200 ? 3 : 2;
+  // Every card's bottom part is the same height: costume notes get two lines' worth of space, and a
+  // longer note gets smaller type to fit in it (no JavaScript in the print window, so it's measured here).
+  const notePt = Math.max(6, 8 * k), LINE = 1.35, PX = 96 / 72;
+  const noteBoxPx = 2 * notePt * PX * LINE;
+  const noteTextW = best.cellW - 2 * Math.round(9 * k) - 3;
+  const linesAt = (text, pt) => {
+    const perLine = Math.max(1, Math.floor(noteTextW / (pt * PX * 0.53)));
+    let lines = 1, used = 0;
+    for (const w of String(text).split(/\s+/).filter(Boolean)) {
+      const len = Math.min(w.length, perLine);
+      if (used && used + 1 + len > perLine) { lines++; used = len; } else used += (used ? 1 : 0) + len;
+    }
+    return lines;
+  };
+  const noteFit = (text) => {
+    let pt = notePt;
+    while (pt > 4.5 && linesAt(text, pt) * pt * PX * LINE > noteBoxPx + 0.5) pt -= 0.25;
+    return { pt, lines: Math.max(1, Math.floor((noteBoxPx + 0.5) / (pt * PX * LINE))) };
+  };
 
   const cardsHTML = characters.map(c => {
+    const fit = c.costume_notes ? noteFit(c.costume_notes) : null;
     const photo = imageData(c.photo_path);
     return `
       <div class="card">
         ${photo ? `<img class="photo" src="${photo}" />` : `<div class="photo placeholder">${escapeText(initials(c.name))}</div>`}
         <div class="card-body">
           <div class="char-name">${escapeText(c.name)}</div>
-          ${c.actor_name ? `<div class="actor-name">${escapeText(c.actor_name)}</div>` : ''}
-          ${showCostumeNotes && c.costume_notes ? `<div class="costume"><span class="costume-label">Costume</span>${escapeText(c.costume_notes)}</div>` : ''}
+          <div class="actor-name">${c.actor_name ? escapeText(c.actor_name) : '&nbsp;'}</div>
+          ${showCostumeNotes ? (c.costume_notes
+            ? `<div class="costume"><span class="costume-label">Costume</span><div class="costume-text" style="font-size:${fit.pt.toFixed(2)}pt;-webkit-line-clamp:${fit.lines}">${escapeText(c.costume_notes)}</div></div>`
+            : '<div class="costume empty-note"><span class="costume-label">&nbsp;</span><div class="costume-text"></div></div>') : ''}
         </div>
       </div>`;
   }).join('');
@@ -1611,7 +1632,9 @@ function buildCharactersHTML({ show, characters, label, showCostumeNotes, paper 
   .card-body { flex-shrink: 0; padding: ${Math.round(7 * k)}px ${Math.round(9 * k)}px ${Math.round(9 * k)}px; }
   .char-name { font-size: ${Math.max(7, 12 * k).toFixed(1)}pt; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .actor-name { font-size: ${Math.max(6.5, 9 * k).toFixed(1)}pt; color: #555; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .costume { font-size: ${Math.max(6, 8 * k).toFixed(1)}pt; color: #333; line-height: 1.35; margin-top: ${Math.round(5 * k)}px; padding-top: ${Math.round(5 * k)}px; border-top: 1px solid #eee; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: ${noteLines + 1}; overflow: hidden; }
+  .costume { margin-top: ${Math.round(5 * k)}px; padding-top: ${Math.round(5 * k)}px; border-top: 1px solid #eee; }
+  .costume.empty-note { border-top-color: transparent; }
+  .costume-text { height: ${noteBoxPx.toFixed(1)}px; font-size: ${notePt.toFixed(1)}pt; color: #333; line-height: ${LINE}; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
   .costume-label { display: block; font-size: ${Math.max(5.5, 6.5 * k).toFixed(1)}pt; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1px; }
   .empty { color: #999; font-size: 11pt; padding: 40px 0; text-align: center; }
 </style>
