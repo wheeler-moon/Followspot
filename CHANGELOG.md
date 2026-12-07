@@ -20,7 +20,7 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 - Spot Notes sheet: with no show label, the title is just "Spot Notes"
 - Caller sheet: an iris size like "Head & Shoulders" always stays on one line; a long iris / color / time strip shrinks slightly to fit
 - Caller sheet: character names stay on one line (a long name gets slightly smaller type; only a very long one wraps)
-- Caller sheet: cleaner boxes without the Iris, Color and Time words, a big OFF for spots that are off, and SPOT 1, 2, 3 underlined at the top
+- Caller sheet: cleaner boxes without the Iris, Color and Time words, a big OFF for spots that are off, and a slimmer header (SPOT 1, 2, 3 underlined, location and fixture beside the name) so more cues fit on the first page
 - Act headers print light grey with a thin black box around them (you can still change the color in Page Setup)
 - Fewer first-run tips: the obvious ones (new show, saving, copying colors) are gone
 - A new show's first cue starts with every spot Off

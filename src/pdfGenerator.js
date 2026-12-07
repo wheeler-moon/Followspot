@@ -802,8 +802,8 @@ function buildCallerSheetHTML({ cueFields, show, spots, colorSlotsBySpot, cues, 
         <div class="spot-header-top">
           <span class="spot-number">SPOT ${spot.spot_number}</span>
           <span class="spot-operator">${spot.operator_name || 'TBD'}</span>
+          ${spot.location || spot.fixture_type ? `<span class="spot-meta">${[spot.location, spot.fixture_type].filter(Boolean).map(t => `<span>${escapeText(t)}</span>`).join('')}</span>` : ''}
         </div>
-        <div class="spot-meta">${[spot.location, spot.fixture_type].filter(Boolean).join(' · ') || '&nbsp;'}</div>
         <div class="gel-frames">${gelHTML}</div>
       </div>
     `;
@@ -1216,9 +1216,9 @@ ${IRIS_KEY_CSS}
     display: grid;
     grid-template-columns: ${lqW}px repeat(${spots.length}, 1fr);
     column-gap: 0;
-    margin-top: 6px;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
+    margin-top: 4px;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
     border-bottom: 3px solid #1a1a1a;
   }
 
@@ -1231,17 +1231,19 @@ ${IRIS_KEY_CSS}
     padding: 5px 8px;
   }
 
+  /* SPOT 1 and the operator on the left; location and fixture stacked small on the right of the same line */
   .spot-header-top {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 6px;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
 
   /* SPOT 1 underlined, close under the letters, so the number stands out next to the operator */
   .spot-number { font-size: 13pt; font-weight: 900; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 1.5px; }
   .spot-operator { font-size: 10pt; font-weight: 600; color: #444; }
-  .spot-meta { font-size: 7pt; color: #888; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spot-meta { margin-left: auto; padding-left: 8px; display: flex; flex-direction: column; align-items: flex-end; font-size: 6.5pt; line-height: 1.15; color: #888; min-width: 0; }
+  .spot-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   /* Every spot's color load sits on the same line, even when a spot has no location or fixture */
   .spot-header-card { align-self: start; }
 
