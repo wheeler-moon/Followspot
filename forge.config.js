@@ -1,3 +1,6 @@
+// The Developer ID certificate, picked by its fingerprint: the old one (ends Feb 1, 2027) and its replacement
+// (made Dec 7, 2026, ends Jan 6, 2028) share one name, and signing by name would fail as "ambiguous".
+const SIGNING_IDENTITY = 'E4A9F02DD7A3F0D8A9A51369436A298B09A504BC';
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 
@@ -13,7 +16,7 @@ module.exports = {
       './native/filemaker-reader/build/fmp2spotplot',
     ],
     osxSign: {
-      identity: 'Developer ID Application: WHEELER DAVID MOON (299TQ9H5QB)',
+      identity: SIGNING_IDENTITY,
       'hardened-runtime': true,
       entitlements: 'entitlements.plist',
       'entitlements-inherit': 'entitlements.plist',
@@ -83,7 +86,7 @@ module.exports = {
       const appPath = options.outputPaths[0] + '/SpotPlot.app';
       const zipPath = options.outputPaths[0] + '/SpotPlot.zip';
       console.log('Signing:', appPath);
-      execSync(`codesign --deep --force --options runtime --entitlements entitlements.plist --sign "Developer ID Application: WHEELER DAVID MOON (299TQ9H5QB)" "${appPath}"`, { stdio: 'inherit' });
+      execSync(`codesign --deep --force --options runtime --entitlements entitlements.plist --sign ${SIGNING_IDENTITY} "${appPath}"`, { stdio: 'inherit' });
       console.log('Zipping for notarization...');
       execSync(`ditto -c -k --keepParent "${appPath}" "${zipPath}"`, { stdio: 'inherit' });
       // Uploading ~100 MB to Apple can hit a network blip; retry a few times before giving up
