@@ -104,6 +104,7 @@ Other
 
 Saved for the iPad app's first release (kept out of the Mac's What's New).
 
+- **Characters** (people button in the top bar): every character's photo, actor and costume note, like the character sheet
 - Larger text sizes fit the screen with When and Notes still in the row, and pinching keeps your place
 - The show's title fits in portrait
 - A new iris size stands out, and an unchanged one is grey, like the sheets
