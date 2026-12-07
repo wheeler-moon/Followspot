@@ -88,14 +88,14 @@ It must print `PASSED`. If you add a new table, a link between rows, or a new ki
 ## Build, signing and release
 
 - `forge.config.js` signs with the owner's Developer ID and notarizes with the keychain profile `AC_PASSWORD`. The `postPackage` hook re-signs, notarizes, staples and writes `make/zip/darwin/arm64/SpotPlot-darwin.zip`. The `postMake` hook rebuilds the DMG with `dmgbuild` (Python) and `dmgbuild_settings.py` to embed the EULA (`LICENSE.rtf`/`LICENSE.txt`).
-- Auto-update (`src/updates.js`) uses `update.electronjs.org` against the GitHub repo `wheeler-moon/Followspot` (public). It only runs when `app.isPackaged`. It checks 10s after opening and every 4 hours unless Settings → Updates switches automatic checks off (`userData/settings.json`), and reports its state to Settings over `updates-status`.
+- Auto-update (`src/updates.js`) uses `update.electronjs.org` against the public GitHub repo `wheeler-moon/spotplot-releases` (releases only, no code; the website's Download button points there too). It only runs when `app.isPackaged`. It checks 10s after opening and every 4 hours unless Settings → Updates switches automatic checks off (`userData/settings.json`), and reports its state to Settings over `updates-status`.
 - Build output (`out/`, `make/`, `.webpack/`, `*.zip`, `*.dmg`) is gitignored.
 
 **Release steps:**
 1. Bump the version in `package.json` (Settings → About reads it from there).
 2. Turn `CHANGELOG.md`'s Unreleased section into `## X.Y.Z (YYYY-MM-DD)` **before** building: the app reads that section for What's New (no internet, no GitHub link). Use the same text for the GitHub release.
 3. `npm run make`. Check the website manual matches.
-4. Create a GitHub Release tagged `vX.X.X` and upload the DMG plus `make/zip/darwin/arm64/SpotPlot-darwin.zip`. That's the one the postPackage hook writes, at the **project root** `make/`. `out/make/zip/darwin/arm64/SpotPlot-darwin.zip` is a stale leftover from an older hook, so don't upload it.
+4. Create a GitHub Release tagged `vX.X.X` in `wheeler-moon/spotplot-releases` and upload the DMG (named `SpotPlot.dmg`, which the website's Download button asks for) plus `make/zip/darwin/arm64/SpotPlot-darwin.zip`. That's the one the postPackage hook writes, at the **project root** `make/`. `out/make/zip/darwin/arm64/SpotPlot-darwin.zip` is a stale leftover from an older hook, so don't upload it.
 
 ## Secrets
 

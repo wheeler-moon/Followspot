@@ -51,10 +51,10 @@ Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `C
 - [ ] Gel catalog upkeep: refresh `src/gels.json` from the makers' sites now and then (and bump `GEL_CATALOG_VERSION` in `main.js`). Discontinued gels people still use can be added back on request
 - [ ] Windows version: planned; size of the Windows waitlist decides how much time it gets (website FAQ → license dashboard → Windows Waitlist)
 - [ ] **Make the app's code private** (do it alongside a release). Two repos: `Followspot` goes private (source code); a new public `spotplot-releases` holds only the DMG and zip for each release, with no code. Steps:
-  1. Create `spotplot-releases` (public).
-  2. Point auto-update at it (`update.electronjs.org/wheeler-moon/spotplot-releases/...` in `main.js`) and the website's Download button at its `releases/latest/download/SpotPlot.dmg`.
+  1. ~~Create `spotplot-releases` (public)~~ done Dec 7.
+  2. ~~Point auto-update and the website's Download button at it~~ done Dec 7 (website change is on `main`, live Dec 14).
   3. Publish that version's release in **both** repos, so installed copies (which still check `Followspot`) update to the version that checks the new repo.
-  4. Once most users are on it, make `Followspot` private and update the release steps in `CLAUDE.md`.
+  4. Once most users are on it, make `Followspot` private (`CLAUDE.md` release steps already say `spotplot-releases`).
 
   Beta testers on very old versions may need one manual download. Making it private doesn't erase what was public before; no secrets were ever in it
 
@@ -114,7 +114,7 @@ Plan: `docs/admin-dashboard-plan.md`.
 - [ ] Q1 2027: Production licenses (show, spots, close date). Q2 2027: Institution licenses (school or organization, seats)
 
 ## Business and pricing
-- [ ] **Behind-the-scenes guide (Word doc, kept private, not in any repo):** one place listing every service SpotPlot runs on and how they connect: Stripe, Render (license server + its settings), Postmark, the domain and DNS, GitHub repos, Apple Developer / App Store Connect / TestFlight, signing certificate (expires Feb 1, 2027), Mercury, the LLC (EIN, D-U-N-S), the admin page, where backups live, and what to do when (renewals, cert renewal, going live). Logins and keys themselves go in a password manager; the doc says where each one is, never the key itself
+- [ ] **Behind-the-scenes guide (Word doc, kept private, not in any repo):** one place listing every service SpotPlot runs on and how they connect: Stripe, Render (license server + its settings), Postmark, the domain and DNS, GitHub repos, Apple Developer / App Store Connect / TestFlight, signing certificate (new one ends Jan 6, 2028), Mercury, the LLC (EIN, D-U-N-S), the admin page, where backups live, and what to do when (renewals, cert renewal, going live). Logins and keys themselves go in a password manager; the doc says where each one is, never the key itself
 - [ ] Support email address that gets checked (e.g. support@spotplotapp.com), used on the website, in the app and on the App Store
 - [ ] Extend beta licenses to Jan 8, 2027 in the dashboard (Wheeler; nothing extra for testers), and decide whether the Student plan launches Jan 1
 - [ ] Stripe integration. Plans: Standard $17/month or $170/year; Student $8/month or $72/year (.edu). Launch with Standard and Student in January; Production tier Q1 after launch; Institution tier Q2

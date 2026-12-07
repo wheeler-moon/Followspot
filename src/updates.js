@@ -1,4 +1,4 @@
-// App updates (update.electronjs.org, from the GitHub releases of wheeler-moon/Followspot).
+// App updates (update.electronjs.org, from the GitHub releases of wheeler-moon/spotplot-releases).
 // Settings → Updates shows what's happening and lets people turn automatic checks off (kept per Mac in
 // userData/settings.json). While an update downloads, and once it's ready, a small notice shows in the
 // corner of every screen (src/components/UpdateNotice.jsx). SpotPlot → Check for Updates… always answers:
@@ -70,12 +70,12 @@ function initUpdates({ app, getWindow }) {
   if (!app.isPackaged) return { check };
 
   autoUpdater.setFeedURL({
-    url: `https://update.electronjs.org/wheeler-moon/Followspot/${process.platform}/${app.getVersion()}`,
+    url: `https://update.electronjs.org/wheeler-moon/spotplot-releases/${process.platform}/${app.getVersion()}`,
   });
   // Squirrel doesn't say which version it's downloading; the update server's answer does ({ name, notes, url })
   const fetchVersion = async () => {
     try {
-      const res = await net.fetch(`https://update.electronjs.org/wheeler-moon/Followspot/${process.platform}/${app.getVersion()}`);
+      const res = await net.fetch(`https://update.electronjs.org/wheeler-moon/spotplot-releases/${process.platform}/${app.getVersion()}`);
       if (res.status !== 200) return null;
       const name = String((await res.json()).name || '');
       return (name.match(/\d+\.\d+\.\d+/) || [null])[0];
