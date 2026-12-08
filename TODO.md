@@ -73,7 +73,7 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 - [ ] After 1.0: VoiceOver for the cue rows
 - [ ] **App Store listing prep** (ready by Dec 11, submit Dec 12 set to release manually on Jan 1). Text, answers and screenshots are ready in `spotplot-ipad/AppStore/listing.md` (Dec 8); Wheeler pastes them in. Still Wheeler's:
   - Developer account: D-U-N-S number and switch the Apple developer account to The Wheeler Moon Group LLC (if the company should be listed as the developer); App Store Connect agreements, tax and banking forms
-  - Paste the listing, upload the screenshots, choose build 5, submit with "Manually release this version"
+  - Paste the listing, upload the screenshots, choose build 6, submit with "Manually release this version"
   - TestFlight: external testing group for beta testers (needs Apple's beta review the first time)
 - [ ] After launch (Phase 2): follow the Eos console (Now / Next bar, live highlight), then grandMA
 - [ ] Phase 5: polish, TestFlight beta, App Store
