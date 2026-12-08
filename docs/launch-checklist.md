@@ -62,7 +62,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] B: Electron updated (44.11.6, Dec 2); every sheet compared, identical
 - [x] W+B: iPad cleanup bugs (text zoom, Dec 3)
 - [x] B: Mac release candidate built, signed, notarized, sent to beta testers (Dec 7, as **0.6.0** through auto-update and spotplot-releases; 1.0.0 is the launch build below)
-- [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time). B done: builds 3 and 4 (Dec 7), build 5 with the new Example Show (Dec 8). build 6 fixes a crash when swiping away the last flag (Dec 8). W: add build 6 to the external group, wait for Apple's review, share the public link
+- [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time). B done: builds 3 and 4 (Dec 7), build 5 with the new Example Show (Dec 8). Build 6 fixes a crash when swiping away the last flag (Dec 8). W: add build 6 to the external group, wait for Apple's review, share the public link
 - [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Jan 8
 
 ## Dec 7 – Dec 20: triple-check
