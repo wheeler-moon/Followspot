@@ -99,7 +99,8 @@ Plan: `docs/admin-dashboard-plan.md`.
 - [ ] Stripe: create and renew licenses automatically from webhooks (Standard and Student, monthly and yearly). Checkout must collect the buyer's **name** and the webhook saves it on the license (`name`), so the app knows it at sign-in
 - [ ] Student plan: .edu email verification
 - [ ] **License email** (before launch): the server sends each buyer their key, sign-in email and download link when Stripe says they've paid (an email service such as Postmark or Resend, from spotplotapp.com with SPF/DKIM so it isn't spam)
-- [ ] Confirm the Render plan doesn't sleep when idle and has a persistent disk; keep a copy of the license backups off Render
+- [ ] **Launch list** (built Dec 8; `spotplot-server/launch.js`, admin → Launch List): the teaser's Notify Me and the full site's "Email Me at Launch" add addresses; on Jan 1 the admin page sends one launch email (no offer) with an unsubscribe link. Before it can send, Wheeler: push the server; Postmark → add a **Broadcast** message stream with ID `broadcast`; Render → Environment: `MAILING_ADDRESS` (a PO box or virtual mailbox is better than a home address; ask the lawyer); check `TOKEN_SECRET` is there. Then Preview Email and Send Me a Test… once before Jan 1. After launch, remove the form from the full site (TODO comment in `index.html`)
+- [ ] Render plan and persistent disk confirmed (Dec 8). Use the admin page's **Download Backup** now and then to keep a copy off Render
 - [ ] Stripe → dashboard: webhooks set `expires_at` to each subscription's period end (and `payment_failed` for the 24-hour grace), link `stripe_customer_id`, and log to the license history (by: stripe). The dashboard's revenue and payments-failing cards fill in from these
 - [ ] Stripe → licenses: webhooks fill each license's `billing_interval`, `renews_at`, `ends_at` and `payment_failed` (the server already sends them to Settings → Account), and set `STRIPE_PORTAL_URL` on Render so Settings → Manage… opens the customer portal
 - [ ] **Before launch: lawyer review.** Have a lawyer go over the drafts Claude wrote on 2026-10-19: `privacy.html` and `terms.html` on the website, and the license agreement (`LICENSE.txt` / `LICENSE.rtf`). Make sure they match the final Stripe setup, refunds (Wheeler's choice: no refunds), student checks and the business details below
@@ -119,7 +120,7 @@ Plan: `docs/admin-dashboard-plan.md`.
 - [ ] Keep the 2-Mac limit unadvertised: the website and marketing never mention how many Macs a license covers (Wheeler, 2026-10-16). The app still enforces it; the "License in use on 2 Macs" screen is the only place it shows
 
 ## Marketing
-- [ ] **Launch marketing plan** (Dec 3, Wheeler's private doc): everything launches Fri Jan 1 (decided Dec 3), 10 am ET suggested. Waiting on Wheeler: testers' offer, quotes, press kit, email list on the teaser site
+- [ ] **Launch marketing plan** (Dec 3, Wheeler's private doc): everything launches Fri Jan 1 (decided Dec 3), 10 am ET suggested. Waiting on Wheeler: testers' offer, quotes, press kit
 - [ ] **The message, in everything public** (website, video, App Store, press release, social, emails): SpotPlot is friendly, inviting and easy to use. It feels familiar and is easy to find your way around, and it's a beautifully visual app. The function is thought through, and so is every design element, for the person using it.
   - Lines Wheeler loves: "Thoughtfully designed, down to the last detail." · "Familiar from the first click." Others to draw from: "Friendly. Inviting. Easy to use." · "Every feature thought through. Every detail considered."
   - Show it as well as say it: real screenshots and short clips of one easy action

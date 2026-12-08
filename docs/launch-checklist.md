@@ -92,7 +92,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 ## Dec 13 – Dec 14: legal and website
 
-- [ ] W+B: Lawyer's notes folded into Terms, Privacy Policy and the license agreement (`LICENSE.txt` / `.rtf`, which is shown when installing)
+- [ ] W+B: Lawyer's notes folded into Terms, Privacy Policy (now also covers the launch list) and the license agreement (`LICENSE.txt` / `.rtf`, which is shown when installing)
 - [ ] W+B: Mailing address added to both policies
 - [ ] W: Full website goes public: GitHub → Settings → Pages → Branch `teaser` → `main` (Buy buttons still "Coming soon")
 
@@ -110,6 +110,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] W: Your own licenses set to **No End Date** in the dashboard (done Nov 3; check again)
 - [ ] W+B: Launch announcement written (with the design message in TODO → Marketing): beta testers' email, social posts, forums and groups, press list
 - [ ] W: Everything for launch day written down (below) and ready to copy and paste
+- [ ] W: Launch list ready: server pushed, Postmark Broadcast stream `broadcast`, `MAILING_ADDRESS` on Render, then admin → Launch List → Send Me a Test… looks right
 
 ## 🚀 Jan 1: launch day
 
@@ -118,6 +119,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] W+B: Website: Buy buttons switched to the live Stripe checkout links; Download button works; push
 - [ ] W: Buy a license on the live site one more time (a real card, then refund or keep it)
 - [ ] W: Send the announcement
+- [ ] W: Admin → Launch List → **Send Launch Email** (once the Buy buttons work); then remove the launch form from the full site
 - [ ] W: Watch: the admin dashboard (new licenses), Stripe (payments), support email, App Store
 
 ## First two weeks after launch
