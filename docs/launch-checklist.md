@@ -110,7 +110,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] W: Your own licenses set to **No End Date** in the dashboard (done Nov 3; check again)
 - [ ] W+B: Launch announcement written (with the design message in TODO → Marketing): beta testers' email, social posts, forums and groups, press list
 - [ ] W: Everything for launch day written down (below) and ready to copy and paste
-- [ ] W: Launch list ready: server pushed, Postmark Broadcast stream `broadcast`, `MAILING_ADDRESS` on Render, then admin → Launch List → Send Me a Test… looks right
+- [ ] W: Launch list ready: server pushed, Postmark Broadcast stream (`broadcast-1`, done Dec 8), `LAUNCH_STREAM` and `MAILING_ADDRESS` on Render, then admin → Launch List → Send Me a Test… looks right
 
 ## 🚀 Jan 1: launch day
 
