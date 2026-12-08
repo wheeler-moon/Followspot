@@ -67,13 +67,13 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 ## Dec 7 – Dec 20: triple-check
 
-- [ ] W+B: Real shows end to end on the RC (copies of real shows, never the originals): build a show, every PDF, export → import, CSV export, FileMaker import
+- [ ] W+B: Real shows end to end on the RC (copies of real shows, never the originals): build a show, every PDF, export → import, CSV export, FileMaker import. B Dec 8: export → import round-trip and permanent-id tests pass on every show in a copy of the real database
 - [ ] W+B: iPad: pair, download, accept an update, flags, My notes, caller view, PDFs, open a `.spotplot` file
 - [ ] W+B: Fresh install on a Mac that has never had SpotPlot (download from the website, open, sign in, welcome)
 - [ ] W+B: Update from the current beta (0.4.x) to 1.0 through auto-update; What's New shows once
-- [ ] W+B: License cases: wrong key, wrong email, third Mac, signed out, offline, ended license, turned-off license
+- [ ] W+B: License cases: wrong key, wrong email, third Mac, signed out, offline, ended license, turned-off license. B done Dec 8: `node scripts/test-license-cases.js` runs all of these (and tampered or copied licenses, sign-out with no internet) against a private test server; all pass. W: one real look at each screen on the RC
 - [x] B: Shipped app's code is minified with no comments or notes (no visible AI traces). Dec 8: minified already; release builds now also strip notes left inside text (`webpack.stripNotes.js`), and package.json no longer says MIT. Takes effect from the next `npm run make`
-- [ ] W+B: Website paperwork examples (spot sheet, caller sheet, characters) and app screenshots remade from a demo show on the 1.0 release candidate
+- [x] W+B: Website paperwork examples (spot sheet, caller sheet, characters) and app screenshots remade from a demo show on the 1.0 release candidate. Dec 8: all sample sheets current; Characters remade with the stick-figure portraits
 - [ ] B: Website: manual and support match 1.0; screenshots current; no wording that reads as AI-written; Terms/Privacy final
 - [ ] W: Website wording pass sent (any form)
 - [ ] B: Website repo private or replaced with a fresh one without history or `CLAUDE.md`
