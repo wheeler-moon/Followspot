@@ -70,15 +70,10 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 - [ ] After launch (Phase 2): suggestions sent to the Mac (When/Notes editing), offline queue, desktop review list, approval switch
 - [ ] After launch (Phase 2): send cue flags (Missed / Clarify / Idea) to the Mac so the LD sees them in the cue list; today they stay on the iPad and can be shared as text
 - [ ] **Swap the Example Show** (made from The Lighthouse for now) for one Wheeler picks, with a logo, before submitting Dec 12: `spotplot-ipad/scripts/make-example-show.py`
-- [ ] Manual and website: SpotPlot for iPad needs iPadOS 26; during a run, turn off automatic app updates and use Do Not Disturb
 - [ ] After 1.0: VoiceOver for the cue rows
-- [ ] **App Store listing prep** (ready by Dec 11, submit Dec 12 set to release manually on Jan 1):
+- [ ] **App Store listing prep** (ready by Dec 11, submit Dec 12 set to release manually on Jan 1). Text, answers and screenshots are ready in `spotplot-ipad/AppStore/listing.md` (Dec 8); Wheeler pastes them in. Still Wheeler's:
   - Developer account: D-U-N-S number and switch the Apple developer account to The Wheeler Moon Group LLC (if the company should be listed as the developer); App Store Connect agreements, tax and banking forms
-  - App record in App Store Connect: name "SpotPlot for iPad", subtitle, category (Productivity or Business), price Free, age rating
-  - Description, keywords, promotional text, support URL (spotplotapp.com/support.html), marketing URL
-  - iPad screenshots (13-inch required) from a demo show, never a real one; optional preview video
-  - Privacy: Privacy Policy URL https://spotplotapp.com/privacy.html, App Privacy answer "Data Not Collected" (true today: shows stay on the iPad, sync is local only, and the iPad name the operator types goes only to their Mac; revisit if Phase 2 sends anything off the device)
-  - Export compliance (encryption) answer, review notes for Apple (how to try it without a Mac: open a sample .spotplot file) and a demo file they can use
+  - Paste the listing, upload the screenshots, choose build 5, submit with "Manually release this version"
   - TestFlight: external testing group for beta testers (needs Apple's beta review the first time)
 - [ ] After launch (Phase 2): follow the Eos console (Now / Next bar, live highlight), then grandMA
 - [ ] Phase 5: polish, TestFlight beta, App Store
@@ -88,7 +83,7 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 - [ ] Buy buttons: switch the "Coming soon" buttons to Stripe checkout links at launch (see the site's README)
 - [ ] Check the Support page's billing answers match how Stripe is set up
 - [ ] **Apple-style motion pass on the home page** (Wheeler's reference: apple.com MacBook Pro page): big statements whose words light up as you scroll, pictures that grow and settle into place, fewer words overall
-- [ ] **Home page pictures:** the six tall iPad cards are still placeholders (everything else uses the Example Show: turning iPad, three iPads, More to Explore, paperwork gallery, Mac screenshots). The iPad cards get close-ups of just the feature each card describes (some cut out, no background). Then the App Store badge at launch
+- [ ] App Store badge and link on the home page and Download area once the iPad app is live (comments mark the spots in `index.html`)
 - [ ] **Example shows for the paperwork (before the examples below):** build or clean up 2–3 *real* shows, not made-up ones. Public-domain musicals, operettas and operas are safe for marketing (e.g. The Pirates of Penzance, H.M.S. Pinafore, The Gondoliers, No, No, Nanette, Show Boat (1927), Carmen, La Bohème); plays don't use followspots; a show Wheeler actually lit only with the producer's OK (ask the lawyer). Avoid big licensed musicals on the public site. These also serve as the App Store screenshots' demo show and Apple's review file
 - [ ] **Paperwork examples before launch:** remake the sample prints on the site (`img/spot1-p1.jpg`, `caller-p1.jpg`, `characters-p1.jpg`) from a demo show on the final 1.0 build, so they show the current look (act break bars, grey iris, Page Setup), and the app screenshots (`home.jpg`, `cuelist.jpg`, `dashboard.jpg`) too. After the print headers pass
 - [ ] Add the promo video when it's finished
