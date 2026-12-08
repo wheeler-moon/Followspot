@@ -36,7 +36,10 @@ rules.push({
   }
 });
 
+const StripNotes = require('./webpack.stripNotes');
+
 module.exports = {
+  plugins: [new StripNotes()],
   module: {
     rules,
   },

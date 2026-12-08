@@ -2,7 +2,7 @@
   "name": "spotplot",
   "productName": "spotplot",
   "version": "0.6.0",
-  "description": "My Electron application description",
+  "description": "Followspot paperwork for lighting designers",
   "main": ".webpack/main",
   "private": true,
   "scripts": {
@@ -14,7 +14,7 @@
   },
   "keywords": [],
   "author": "wheelermoon",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.0",

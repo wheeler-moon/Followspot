@@ -62,7 +62,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] B: Electron updated (44.11.6, Dec 2); every sheet compared, identical
 - [x] W+B: iPad cleanup bugs (text zoom, Dec 3)
 - [x] B: Mac release candidate built, signed, notarized, sent to beta testers (Dec 7, as **0.6.0** through auto-update and spotplot-releases; 1.0.0 is the launch build below)
-- [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time). B done Dec 7: builds 3 and 4 uploaded. W: add build 4 to the external group, wait for Apple's review, share the public link
+- [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time). B done: builds 3 and 4 (Dec 7), build 5 with the new Example Show (Dec 8). W: add build 5 to the external group, wait for Apple's review, share the public link
 - [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Jan 8
 
 ## Dec 7 – Dec 20: triple-check
@@ -72,7 +72,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] W+B: Fresh install on a Mac that has never had SpotPlot (download from the website, open, sign in, welcome)
 - [ ] W+B: Update from the current beta (0.4.x) to 1.0 through auto-update; What's New shows once
 - [ ] W+B: License cases: wrong key, wrong email, third Mac, signed out, offline, ended license, turned-off license
-- [ ] B: Shipped app's code is minified with no comments or notes (no visible AI traces)
+- [x] B: Shipped app's code is minified with no comments or notes (no visible AI traces). Dec 8: minified already; release builds now also strip notes left inside text (`webpack.stripNotes.js`), and package.json no longer says MIT. Takes effect from the next `npm run make`
 - [ ] W+B: Website paperwork examples (spot sheet, caller sheet, characters) and app screenshots remade from a demo show on the 1.0 release candidate
 - [ ] B: Website: manual and support match 1.0; screenshots current; no wording that reads as AI-written; Terms/Privacy final
 - [ ] W: Website wording pass sent (any form)
@@ -83,7 +83,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 ## Dec 11 – Dec 12: iPad to Apple
 
-- [ ] W+B: App Store listing ready (Dec 11): name, subtitle, category, free, age rating, description, keywords, support and marketing URLs, 13-inch iPad screenshots from a demo show, privacy policy URL, "Data Not Collected", encryption answer, review notes and a demo `.spotplot` file for Apple
+- [ ] W+B: App Store listing ready (Dec 11): name, subtitle, category, free, age rating, description, keywords, support and marketing URLs, 13-inch iPad screenshots from a demo show, privacy policy URL, "Data Not Collected", encryption answer, review notes and a demo `.spotplot` file for Apple. B done Dec 8: all text, answers and 8 screenshots in `spotplot-ipad/AppStore/` (listing.md). W: paste into App Store Connect
 - [x] W+B: Support and Privacy Policy pages live on spotplotapp.com (Dec 3, on `teaser`: no pricing or licenses, hidden from search; the full site replaces them)
 - [x] W+B: Example Show in the iPad app swapped for the final one (Dec 7: the Palace Theatre Example Show, with stick-figure portraits; regenerate with `spotplot-ipad/scripts/make-example-show.py` if it changes)
 - [ ] W: App Store Connect: EU trader question (a trader's address, phone and email show on the listing; or leave the EU out on day one). Ask the lawyer
