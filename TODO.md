@@ -89,6 +89,7 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 - [ ] Add the promo video when it's finished
 - [ ] **Wording pass (Wheeler):** comb through every page (home, manual, support) and fix the wording. Send edits in any form (marked-up screenshots, pasted text, "change X to Y") and they get applied across all pages
 - [ ] Polish pass (more later)
+- [ ] **After launch: "SpotPlot in Use" section** (Wheeler, Dec 8): photos and real paperwork from real productions (booths, tech tables, operators with iPads, printed sheets). Get written OK from each production and designer before posting, and blur performer names if needed. Instagram tags (@SpotPlot_) can feed it
 
 ## License server (`spotplot-server`)
 
