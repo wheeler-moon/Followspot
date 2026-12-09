@@ -94,7 +94,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 - [ ] W+B: Lawyer's notes folded into Terms, Privacy Policy (now also covers the launch list) and the license agreement (`LICENSE.txt` / `.rtf`, which is shown when installing)
 - [ ] W+B: Mailing address added to both policies
-- [ ] W: Full website goes public: GitHub → Settings → Pages → Branch `teaser` → `main` (Buy buttons still "Coming soon")
+- [ ] W: Full website goes public: GitHub → Settings → Pages → Branch `teaser` → `main` (Standard and Student buttons say "Email Me January 1" and go to the launch email box)
 
 ## 🛑 Dec 21: code freeze
 
@@ -116,7 +116,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 - [ ] W: Publish the Mac 1.0.0 GitHub release (the draft)
 - [ ] W: Release the iPad app in App Store Connect
-- [ ] W+B: Website: Buy buttons switched to the live Stripe checkout links; Download button works; push
+- [ ] W+B: Website: "Email Me January 1" buttons switched to Buy (the live Stripe checkout links); Download button works; push
 - [ ] W: Buy a license on the live site one more time (a real card, then refund or keep it)
 - [ ] W: Send the announcement
 - [ ] W: Admin → Launch List → **Send Launch Email** (once the Buy buttons work); then remove the launch form from the full site
