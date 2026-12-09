@@ -72,10 +72,7 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 - [ ] After launch (Phase 2): send cue flags (Missed / Clarify / Idea) to the Mac so the LD sees them in the cue list; today they stay on the iPad and can be shared as text
 - [ ] **Swap the Example Show** (made from The Lighthouse for now) for one Wheeler picks, with a logo, before submitting Dec 12: `spotplot-ipad/scripts/make-example-show.py`
 - [ ] After 1.0: VoiceOver for the cue rows
-- [ ] **App Store listing prep** (ready by Dec 11, submit Dec 12 set to release manually on Jan 1). Text, answers and screenshots are ready in `spotplot-ipad/AppStore/listing.md` (Dec 8); Wheeler pastes them in. Still Wheeler's:
-  - Developer account: D-U-N-S number and switch the Apple developer account to The Wheeler Moon Group LLC (if the company should be listed as the developer); App Store Connect agreements, tax and banking forms
-  - Paste the listing, upload the screenshots, choose build 6, submit with "Manually release this version"
-  - TestFlight: external testing group for beta testers (needs Apple's beta review the first time)
+- [ ] **iPad App Store:** listing, screenshots and build 6 entered in App Store Connect (Dec 9). Left: EU trader answer if not done, Apple Silicon Macs and Vision Pro availability off, then submit for review (Dec 12) set to release manually
 - [ ] After launch (Phase 2): follow the Eos console (Now / Next bar, live highlight), then grandMA
 - [ ] Phase 5: polish, TestFlight beta, App Store
 
