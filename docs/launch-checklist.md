@@ -51,7 +51,8 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] B: Student .edu verification and graduation date (Student launches Jan 1)
 - [x] B: `STRIPE_PORTAL_URL` on Render so Settings → Manage… opens the customer portal (Nov 21)
 - [x] W+B: Full test purchase in test mode. Done Dec 6: buy → email → sign in → welcome → Settings (plan, renewal date), cancel (Dashboard) → "Ends …", undo cancel → renews again. Found and fixed: Stripe's newer webhook format left licenses with no end date (server fix pushed Dec 6). Still to check: **Dec 7** the trial on the test subscription ends and charges the declining card (4000 0000 0000 0341) → app shows the payment-failed notice; then card back to 4242, pay the invoice → "Payment fixed" and a new renewal date
-- [ ] W: **Activate the Stripe account** (business details, bank) well before Dec 29; until then the portal's sign-in email only goes to verified team emails. Then test Settings → Manage… → portal sign-in → cancel (or do it now with a test purchase using a verified team email)
+- [x] W: **Activate the Stripe account** (done Dec 9, paying out to Mercury)
+- [ ] W: Test Settings → Manage… → the sign-in email for Stripe's subscription page → cancel (works for any email now that the account is active; check Stripe's dashboard shows no "finish setting up" banner)
 - [ ] W: After a purchase, Stripe sends buyers to thanks.html, which the teaser site doesn't have (they land on the teaser). Fixes itself when the full site goes public Dec 14
 - [x] W: (checked Dec 9) Confirm the Render plan doesn't sleep when idle (a sleeping server makes the first sign-in wait ~50s) and that the disk is persistent; download a copy of the license backups somewhere off Render
 - [ ] W+B: Make the app's code private: new public `spotplot-releases` repo, auto-update and the website's Download button pointed at it, then `Followspot` private (steps in TODO.md)
