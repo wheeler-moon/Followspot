@@ -73,7 +73,7 @@ Plan: `docs/ipad-app-plan.md`. Contract with the desktop: `docs/sync-protocol.md
 - [ ] **Swap the Example Show** (made from The Lighthouse for now) for one Wheeler picks, with a logo, before submitting Dec 12: `spotplot-ipad/scripts/make-example-show.py`
 - [ ] After 1.0: VoiceOver for the cue rows
 - [ ] **iPad App Store:** listing, screenshots and build 6 entered in App Store Connect (Dec 9). Left: EU trader answer if not done, Apple Silicon Macs and Vision Pro availability off, then submit for review (Dec 12) set to release manually
-  - Developer name: shows Wheeler's full legal name. To show "The Wheeler Moon Group LLC", get the D-U-N-S number and ask Apple to move the account to the company (days to weeks; the app moves with it; fine after launch). Or ask Apple Developer Support about dropping the middle name
+  - Developer name: asked Apple (Dec 9, with the D-U-N-S number) to move the account from Wheeler's name to The Wheeler Moon Group LLC; waiting to hear back. Afterwards: App Store Connect tax and banking forms redone under the LLC (ask the accountant which number goes where)
   - App Store Connect agreements, tax and banking forms
   - TestFlight: build 6 in the external testing group for beta testers (needs Apple's beta review the first time)
 - [ ] After launch (Phase 2): follow the Eos console (Now / Next bar, live highlight), then grandMA
