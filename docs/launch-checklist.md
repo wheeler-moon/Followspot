@@ -63,7 +63,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W+B: iPad cleanup bugs (text zoom, Dec 3)
 - [x] B: Mac release candidate built, signed, notarized, sent to beta testers (Dec 7, as **0.6.0** through auto-update and spotplot-releases; 1.0.0 is the launch build below)
 - [ ] W+B: iPad build on TestFlight (external group for testers; Apple's beta review the first time). B done: builds 3 and 4 (Dec 7), build 5 with the new Example Show (Dec 8). Build 6 fixes a crash when swiping away the last flag (Dec 8). W: add build 6 to the external group, wait for Apple's review, share the public link
-- [ ] W: Email beta testers: what to test, how to report, and that beta licenses end Jan 8
+- [x] W: Email beta testers (sent Dec 9): what to test, how to report, and that beta licenses end Jan 8
 
 ## Dec 7 – Dec 20: triple-check
 
@@ -110,7 +110,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] W: Your own licenses set to **No End Date** in the dashboard (done Nov 3; check again)
 - [ ] W+B: Launch announcement written (with the design message in TODO → Marketing): beta testers' email, social posts, forums and groups, press list
 - [ ] W: Everything for launch day written down (below) and ready to copy and paste
-- [ ] W: Launch list ready: server pushed, Postmark Broadcast stream (`broadcast-1`, done Dec 8), `LAUNCH_STREAM` and `MAILING_ADDRESS` on Render, then admin → Launch List → Send Me a Test… looks right
+- [x] W: Launch list ready (test email received Dec 8): server pushed, Postmark Broadcast stream (`broadcast-1`, done Dec 8), `LAUNCH_STREAM` and `MAILING_ADDRESS` on Render, then admin → Launch List → Send Me a Test… looks right
 
 ## 🚀 Jan 1: launch day
 
