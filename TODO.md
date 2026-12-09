@@ -29,6 +29,7 @@ The one to-do list for every SpotPlot project (see `docs/README.md` for the fami
 | **Dec 29** | Stripe to live mode; buy one real license to prove it |
 | 🚀 **Jan 1** | Publish Mac 1.0.0, release the approved iPad app, turn on the Buy buttons |
 
+- [ ] **Old updates repo** (found Dec 9): SpotPlot 0.2.0–0.5.1 look for updates in `wheeler-moon/Followspot`, not `spotplot-releases` (0.6.0 and later). It's public and has 0.6.0, so those betas update fine today. Until every tester is on 0.6.0+, keep it public and upload each release (1.0 too) to **both** repos; making the app code private means first emptying that repo down to just its releases (no code, no history). 0.1.x betas never auto-update: they download from the website
 - [ ] **No visible AI traces at launch** (by Dec 20). Nothing public may show the project was built with AI: app repo private (above); website repo private or replaced by a fresh one with no history and no `CLAUDE.md` (the public one has it plus co-author lines on its commits). Wheeler to decide: GitHub Pages needs a public repo on the free plan, so private means GitHub Pro (~$4/mo, nothing else changes) or moving hosting to Cloudflare Pages / Netlify (free, DNS change); new `spotplot-releases` repo starts clean; check the shipped app's code is minified with no comments or notes; website wording reads like a person wrote it
 
 Current desktop version: **0.3.1** (released 2026-10-14). Changes since then: `CHANGELOG.md` → Unreleased.
