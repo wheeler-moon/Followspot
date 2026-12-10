@@ -878,6 +878,19 @@ ipcMain.on('get-app-icon', (event) => {
       event.returnValue = { success: false, error: e.message };
     }
   });
+  // Show Settings: leaving Show Info with changes not saved yet. Returns 'save', 'discard' or 'cancel'
+  ipcMain.on('dialog-unsaved-changes', (event, where) => {
+    const { dialog } = require('electron');
+    const r = dialog.showMessageBoxSync(mainWindow, {
+      type: 'question',
+      message: `Save your changes to ${where}?`,
+      detail: 'They haven\'t been saved yet.',
+      buttons: ['Save', 'Don\'t Save', 'Cancel'],
+      defaultId: 0,
+      cancelId: 2,
+    });
+    event.returnValue = ['save', 'discard', 'cancel'][r];
+  });
   // Home → ⋯ → Delete…: the Mac's own question
   ipcMain.on('dialog-delete-show', (event, title) => {
     const { dialog } = require('electron');

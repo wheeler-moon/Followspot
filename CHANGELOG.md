@@ -6,6 +6,8 @@ Sections: Cue list · Printing · Spots & shows · iPad · Fixes · Other. Websi
 
 ## Unreleased
 
+- Show Settings asks before closing if Show Info has changes you haven't saved, and closing with Escape no longer loses what you just typed.
+
 ## 0.6.0 (2026-12-07)
 
 Printing

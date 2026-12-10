@@ -64,7 +64,7 @@ export default function CueDefaultsPanel({ show }) {
             <div style={label}>Time</div>
             {customTime !== null ? (
               <input autoFocus value={customTime} onChange={e => setCustomTime(e.target.value)} placeholder="Seconds, e.g. 2.5"
-                onBlur={saveCustomTime} onKeyDown={e => { if (e.key === 'Enter') saveCustomTime(); if (e.key === 'Escape') setCustomTime(null); }}
+                onBlur={saveCustomTime} onKeyDown={e => { if (e.key === 'Enter') saveCustomTime(); if (e.key === 'Escape') { e.preventDefault(); setCustomTime(null); } }}
                 style={{ ...selectStyle, width: '100%', boxSizing: 'border-box', color: '#FFFFFF', border: '1px solid #0A84FF' }} />
             ) : (
               <select value={d.fade_time} onChange={e => { if (e.target.value === 'Custom') setCustomTime(TIMES.includes(d.fade_time) ? '' : d.fade_time); else set('fade_time', e.target.value); }}

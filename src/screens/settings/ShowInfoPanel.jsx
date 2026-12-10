@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 const { ipcRenderer } = window.require('electron');
 
 const getImageSrc = (path) => {
@@ -18,7 +18,7 @@ const inputStyle = {
   fontSize: '13px', outline: 'none', boxSizing: 'border-box',
 };
 
-export default function ShowInfoPanel({ show, onShowUpdate, onClose }) {
+export default function ShowInfoPanel({ show, onShowUpdate, unsavedRef }) {
   const [form, setForm] = useState({
     title: show.title || '',
     theatre: show.theatre || '',
@@ -36,14 +36,30 @@ export default function ShowInfoPanel({ show, onShowUpdate, onClose }) {
 
   const [saved, setSaved] = useState(false);
 
+  // What was last saved, so Show Settings can ask before closing with changes not saved
+  const savedForm = useRef(form);
+  const formRef = useRef(form);
+  formRef.current = form;
+
   const save = () => {
+    const form = formRef.current;
     setSaving(true);
     ipcRenderer.sendSync('db-update-show', { showId: show.id, ...form });
+    savedForm.current = form;
     setSaving(false);
     onShowUpdate({ ...show, ...form, id: show.id });
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };
+
+  useEffect(() => {
+    if (!unsavedRef) return;
+    unsavedRef.current = {
+      hasChanges: () => Object.keys(formRef.current).some(k => formRef.current[k] !== savedForm.current[k]),
+      save,
+    };
+    return () => { unsavedRef.current = null; };
+  });
 
   return (
     <div>
