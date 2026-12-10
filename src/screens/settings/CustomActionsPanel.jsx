@@ -173,7 +173,9 @@ function EditAction({ target, actionNames, takenNames, otherActions, countUses, 
   return box(
       <>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-          {builtin ? <ActionIcon action={target.name} size={28} /> : <CustomIcon action={{ ...target.action, ...icon }} size={28} />}
+          {/* A new action with no icon yet gets no empty space, so the heading lines up with the rest */}
+          {builtin ? <ActionIcon action={target.name} size={28} />
+            : (({ ...target.action, ...icon }).builtinIcon || imageSrc(({ ...target.action, ...icon }).icon)) ? <CustomIcon action={{ ...target.action, ...icon }} size={28} /> : null}
           <div style={{ fontSize: '13px', fontWeight: '700', color: C.label1 }}>{builtin ? target.name : isNew ? 'New custom action' : 'Custom action'}</div>
         </div>
         <div style={{ fontSize: '11px', color: C.label2, marginBottom: '4px' }}>{builtin ? 'Name in this show' : 'Name'}</div>
