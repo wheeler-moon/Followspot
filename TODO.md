@@ -128,7 +128,7 @@ Plan: `docs/admin-dashboard-plan.md`.
   - Show it as well as say it: real screenshots and short clips of one easy action
   - Don't compare it to Apple or use Apple's name as a claim, and no "most intuitive" claims we can't back up
 - [ ] Press blurbs (short and long): first draft given to Wheeler Dec 2, being edited offline. Needs Wheeler's quote and one line about their work
-- [ ] Promo video (`~/Dropbox (Personal)/1. Professional Projects/1. Active/SpotPlot/spotplot-video`): **parked until about mid-November**, while the product gets finished. A rough first cut exists (silent, 16:9); expect to rework it once the app and iPad app are closer to launch (see its README)
+- [ ] Promo video: Wheeler is making it on their own, from a new rough cut (Dec 10), separate from the old `spotplot-video` project
 
 ## Future
 - [ ] Sync over the internet, for iPads away from the Mac's network (updates still approved by the op, as on the local network)
