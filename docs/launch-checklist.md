@@ -76,10 +76,10 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] B: Shipped app's code is minified with no comments or notes (no visible AI traces). Dec 8: minified already; release builds now also strip notes left inside text (`webpack.stripNotes.js`), and package.json no longer says MIT. Takes effect from the next `npm run make`
 - [x] W+B: Website paperwork examples (spot sheet, caller sheet, characters) and app screenshots remade from a demo show on the 1.0 release candidate. Dec 8: all sample sheets current; Characters remade with the stick-figure portraits
 - [ ] B: Website: manual and support match 1.0; screenshots current; no wording that reads as AI-written; Terms/Privacy final
-- [ ] W: Website wording pass sent (any form)
-- [ ] B: Website repo private or replaced with a fresh one without history or `CLAUDE.md`
-- [ ] W: Promo video done (Dec 14)
-- [ ] W+B: spotplotapp.com: HTTPS enforced, `www` works, domain set to auto-renew
+- [x] W: Website wording pass sent (Dec 10)
+- [x] B: Website repo replaced with a fresh one without history or `CLAUDE.md` (Dec 10; old one is private `spotplot-website-old`)
+- [ ] W: Promo video done (Dec 14; Wheeler's own cut)
+- [ ] W: spotplotapp.com domain set to auto-renew (HTTPS and `www` checked Dec 10)
 - [x] W: **Apple signing certificate** (done Dec 7: new one ends Jan 6, 2028; the build picks it by fingerprint): your Developer ID certificate expires **Feb 1, 2027**. Make a new one in December so 1.0 and January's updates are signed with it. If the developer account moves to the LLC, **convert the existing account** (Apple support) rather than opening a new one: auto-update only works if the **Team ID stays the same** (299TQ9H5QB)
 
 ## Dec 11 – Dec 12: iPad to Apple
