@@ -95,7 +95,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 - [ ] W+B: Lawyer's notes folded into Terms, Privacy Policy (now also covers the launch list) and the license agreement (`LICENSE.txt` / `.rtf`, which is shown when installing)
 - [ ] W+B: Mailing address added to both policies
-- [ ] W: Full website goes public: GitHub → Settings → Pages → Branch `teaser` → `main` (Standard and Student buttons say "Email Me January 1" and go to the launch email box)
+- [ ] W: Full website goes public (moved to the week of Dec 21, after one more Instagram post): GitHub → Settings → Pages → Branch `teaser` → `main` (Standard and Student buttons say "Email Me January 1" and go to the launch email box)
 
 ## 🛑 Dec 21: code freeze
 
