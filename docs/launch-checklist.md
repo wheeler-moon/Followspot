@@ -88,7 +88,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W+B: Support and Privacy Policy pages live on spotplotapp.com (Dec 3, on `teaser`: no pricing or licenses, hidden from search; the full site replaces them)
 - [x] W+B: Example Show in the iPad app swapped for the final one (Dec 7: the Palace Theatre Example Show, with stick-figure portraits; regenerate with `spotplot-ipad/scripts/make-example-show.py` if it changes)
 - [ ] W: App Store Connect: EU trader question (a trader's address, phone and email show on the listing; or leave the EU out on day one). Ask the lawyer
-- [ ] W: 🛑 **Submit the iPad app for review (Dec 12)**, set to **release manually**
+- [x] W: 🛑 **Submit the iPad app for review** (submitted Dec 14, build 6), set to **release manually**
 - [ ] W: If Apple rejects it: fix and resubmit the same week
 
 ## Dec 13 – Dec 14: legal and website
