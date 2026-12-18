@@ -78,7 +78,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] B: Website: manual and support match 1.0; screenshots current; no wording that reads as AI-written; Terms/Privacy final
 - [x] W: Website wording pass sent (Dec 10)
 - [x] B: Website repo replaced with a fresh one without history or `CLAUDE.md` (Dec 10; old one is private `spotplot-website-old`)
-- [ ] W: Promo video done (Wheeler's own cut, finishing Dec 19–20); post it on Instagram Mon Dec 22, the day the full site goes public
+- [ ] W: Promo video done (Wheeler's own cut, finishing Dec 19–20); post it on Instagram Tue Dec 23, the day the full site goes public. Dec 18: the "Be the first to get SpotPlot" link-in-bio post
 - [x] W: spotplotapp.com domain set to auto-renew (HTTPS and `www` checked Dec 10)
 - [x] W: **Apple signing certificate** (done Dec 7: new one ends Jan 6, 2028; the build picks it by fingerprint): your Developer ID certificate expires **Feb 1, 2027**. Make a new one in December so 1.0 and January's updates are signed with it. If the developer account moves to the LLC, **convert the existing account** (Apple support) rather than opening a new one: auto-update only works if the **Team ID stays the same** (299TQ9H5QB)
 
@@ -95,7 +95,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 
 - [ ] W+B: Lawyer's notes folded into Terms, Privacy Policy (now also covers the launch list) and the license agreement (`LICENSE.txt` / `.rtf`, which is shown when installing)
 - [ ] W+B: Mailing address added to both policies
-- [ ] W: Full website goes public (moved to the week of Dec 21, after one more Instagram post): GitHub → Settings → Pages → Branch `teaser` → `main` (Standard and Student buttons say "Email Me January 1" and go to the launch email box)
+- [ ] W: Full website goes public (Tue Dec 23, with the video): GitHub → Settings → Pages → Branch `teaser` → `main` (Standard and Student buttons say "Email Me January 1" and go to the launch email box)
 
 ## 🛑 Dec 21: code freeze
 
