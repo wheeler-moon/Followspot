@@ -78,7 +78,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [ ] B: Website: manual and support match 1.0; screenshots current; no wording that reads as AI-written; Terms/Privacy final
 - [x] W: Website wording pass sent (Dec 10)
 - [x] B: Website repo replaced with a fresh one without history or `CLAUDE.md` (Dec 10; old one is private `spotplot-website-old`)
-- [ ] W: Promo video done (Dec 14; Wheeler's own cut)
+- [ ] W: Promo video done (Wheeler's own cut, finishing Dec 19–20); post it on Instagram Mon Dec 22, the day the full site goes public
 - [x] W: spotplotapp.com domain set to auto-renew (HTTPS and `www` checked Dec 10)
 - [x] W: **Apple signing certificate** (done Dec 7: new one ends Jan 6, 2028; the build picks it by fingerprint): your Developer ID certificate expires **Feb 1, 2027**. Make a new one in December so 1.0 and January's updates are signed with it. If the developer account moves to the LLC, **convert the existing account** (Apple support) rather than opening a new one: auto-update only works if the **Team ID stays the same** (299TQ9H5QB)
 
