@@ -79,7 +79,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W: Website wording pass sent (Dec 10)
 - [x] B: Website repo replaced with a fresh one without history or `CLAUDE.md` (Dec 10; old one is private `spotplot-website-old`)
 - [ ] W: Promo video done (Dec 14; Wheeler's own cut)
-- [ ] W: spotplotapp.com domain set to auto-renew (HTTPS and `www` checked Dec 10)
+- [x] W: spotplotapp.com domain set to auto-renew (HTTPS and `www` checked Dec 10)
 - [x] W: **Apple signing certificate** (done Dec 7: new one ends Jan 6, 2028; the build picks it by fingerprint): your Developer ID certificate expires **Feb 1, 2027**. Make a new one in December so 1.0 and January's updates are signed with it. If the developer account moves to the LLC, **convert the existing account** (Apple support) rather than opening a new one: auto-update only works if the **Team ID stays the same** (299TQ9H5QB)
 
 ## Dec 11 – Dec 12: iPad to Apple
@@ -89,7 +89,7 @@ Every task between now and launch, in date order, for all of SpotPlot (Mac app, 
 - [x] W+B: Example Show in the iPad app swapped for the final one (Dec 7: the Palace Theatre Example Show, with stick-figure portraits; regenerate with `spotplot-ipad/scripts/make-example-show.py` if it changes)
 - [ ] W: App Store Connect: EU trader question (a trader's address, phone and email show on the listing; or leave the EU out on day one). Ask the lawyer
 - [x] W: 🛑 **Submit the iPad app for review** (submitted Dec 14, build 6), set to **release manually**
-- [ ] W: If Apple rejects it: fix and resubmit the same week
+- [ ] W: If Apple rejects it: fix and resubmit the same week. Dec 14: Apple asked for more information (Guideline 2.1); reply and screen recording sent the same day (`spotplot-ipad/AppStore/review-reply.md`)
 
 ## Dec 13 – Dec 14: legal and website
 
